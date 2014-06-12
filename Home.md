@@ -17,10 +17,10 @@
 
 ### Help
 
-* [Overview](help/OVERVIEW.html)
-* [Item types](help/ITEMTYPES.html)
-* [&#64;Keys](help/ATKEYS.html)
-* [Dates](help/DATES.html)
-* [Preferences](help/PREFERENCES.html)
-* [Reports](help/REPORTS.html)
-* [Shortcuts](help/SHORTCUTS.html)
+* [Overview](help/OVERVIEW)
+* [Item types](help/ITEMTYPES)
+* [&#64;Keys](help/ATKEYS)
+* [Dates](help/DATES)
+* [Preferences](help/PREFERENCES)
+* [Reports](help/REPORTS)
+* [Shortcuts](help/SHORTCUTS)
