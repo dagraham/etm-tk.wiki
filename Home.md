@@ -9,7 +9,7 @@
 * [View](View)
 * [Item](Item)
 * [Tools](Tools)
-* [Custom](Custom]
+* [Custom](Custom)
 
 ### Help
 
