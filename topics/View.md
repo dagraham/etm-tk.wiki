@@ -1,38 +1,38 @@
 # View
 
-## Home                           
+### Home                           
 
-## Show remaining alerts for today  
+### Show remaining alerts for today  
 
-## Jump to date                     
+### Jump to date                     
 
-## Next sibling                     
+### Next sibling                     
 
-## Previous sibling                 
+### Previous sibling                 
 
-## Set outline filter               
+### Set outline filter               
 
-## Clear outline filter             
+### Clear outline filter             
 
-## Toggle displaying labels column  
+### Toggle displaying labels column  
 
-## Set outline depth                
+### Set outline depth                
 
-## Show outline as text             
+### Show outline as text             
 
-## Print outline                    
+### Print outline                    
 
-## Toggle displaying finished       
+### Toggle displaying finished       
 
-## Previous week/month              
+### Previous week/month              
 
-## Next week/month                  
+### Next week/month                  
 
-## Previous item/day in week/month  
+### Previous item/day in week/month  
 
-## Next item/day in week/month      
+### Next item/day in week/month      
 
-## List busy times in week/month    
+### List busy times in week/month    
 
-## List free times in week/month    
+### List free times in week/month    
 
