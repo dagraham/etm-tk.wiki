@@ -3,7 +3,7 @@
 
 *** 
 
-### Help
+### Manual
 
 * [Overview](OVERVIEW)
 * [Item types](ITEMTYPES)
