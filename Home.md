@@ -13,7 +13,7 @@
 * [Reports](REPORTS)
 * [Shortcuts](SHORTCUTS)
 
-### Main menubar commands
+### Menubar
 
 * [File](File)
 * [View](View)
