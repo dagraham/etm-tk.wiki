@@ -5,15 +5,11 @@
 
 ### Main menubar commands
 
-* [[File|https://github.com/dagraham/etm-tk/wiki/File]]
-
-* [[View|https://github.com/dagraham/etm-tk/wiki/View]]
-
-* [[Item|https://github.com/dagraham/etm-tk/wiki/Item]]
-
-* [[Tools|https://github.com/dagraham/etm-tk/wiki/Tools]]
-
-* [[Custom|https://github.com/dagraham/etm-tk/wiki/Custom]]
+* [File](File)
+* [View](View)
+* [Item](Item)
+* [Tools](Tools)
+* [Custom](Custom]
 
 ### Help
 
