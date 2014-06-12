@@ -3,8 +3,14 @@
 
 *** 
 
-* [[File Commands|https://github.com/dagraham/etm-tk/wiki/File]]
+### Main menubar commands
 
-* [[View Commands|https://github.com/dagraham/etm-tk/wiki/View]]
+* [[File|https://github.com/dagraham/etm-tk/wiki/File]]
 
-* [[Item Commands|https://github.com/dagraham/etm-tk/wiki/Item]]
+* [[View|https://github.com/dagraham/etm-tk/wiki/View]]
+
+* [[Item|https://github.com/dagraham/etm-tk/wiki/Item]]
+
+* [[Tools|https://github.com/dagraham/etm-tk/wiki/Tools]]
+
+* [[Custom|https://github.com/dagraham/etm-tk/wiki/Custom]]
