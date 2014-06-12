@@ -3,4 +3,4 @@
 
 ***
 
-[[File Commands|/topics/File.md]]
+[[File Commands|https://github.com/dagraham/etm-tk/wiki/File]]
