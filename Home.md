@@ -14,3 +14,13 @@
 * [[Tools|https://github.com/dagraham/etm-tk/wiki/Tools]]
 
 * [[Custom|https://github.com/dagraham/etm-tk/wiki/Custom]]
+
+### Help
+
+* [Overview](help/OVERVIEW.html)
+* [Item types](help/ITEMTYPES.html)
+* [&#64;Keys](help/ATKEYS.html)
+* [Dates](help/DATES.html)
+* [Preferences](help/PREFERENCES.html)
+* [Reports](help/REPORTS.html)
+* [Shortcuts](help/SHORTCUTS.html)
