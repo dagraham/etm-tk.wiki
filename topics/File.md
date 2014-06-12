@@ -2,24 +2,24 @@
 
 ## New
 
-### Item                                      N      
+### Item
 
-### File                                   Shift-N   
+### File
 
-### Begin/Pause Action Timer                  T      
+### Begin/Pause Action Timer
 
-### Finish Action Timer                    Shift-T   
+### Finish Action Timer
 
-### Start/Resolve Idle Timer                  I      
+### Start/Resolve Idle Timer
 
-### Stop Idle Timer                        Shift-I   
+### Stop Idle Timer      
 
-## Open                                                 
+## Open                 
 
-### Data file ...                          Shift-F   
+### Data file
 
-### Configuration file ...                 Shift-C   
+### Configuration file 
 
-### preferences                            Shift-P   
+### preferences          
 
-### scratchpad                             Shift-S   
+### scratchpad          
