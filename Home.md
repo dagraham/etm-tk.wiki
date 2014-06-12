@@ -3,14 +3,6 @@
 
 *** 
 
-### Main menubar commands
-
-* [File](File)
-* [View](View)
-* [Item](Item)
-* [Tools](Tools)
-* [Custom](Custom]
-
 ### Help
 
 * [Overview](OVERVIEW)
@@ -20,3 +12,11 @@
 * [Preferences](PREFERENCES)
 * [Reports](REPORTS)
 * [Shortcuts](SHORTCUTS)
+
+### Main menubar commands
+
+* [File](File)
+* [View](View)
+* [Item](Item)
+* [Tools](Tools)
+* [Custom](Custom]
