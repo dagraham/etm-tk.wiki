@@ -3,7 +3,7 @@
 
 Don't be afraid to edit – anyone can edit any page. You are encouraged to be bold! Find something that can be improved and make it better—for example, spelling, grammar, rewriting for readability, adding content, or removing non-constructive edits. All edits can be reversed, fixed or improved later.
 
-To flag something that needs fixing just put your comment in double square brackets - e.g., \[\[FIXME\]\] will appear as [[FIXME]].
+To flag something that needs fixing just put your comment in double square brackets - e.g., \[\[hard to understand\]\] will appear as [[hard to understand]].
 
 *** 
 
