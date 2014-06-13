@@ -1,6 +1,8 @@
 [[/images/etmlogo_small.png]]  
 **Welcome to the etm-tk wiki!**
 
+Don't be afraid to edit – anyone can edit any page. You are encouraged to be bold! Find something that can be improved and make it better—for example, spelling, grammar, rewriting for readability, adding content, or removing non-constructive edits. All edits can be reversed, fixed or improved later.
+
 *** 
 
 ### Manual
