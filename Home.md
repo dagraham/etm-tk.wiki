@@ -11,7 +11,7 @@ To flag something that needs fixing just put your comment in double square brack
 
 * [Overview](OVERVIEW)
 * [Item types](ITEMTYPES)
-* [&#64;Keys](ATKEYS)
+* [&#64;Keys](@Keys)
 * [Dates](DATES)
 * [Preferences](PREFERENCES)
 * [Reports](REPORTS)
