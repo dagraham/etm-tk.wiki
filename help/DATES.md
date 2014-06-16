@@ -61,3 +61,19 @@ An anniversary substitution is an expression of the form `!YYYY!` that appears i
 
 This would appear on Feb 20 of 2011, 2012, 2013 and 2014, respectively, as *1st anniversary*, *2nd anniversary*, *3rd anniversary* and *4th anniversary*. The suffixes, *st*, *nd* and so forth, depend upon the translation file for the locale.
 
+## Easter
+
+An expression of the form `easter(yyyy)` can be used as a date specification in `@s` entries and in the datetime calculator. E.g. 
+
+    @s easter(2014) 4p
+    
+would expand to `2014-04-20 4pm`. Similarly, in the date calculator 
+    
+    easter(2014) - 48d
+    
+(Rose Monday) would return `2014-03-03`. In repeating items `easter(yyyy)` is replaced by `&E`, e.g., 
+
+    ^ Easter Sunday @s 2010-01-01 @r y &E 0
+    ^ Ash Wednesday @s 2010-01-01 @r y &E -46
+    ^ Rose Monday @s 2010-01-01 @r y &E -48
+
