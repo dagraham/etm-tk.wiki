@@ -1,4 +1,4 @@
-% Shortcuts
+# Shortcuts
 
 ## Menubar                                                      
 
