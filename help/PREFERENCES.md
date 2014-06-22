@@ -322,12 +322,15 @@ Note. Windows users should place each absolute path in quotes and escape backsla
 
     current_htmlfile:  ''
     current_textfile:  ''
+    current_icsfile:  ''
     current_indent:    3
     current_opts:      ''
     current_width1:    40
     current_width2:    17
 
-If absolute file paths are entered for `current_textfile` and/or `current_htmlfile`, then these files will be created and automatically updated by etm as as plain text or html files, respectively. If `current_opts` is given then the file will contain a report using these options; otherwise the file will contain an agenda. Indent and widths are taken from these setting with other settings, including color, from *report* or *agenda*, respectively.
+If absolute file paths are entered for `current_textfile` and/or `current_htmlfile`, then these files will be created and automatically updated by etm as as plain text or html files, respectively. If `current_opts` is given then the file will contain a report using these options; otherwise the file will contain an agenda. Indent and widths are taken from these setting with other settings, including color, from *report* or *agenda*, respectively. 
+
+If an absolute file path is entered for `current_icsfile` then this file will be created and automatically updated with items from the default calendars in iCalendar format.
 
 Hint: fans of geektool can use the shell command `cat <current_textfile>` to have the current agenda displayed on their desktops.
 
@@ -463,6 +466,14 @@ If an item is not selected, pressing Shift-X in the gui will export the active c
 If an item is selected, pressing Shift-X in the gui will export the selected item in iCalendar format to this file.
 
     icsitem_file: ~/.etm/etmitem.ics
+
+#### sync_file
+
+    sync_file: ''
+
+A relative path from `etmdata` to an etm data file. If given, this file and the file obtained by replacing the `.txt` extension with the extension `.ics` will automatically kept concurent using export to iCalendar and import from iCalendar.  I.e., if the `.txt` file is more recent than than the `.ics` then the `.txt` file will be exported to the `.ics` file.  On the other hand, if the `.ics` file is more recent then it will be imported to the `.txt` file. In either case, the contents of the file to be updated will be overwritten with the new content and the last acess/modified times for both will be set to the current time.
+
+Note that the calendar application you use to modify the `.ics` file will impose restrictions on the subsequent content of the `.txt` file. E.g., if the `.txt` file has a note entry, then this note will be exported by etm as a VJOURNAL entry to the `.ics` file. But VJOURNAL entries are not be recognized by many (most) calendar apps. When importing this file to such an application, the note will be omitted and thus will be missing from the `.ics` file after the next export from the application. The note will then be missing from the `.txt` file as well after the next automatic update. Restricting the content to events should be safe with with any calendar application.
 
 ### idle_minutes
 
