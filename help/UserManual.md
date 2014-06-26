@@ -1330,7 +1330,6 @@ Note. Windows users should place each absolute path in quotes and escape backsla
 
 If absolute file paths are entered for `current_textfile` and/or `current_htmlfile`, then these files will be created and automatically updated by etm as as plain text or html files, respectively. If `current_opts` is given then the file will contain a report using these options; otherwise the file will contain an agenda. Indent and widths are taken from these setting with other settings, including color, from *report* or *agenda*, respectively. 
 
-If an absolute file path is entered for `current_icsfile` then this file will be created and automatically updated with items from the default calendars in iCalendar format.
 If an absolute path is entered for `current_icsfolder`,  then ics files corresponding to the entries in `calendars` will be created in this folder and updated as necessary. If there are no entries in calendars, then a single file, `all.ics`, will be created in this folder and updated as necessary. 
 
 Hint: fans of geektool can use the shell command `cat <current_textfile>` to have the current agenda displayed on their desktops.
