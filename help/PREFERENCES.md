@@ -546,6 +546,14 @@ Report begin and end are fuzzy parsed dates specifying the default period for re
 
 In custom view these appear in the report specifications pop-up list. A specification from the list can be selected and, perhaps, modified or an entirely new specification can be entered. See [Reports](#reports) for details. See also the [agenda](#agenda) settings above.
 
+### retain_ids
+
+    retain_ids: false
+    
+If true, the unique ids that etm associates with items will be written to the data files and retained between sessions. If false, new ids will be generated for each session.
+
+Retaining ids enables etm to avoid duplicates when importing and exporting iCalendar files.
+
 ### show_finished
 
     show_finished: 1
