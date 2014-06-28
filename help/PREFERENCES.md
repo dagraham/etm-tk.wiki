@@ -467,6 +467,18 @@ If an item is selected, pressing Shift-X in the gui will export the selected ite
 
     icsitem_file: ~/.etm/etmitem.ics
 
+#### ics_import
+
+    ics_import:
+        url:  ''
+        file: ''
+        
+If given, pressing Shift-M in the gui will import an iCalendar from `url` and record the content in etm format in `file`, which should be a relative path in the etm datadir to a data file with the extension `.txt`. E.g., with a Google Calendar `ICAL` link, the entry would be similar to
+
+    ics_import:
+        url: https://www.google.com/calendar/ical/xxxxxxx/basic.ics'
+        file: personal/google.txt
+
 #### sync_file
 
     sync_file: ''
