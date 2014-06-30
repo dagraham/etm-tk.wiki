@@ -331,6 +331,16 @@ Click on *Ok* or press *Return* or *Shift-Return* to save the item and close the
 
 If this is a new item and there are no errors, clicking on *Ok* or pressing *Return* will open a dialog to select the file to store the item with the current monthly file already selected. Pressing *Shift-Return* will bypass the file selection dialog and save to the current monthly file.
 
+Idle timing is also supported. An illustrative work flow would be to activate the idle timer first thing each morning by pressing *I*. The current value of this timer will then be displayed in brackets in the lower, left-hand corner of the GUI.
+
+If you later start an action timer, a dialog will open showing the current idle time and offering the opportunity to assign some or all of this period to a keyword that you select from a list. You can continue assigning time in this fashion until idle time is zero or you can press *Cancel* or *Escape* at any point to cancel the dialog and open the action timer dialog. While the action timer is running, the idle timer will be paused and vice-versa.
+
+If an action timer is canceled (stopped and not recorded), then the time for the action timer will be added to the current idle time.
+
+You can assign idle time without starting an action timer by pressing *I* or, at the end of the day, by pressing *Shift-I* to stop the idle timer.
+
+Note that the dialog to assign idle time will only open when starting or restarting an action timer if the current idle time is at least the number of minutes specified by `idle_minimum` in your etmtk.cfg file.
+
 ## Editing Existing Items
 
 Double-clicking an item or pressing *Return* when an item is selected will open a context menu of possible actions:
@@ -357,17 +367,61 @@ When *Delete* is chosen for a repeating item, a further choice is available:
 
 Tip: Use *Reschedule* to enter a date for an undated item or to change the scheduled date for the item or the selected instance of a repeating item. All you have to do is enter the new (fuzzy parsed) datetime.
 
-## Idle Time
+## Sharing with other calendar applications 
 
-Idle timing is also supported. An illustrative work flow would be to activate the idle timer first thing each morning by pressing *I*. The current value of this timer will then be displayed in brackets in the lower, left-hand corner of the GUI.
+Both export and import are supported for files in iCalendar format in ways that depend upon settings in `etmtk.cfg`.
 
-If you later start an action timer, a dialog will open showing the current idle time and offering the opportunity to assign some or all of this period to a keyword that you select from a list. You can continue assigning time in this fashion until idle time is zero or you can press *Cancel* or *Escape* at any point to cancel the dialog and open the action timer dialog. While the action timer is running, the idle timer will be paused and vice-versa.
+If an absolute path is entered for `current_icsfolder`, for example, then `.ics` files corresponding to the entries in `calendars` will be created in this folder and updated as necessary. If there are no entries in calendars, then a single file, `all.ics`, will be created in this folder and updated as necessary. 
 
-If an action timer is canceled (stopped and not recorded), then the time for the action timer will be added to the current idle time.
+If an item is selected, then pressing Shift-X in the gui will export the selected item in iCalendar format to `icsitem_file`. If an item is not selected, pressing Shift-X will export the active calendars in iCalendar format to `icscal_file`.
 
-You can assign idle time without starting an action timer by pressing *I* or, at the end of the day, by pressing *Shift-I* to stop the idle timer.
+If `icssync_folder` is given, then files in this folder with the extension `.txt` and `.ics` will automatically kept concurrent using export to iCalendar and import from iCalendar.  I.e., if the `.txt` file is more recent than than the `.ics` then the `.txt` file will be exported to the `.ics` file.  On the other hand, if the `.ics` file is more recent then it will be imported to the `.txt` file. In either case, the contents of the file to be updated will be overwritten with the new content and the last acess/modified times for both will be set to the current time.
 
-Note that the dialog to assign idle time will only open when starting or restarting an action timer if the current idle time is at least the number of minutes specified by `idle_minimum` in your etmtk.cfg file.
+Finally, when creating a new item in the etm editor, you can paste an iCalendar entry such as the following VEVENT:
+
+    BEGIN:VCALENDAR
+    VERSION:2.0
+    PRODID:-//ForeTees//NONSGML v1.0//EN
+    CALSCALE:GREGORIAN
+    METHOD:PUBLISH
+    BEGIN:VEVENT
+    UID:1403607754438-11547@127.0.0.1-33
+    DTSTAMP:20140624T070234
+    DTSTART:20140630T080000
+    SUMMARY:8:00 AM Tennis Reservation
+    LOCATION:Governors Club
+    DESCRIPTION: Player 1: ...
+     
+    URL:http://www1.foretees.com/governorsclub
+    END:VEVENT
+    END:VCALENDAR
+
+When you press *Finish*, the entry will be converted to etm format
+
+    ^ 8:00 AM Tennis Reservation @s 2014-06-30 8am 
+    @d Player 1: ... 
+    @z US/Eastern
+    
+and you can choose the file to hold it.
+
+The following etm and iCalendar item types are supported:
+
+- export from etm:
+    
+    - occasion to VEVENT without end time
+    - event (with or without extent) to VEVENT
+    - action to VJOURNAL
+    - note to VJOURNAL
+    - task to VTODO
+    - delegated task to VTODO
+    - task group to VTODO (one for each job)
+    
+- import from iCalendar
+
+    - VEVENT without end time to occasion
+    - VEVENT with end time to event
+    - VJOURNAL to note
+    - VTODO to task
 
 ## Tools
 
@@ -451,10 +505,6 @@ Left and right cursor keys move backward and forward a year at a time, respectiv
 ### History of changes
 
 This requires that either *git* or *mercurial* is installed. If an item is selected show a history of changes to the file that contains the item. Otherwise show a history of changes for all etm data files. In either case, choose an integer number of the most recent changes to show or choose 0 to show all changes.
-
-### Export to iCal
-
-If an item is selected, export the item in iCalendar format to the file given by `icsitem_file` in your etmtk.cfg. Otherwise, export active calendars in iCalendar format to the file given by `icscal_file`.
 
 ## Data Organization and Calendars
 
@@ -1474,6 +1524,9 @@ If an item is selected, pressing Shift-X in the gui will export the selected ite
 A relative path from `etmdata` to a folder. If given, files in this folder with the extension `.txt` and `.ics` will automatically kept concurrent using export to iCalendar and import from iCalendar.  I.e., if the `.txt` file is more recent than than the `.ics` then the `.txt` file will be exported to the `.ics` file.  On the other hand, if the `.ics` file is more recent then it will be imported to the `.txt` file. In either case, the contents of the file to be updated will be overwritten with the new content and the last acess/modified times for both will be set to the current time.
 
 Note that the calendar application you use to modify the `.ics` file will impose restrictions on the subsequent content of the `.txt` file. E.g., if the `.txt` file has a note entry, then this note will be exported by etm as a VJOURNAL entry to the `.ics` file. But VJOURNAL entries are not be recognized by many (most) calendar apps. When importing this file to such an application, the note will be omitted and thus will be missing from the `.ics` file after the next export from the application. The note will then be missing from the `.txt` file as well after the next automatic update. Restricting the content to events should be safe with with any calendar application.
+
+Additionally, if an absolute path is entered for `current_icsfolder`,  then ics files corresponding to the entries in `calendars` will be created in this folder and updated as necessary. If there are no entries in calendars, then a single file, `all.ics`, will be created in this folder and updated as necessary. 
+
 
 ### idle_minutes
 
