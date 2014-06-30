@@ -1467,11 +1467,11 @@ If an item is selected, pressing Shift-X in the gui will export the selected ite
 
     icsitem_file: ~/.etm/etmitem.ics
 
-#### sync_file
+#### icssync_folder
 
-    sync_file: ''
+    icssync_folder: ''
 
-A relative path from `etmdata` to an etm data file. If given, this file and the file obtained by replacing the `.txt` extension with the extension `.ics` will automatically kept concurent using export to iCalendar and import from iCalendar.  I.e., if the `.txt` file is more recent than than the `.ics` then the `.txt` file will be exported to the `.ics` file.  On the other hand, if the `.ics` file is more recent then it will be imported to the `.txt` file. In either case, the contents of the file to be updated will be overwritten with the new content and the last acess/modified times for both will be set to the current time.
+A relative path from `etmdata` to a folder. If given, files in this folder with the extension `.txt` and `.ics` will automatically kept concurrent using export to iCalendar and import from iCalendar.  I.e., if the `.txt` file is more recent than than the `.ics` then the `.txt` file will be exported to the `.ics` file.  On the other hand, if the `.ics` file is more recent then it will be imported to the `.txt` file. In either case, the contents of the file to be updated will be overwritten with the new content and the last acess/modified times for both will be set to the current time.
 
 Note that the calendar application you use to modify the `.ics` file will impose restrictions on the subsequent content of the `.txt` file. E.g., if the `.txt` file has a note entry, then this note will be exported by etm as a VJOURNAL entry to the `.ics` file. But VJOURNAL entries are not be recognized by many (most) calendar apps. When importing this file to such an application, the note will be omitted and thus will be missing from the `.ics` file after the next export from the application. The note will then be missing from the `.txt` file as well after the next automatic update. Restricting the content to events should be safe with with any calendar application.
 
@@ -1533,6 +1533,14 @@ Report begin and end are fuzzy parsed dates specifying the default period for re
     c f
 
 In custom view these appear in the report specifications pop-up list. A specification from the list can be selected and, perhaps, modified or an entirely new specification can be entered. See [Reports](#reports) for details. See also the [agenda](#agenda) settings above.
+
+### retain_ids
+
+    retain_ids: false
+    
+If true, the unique ids that etm associates with items will be written to the data files and retained between sessions. If false, new ids will be generated for each session.
+
+Retaining ids enables etm to avoid duplicates when importing and exporting iCalendar files.
 
 ### show_finished
 

@@ -467,25 +467,16 @@ If an item is selected, pressing Shift-X in the gui will export the selected ite
 
     icsitem_file: ~/.etm/etmitem.ics
 
-#### ics_import
+#### icssync_folder
 
-    ics_import:
-        url:  ''
-        file: ''
-        
-If given, pressing Shift-M in the gui will import an iCalendar from `url` and record the content in etm format in `file`, which should be a relative path in the etm datadir to a data file with the extension `.txt`. E.g., with a Google Calendar `ICAL` link, the entry would be similar to
+    icssync_folder: ''
 
-    ics_import:
-        url: https://www.google.com/calendar/ical/xxxxxxx/basic.ics'
-        file: personal/google.txt
-
-#### sync_folder
-
-    sync_folder: ''
-
-A relative path from `etmdata` to a folder. If given, files in this folder with the extension `.txt` and `.ics` will automatically kept concurent using export to iCalendar and import from iCalendar.  I.e., if the `.txt` file is more recent than than the `.ics` then the `.txt` file will be exported to the `.ics` file.  On the other hand, if the `.ics` file is more recent then it will be imported to the `.txt` file. In either case, the contents of the file to be updated will be overwritten with the new content and the last acess/modified times for both will be set to the current time.
+A relative path from `etmdata` to a folder. If given, files in this folder with the extension `.txt` and `.ics` will automatically kept concurrent using export to iCalendar and import from iCalendar.  I.e., if the `.txt` file is more recent than than the `.ics` then the `.txt` file will be exported to the `.ics` file.  On the other hand, if the `.ics` file is more recent then it will be imported to the `.txt` file. In either case, the contents of the file to be updated will be overwritten with the new content and the last acess/modified times for both will be set to the current time.
 
 Note that the calendar application you use to modify the `.ics` file will impose restrictions on the subsequent content of the `.txt` file. E.g., if the `.txt` file has a note entry, then this note will be exported by etm as a VJOURNAL entry to the `.ics` file. But VJOURNAL entries are not be recognized by many (most) calendar apps. When importing this file to such an application, the note will be omitted and thus will be missing from the `.ics` file after the next export from the application. The note will then be missing from the `.txt` file as well after the next automatic update. Restricting the content to events should be safe with with any calendar application.
+
+Additionally, if an absolute path is entered for `current_icsfolder`,  then ics files corresponding to the entries in `calendars` will be created in this folder and updated as necessary. If there are no entries in calendars, then a single file, `all.ics`, will be created in this folder and updated as necessary. 
+
 
 ### idle_minutes
 
