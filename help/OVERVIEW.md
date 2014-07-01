@@ -375,6 +375,13 @@ If an item is selected, then pressing Shift-X in the gui will export the selecte
 
 If `icssync_folder` is given, then files in this folder with the extension `.txt` and `.ics` will automatically kept concurrent using export to iCalendar and import from iCalendar.  I.e., if the `.txt` file is more recent than than the `.ics` then the `.txt` file will be exported to the `.ics` file.  On the other hand, if the `.ics` file is more recent then it will be imported to the `.txt` file. In either case, the contents of the file to be updated will be overwritten with the new content and the last acess/modified times for both will be set to the current time.
 
+If `ics_subscriptions` is given, it should be a list of [URL, FILE] tuples. The URL is a calendar subscription, e.g., for a Google Calendar subscription the URL, FILE tuple would be something like:
+
+    
+      ['https://www.google.com/calendar/ical/.../basic.ics', 'personal/google.txt']
+        
+With this entry, pressing Shift-M in the gui would import the calendar from the URL, convert it from ics to etm format and then write the result to `personal/google.txt` in the etm data directory. Note that this data file should be regarded as read-only since any changes made to it will be lost with the next subscription update. 
+
 Finally, when creating a new item in the etm editor, you can paste an iCalendar entry such as the following VEVENT:
 
     BEGIN:VCALENDAR

@@ -453,7 +453,7 @@ When displaying free times in week view you will be prompted for the shortest pe
 
 Tip: Need to tell someone when you're free in a given week? Jump to that week in week view, press *Ctrl-F*, set the minimum period and then copy and paste the resulting list into an email.
 
-### iCalendar files
+### iCalendar settings
 
 #### icscal_file
 
@@ -477,6 +477,16 @@ Note that the calendar application you use to modify the `.ics` file will impose
 
 Additionally, if an absolute path is entered for `current_icsfolder`,  then ics files corresponding to the entries in `calendars` will be created in this folder and updated as necessary. If there are no entries in calendars, then a single file, `all.ics`, will be created in this folder and updated as necessary. 
 
+#### ics_subscriptions
+
+    ics_subscriptions: []
+    
+A list of (URL, path) tuples for automatic updates. The URL is a calendar subscription, e.g., for a Google Calendar subscription the entry might be something like:
+
+    ics_subscriptions:
+        - ['https://www.google.com/calendar/ical/.../basic.ics', 'personal/dag/google.txt']
+        
+With this entry, pressing Shift-M in the gui would import the calendar from the URL, convert it from ics to etm format and then write the result to `personal/google.txt` in the etm data directory. Note that this data file should be regarded as read-only since any changes made to it will be lost with the next subscription update. 
 
 ### idle_minutes
 

@@ -55,6 +55,7 @@
         Yearly calendar                            Shift-Y   
         History of changes                         Shift-H   
         Export to iCal                             Shift-X   
+        Update calendar subscriptions              Shift-M   
         Reload data from files                     Shift-L   
     Custom                                                   
         Create and display selected report          Return   
