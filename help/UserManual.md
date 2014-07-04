@@ -1653,6 +1653,12 @@ Required settings for text messaging in alerts. Enter the 10-digit area code and
 
 The setting affects only the twelve month calendar display.
 
+### update_minutes
+
+    update_minutes: 15
+    
+Update `current_html`, `current_text` and the files in `icssync_folder` when the number of minutes past the hour modulo `update_minutes` is equal to zero. I.e. with the default, the update would occur on the hour and at 15, 30 and 45 minutes past the hour. Acceptable settings are integers between 1 and 59. Note that with a setting greater than or equal to 30, the update will occur only twice each hour. 
+
 ### vcs_settings
 
     vcs_settings:
