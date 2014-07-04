@@ -377,6 +377,13 @@ If an item is selected, then pressing Shift-X in the gui will export the selecte
 
 If `icssync_folder` is given, then files in this folder with the extension `.txt` and `.ics` will automatically kept concurrent using export to iCalendar and import from iCalendar.  I.e., if the `.txt` file is more recent than than the `.ics` then the `.txt` file will be exported to the `.ics` file.  On the other hand, if the `.ics` file is more recent then it will be imported to the `.txt` file. In either case, the contents of the file to be updated will be overwritten with the new content and the last acess/modified times for both will be set to the current time.
 
+If `ics_subscriptions` is given, it should be a list of [URL, FILE] tuples. The URL is a calendar subscription, e.g., for a Google Calendar subscription the URL, FILE tuple would be something like:
+
+    
+      ['https://www.google.com/calendar/ical/.../basic.ics', 'personal/google.txt']
+        
+With this entry, pressing Shift-M in the gui would import the calendar from the URL, convert it from ics to etm format and then write the result to `personal/google.txt` in the etm data directory. Note that this data file should be regarded as read-only since any changes made to it will be lost with the next subscription update. 
+
 Finally, when creating a new item in the etm editor, you can paste an iCalendar entry such as the following VEVENT:
 
     BEGIN:VCALENDAR
@@ -1503,7 +1510,7 @@ When displaying free times in week view you will be prompted for the shortest pe
 
 Tip: Need to tell someone when you're free in a given week? Jump to that week in week view, press *Ctrl-F*, set the minimum period and then copy and paste the resulting list into an email.
 
-### iCalendar files
+### iCalendar settings
 
 #### icscal_file
 
@@ -1527,6 +1534,16 @@ Note that the calendar application you use to modify the `.ics` file will impose
 
 Additionally, if an absolute path is entered for `current_icsfolder`,  then ics files corresponding to the entries in `calendars` will be created in this folder and updated as necessary. If there are no entries in calendars, then a single file, `all.ics`, will be created in this folder and updated as necessary. 
 
+#### ics_subscriptions
+
+    ics_subscriptions: []
+    
+A list of (URL, path) tuples for automatic updates. The URL is a calendar subscription, e.g., for a Google Calendar subscription the entry might be something like:
+
+    ics_subscriptions:
+        - ['https://www.google.com/calendar/ical/.../basic.ics', 'personal/dag/google.txt']
+        
+With this entry, pressing Shift-M in the gui would import the calendar from the URL, convert it from ics to etm format and then write the result to `personal/google.txt` in the etm data directory. Note that this data file should be regarded as read-only since any changes made to it will be lost with the next subscription update. 
 
 ### idle_minutes
 
@@ -1952,6 +1969,7 @@ Regular expression. Limit the display to items with user matching USER (ignoring
         Yearly calendar                            Shift-Y   
         History of changes                         Shift-H   
         Export to iCal                             Shift-X   
+        Update calendar subscriptions              Shift-M   
         Reload data from files                     Shift-L   
     Custom                                                   
         Create and display selected report          Return   
