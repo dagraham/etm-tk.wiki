@@ -74,7 +74,7 @@ An elaboration of the details of the item to complement the summary.
 
 A time period string such as `1d2h` (1 day 2 hours). For an action, this would be the elapsed time. For a task, this could be an estimate of the time required for completion. For an event, this would be the duration. The ending time of the event would be this much later than the starting datetime.
 
-Tip. Need to determine the appropriate value for `@e` for a flight when you have the departure and arrival datetimes but the timezones are different?  The date calculator (shortcut F5) will accept timezone information so that, e.g., entering the arrival time minus the departure time
+Tip. Need to determine the appropriate value for `@e` for a flight when you have the departure and arrival datetimes but the timezones are different?  The date calculator (shortcut Shift-D) will accept timezone information so that, e.g., entering the arrival time minus the departure time
 
     4/20 6:15p US/Central - 4/20 4:50p Asia/Shanghai
 
