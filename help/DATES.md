@@ -2,7 +2,7 @@
 
 ## Fuzzy dates
 
-When either a *datetime* or an *time period* is to be entered, special formats are used in *etm*. Examples include entering a starting datetime for an item using `@s`, jumping to a date using Ctrl-J and calculating a date using F5.
+When either a *datetime* or an *time period* is to be entered, special formats are used in *etm*. Examples include entering a starting datetime for an item using `@s`, jumping to a date using Ctrl-J and calculating a date using Shift-D.
 
 Suppose, for example, that it is currently 8:30am on Friday, February 15, 2013. Then, *fuzzy dates* would expand into the values illustrated below.
 
@@ -42,7 +42,7 @@ then the data file would contain
 
 but this item would be displayed as starting at ` 8:50am 2013-02-15` on the system in the `US/Eastern` time zone.
 
-Tip. Need to determine the flight time when the departing timezone is different that the arriving timezone?  The date calculator (shortcut F5) will accept timezone information so that, e.g., entering the arrival time minus the departure time
+Tip. Need to determine the flight time when the departing timezone is different that the arriving timezone?  The date calculator (shortcut Shift-D) will accept timezone information so that, e.g., entering the arrival time minus the departure time
 
     4/20 6:15p US/Central - 4/20 4:50p Asia/Shanghai
 
