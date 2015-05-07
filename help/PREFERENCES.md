@@ -392,7 +392,7 @@ Absolute path to the directory for etm.cfg and other etm configuration files.
 
     exportdir: ~/.etm
 
-Absolute path to the directory for export to CSV files.
+Absolute path to the directory for exported CSV files.
 
 ### encoding
 
@@ -405,7 +405,6 @@ The encodings to be used for file IO, the GUI and terminal IO.
     filechange_alert: 'play ~/.etm/sounds/etm_alert.wav'
 
 The command to be executed when etm detects an external change in any of its data files. Leave this command empty to disable the notification.
-
 
 ### fontsize_fixed
 
