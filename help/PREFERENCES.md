@@ -388,6 +388,12 @@ See the discussion of template expansions at the beginning of this tab for other
 
 Absolute path to the directory for etm.cfg and other etm configuration files.
 
+### exportdir
+
+    exportdir: ~/.etm
+
+Absolute path to the directory for exported CSV files.
+
 ### encoding
 
     encoding: {file: utf-8, gui: utf-8, term: utf-8}
