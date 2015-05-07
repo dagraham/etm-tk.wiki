@@ -1457,7 +1457,7 @@ Absolute path to the directory for etm.cfg and other etm configuration files.
 
     exportdir: ~/.etm
 
-Absolute path to the directory for exported CSV files.
+Absolute path to the directory for export to CSV files.
 
 ### encoding
 
