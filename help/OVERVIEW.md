@@ -267,7 +267,9 @@ Tip: Want to see your next appointment with Dr. Jones? Switch to day view and en
 
 ### Week View
 
-Events and occasions displayed graphically by week. Left and right cursor keys change, respectively, to the previous and next week. Up and down cursor keys select, respectively, the previous and next items within the given week. Items can also be selected by moving the mouse over the item. The details for the selected item are displayed at the bottom of the screen. Pressing return with an item selected or double-clicking an item opens a context menu. Control-clicking an unscheduled time opens a dialog to create an event for that date and time.
+Events and occasions displayed graphically by week with one column for each day. Left and right cursor keys change, respectively, to the previous and next week. Up and down cursor keys select, respectively, the previous and next items within the given week. Items can also be selected by moving the mouse over the item. The details for the selected item are displayed at the bottom of the screen. Pressing return with an item selected or double-clicking an item opens a context menu. Control-clicking an unscheduled time opens a dialog to create an event for that date and time.
+
+Days with events that fall outside the 7am - 11pm range will have a red line at the top (earlier than 7am) or at the bottom (later than 11pm).
 
 Tip. You can display a list of busy times or, after providing the needed period in minutes, a list of free times that would accomodate the requirement within the selected week. Both options are in the *View* menu.
 
@@ -275,7 +277,9 @@ Tip. You can display a list of busy times or, after providing the needed period 
 
 Events and occasions displayed graphically by month. Left and right cursor keys change, respectively, to the previous and next month. Up and down cursor keys select, respectively, the previous and next days within the given month. Days can also be selected by moving the mouse over the item. A list of occasions and events for the selected day is displayed at the bottom of the screen. Double clicking a date or pressing *Return* with a date selected opens a dialog to create an item for that date.
 
-The current date and days with occasions are highlighted and day numbers are colored in shades ranging from black to red to reflect the time scheduled for events in the day.
+The current date and days with occasions are highlighted.
+ 
+Days with scheduled events have an *active times* border that wraps clockwise around the date box with 7am - 11am to the right along the top, 11am - 3pm down the right side, 3pm - 7pm to the left along the bottom and 7pm - 11pm upward along the left side.  Days with events scheduled that fall outside the 7am - 11pm range have a red box in the top, left-hand corner of the date box.
 
 Tip. You can display a list of busy times or, after providing the needed period in minutes, a list of free times that would accomodate the requirement within the selected month. Both options are in the *View* menu.
 
