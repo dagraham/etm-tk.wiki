@@ -66,6 +66,8 @@ To start the etm GUI open a terminal window and enter `etm` at the prompt:
 
 If you have not done a system installation of etm you will need first to cd to the directory where you unpacked etm.
 
+Note: if you change the window size and/or position of the etm window on your display and quit etm from the etm file menu, then the closing size and position will be restored when you restart etm.
+
 You can add a command to use the CLI instead of the GUI. For example, to get the complete command line usage information printed to the terminal window just add a question mark:
 
     $ etm ?
