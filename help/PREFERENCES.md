@@ -190,7 +190,7 @@ The command `running` is executed every `action_interval` minutes whenever the a
     agenda_width1: 43,
     agenda_width2: 17,
 
-Sets the number of days with scheduled items to display in agenda view and other parameters affecting the display in the CLI.
+Sets the number of days with scheduled items to display in agenda view and other parameters affecting the display in the CLI. The colors setting only affects output to current_html. 
 
 
 ### alert_default
