@@ -68,6 +68,8 @@ To start the etm GUI open a terminal window and enter `etm` at the prompt:
 
 If you have not done a system installation of etm you will need first to cd to the directory where you unpacked etm.
 
+Note: if you change the window size and/or position of the etm window on your display and quit etm from the etm file menu, then the closing size and position will be restored when you restart etm.
+
 You can add a command to use the CLI instead of the GUI. For example, to get the complete command line usage information printed to the terminal window just add a question mark:
 
     $ etm ?
@@ -1255,7 +1257,7 @@ The command `running` is executed every `action_interval` minutes whenever the a
     agenda_width1: 43,
     agenda_width2: 17,
 
-Sets the number of days with scheduled items to display in agenda view and other parameters affecting the display in the CLI.
+Sets the number of days with scheduled items to display in agenda view and other parameters affecting the display in the CLI. The colors setting only affects output to current_html. 
 
 
 ### alert_default
