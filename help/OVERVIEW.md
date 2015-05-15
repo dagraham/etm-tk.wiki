@@ -452,16 +452,15 @@ or
 
      2014-04-20 18:15-0500
 
-Fuzzy dates (other than relative date expressions) can be used to specify date entries. The local timezone is assumed when none is given.
+Fuzzy dates (other than relative date expressions using `+` or `-`) can be used to specify date entries. The local timezone is assumed when none is given.
 
 ### Available dates calculator
 
-Enter an expression of the form
+Need to see a list of possible dates for a meeting? Get a list of busy dates from each of the members of the group and then use an expression of the form
 
     start; end; busy
 
-where start and end are dates and busy is comma separated list of
-busy dates or busy intervals. E.g., entering
+where start and end are dates and busy is a comma separated list of the busy dates or intervals for the members. E.g., if your group needs to meet between 6/1 and 6/30 and the members indicate that they cannot meet on 6/2, 6/14-6/22, 6/5-6/9, 6/11-6/15 or 6/17-6/29, then entering
 
     6/1; 6/30; 6/2, 6/14-6/22, 6/5-6/9, 6/11-6/15, 6/17-6/29
 
@@ -472,6 +471,8 @@ would give:
     Wed Jun 04
     Tue Jun 10
     Mon Jun 30
+
+as the possible dates for the meeting.
 
 ### Yearly calendar
 

@@ -14,16 +14,18 @@ Suppose, for example, that it is currently 8:30am on Friday, February 15, 2013. 
         -14                  12:00am Friday, February 1
         now                  8:30am Friday, February 15
 
-Note that 12am is the default time when a time is not explicity entered. E.g., `+2/15` in the examples above gives 12:00am on April 15.
+Note that expressions using `+` or `-` give datetimes relative to the current datetime.
+
+12am is the default time when a time is not explicity entered. E.g., `+2/15` in the examples above gives 12:00am on April 15.
 
 To avoid ambiguity, always append either 'a', 'p' or 'h' when entering an hourly time, e.g., use `1p` or `13h`.
 
 ## Time periods
 
-Time periods are entered using the format `DdHhMm` where D, H and M are integers and d, h and m refer to days, hours and minutes respectively. For example:
+Time periods are entered using the format `WwDdHhMm` where W, D, H and M are integers and w, d, h and m refer to weeks, days, hours and minutes respectively. For example:
 
         2h30m                2 hours, 30 minutes
-        7d                   7 days
+        2w3d                 2 weeks, 3 days
         45m                  45 minutes
 
 As an example, if it is currently 8:50am on Friday February 15, 2013, then entering `now + 2d4h30m` into the date calculator would give `2013-02-17 1:20pm`.
