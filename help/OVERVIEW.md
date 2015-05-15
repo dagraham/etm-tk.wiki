@@ -452,7 +452,7 @@ or
 
      2014-04-20 18:15-0500
 
-The local timezone is assumed when none is given.
+Fuzzy dates (other than relative date expressions) can be used to specify date entries. The local timezone is assumed when none is given.
 
 ### Available dates calculator
 
