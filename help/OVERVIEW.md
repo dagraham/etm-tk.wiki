@@ -456,11 +456,11 @@ Fuzzy dates (other than relative date expressions using `+` or `-`) can be used 
 
 ### Available dates calculator
 
-Need to see a list of possible dates for a meeting of a group of people? Get a list of dates that will not work from each of the members of the group and then use the available dates calculator with an expression of the form
+Need to see a list of possible dates for a meeting? Get a list of busy dates from each of the members of the group and then use an expression of the form
 
     start; end; busy
 
-where start and end are dates and busy is comma separated list of the busy dates or intervals for the members. E.g., if your group needs to meet between 6/1 and 6/30 and the members indicate that they cannot meet on 6/2, 6/14-6/22, 6/5-6/9, 6/11-6/15 or 6/17-6/29, then entering
+where start and end are dates and busy is a comma separated list of the busy dates or intervals for the members. E.g., if your group needs to meet between 6/1 and 6/30 and the members indicate that they cannot meet on 6/2, 6/14-6/22, 6/5-6/9, 6/11-6/15 or 6/17-6/29, then entering
 
     6/1; 6/30; 6/2, 6/14-6/22, 6/5-6/9, 6/11-6/15, 6/17-6/29
 
