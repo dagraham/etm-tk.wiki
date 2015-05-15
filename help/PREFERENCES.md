@@ -6,39 +6,39 @@ Configuration options are stored in a file named `etmtk.cfg` which, by default, 
 
 The following template expansions can be used in `alert_displaycmd`, `alert_template`, `alert_voicecmd`, `email_template`, `sms_message` and `sms_subject` below.
 
-### `!summary!`
+* `!summary!`
 
 the item's summary (this will be used as the subject of email and message alerts)
 
-### `!start_date!`
+* `!start_date!`
 
 the starting date of the event
 
-### `!start_time!`
+* `!start_time!`
 
 the starting time of the event
 
-### `!time_span!`
+* `!time_span!`
 
 the time span of the event (see below)
 
-### `!alert_time!`
+* `!alert_time!`
 
 the time the alert is triggered
 
-### `!time_left!`
+* `!time_left!`
 
 the time remaining until the event starts
 
-### `!when!`
+* `!when!`
 
 the time remaining until the event starts as a sentence (see below)
 
-### `!d!`
+* `!d!`
 
 the item's `@d` (description)
 
-### `!l!`
+* `!l!`
 
 the item's `@l` (location)
 
