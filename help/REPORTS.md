@@ -1,12 +1,10 @@
 # Custom view
 
-You can create a custom display of your items using either the *custom view* in the GUI or the "c" command in the CLI. In both cases, you enter a specification that determines which items will be displayed and how they will be grouped and sorted. This *specification* is created by entering a *type character*, either "a" or "c", followed by a *groupby setting* and, perhaps, by one or more *report options*:
+You can create a custom display of your items using either the *custom view* in the GUI or the "c" command in the CLI. In both cases, you enter a specification that determines which items will be displayed and how they will be grouped and sorted. 
 
-    <a|c> <groupby setting> [options]
+A view *specification* begins with a *type character*, either "a" or "c", followed by a *groupby setting* and then, perhaps, by one or more *options*. This specification determines which items will appear in the report and how the items will be organized and displayed.
 
-Together, the type character, groupby setting and options determine which items will appear in the report and how they will be organized and displayed.
-
-## Custom view type characters
+## View type
 
 - **a**: action
 
@@ -30,7 +28,7 @@ A semicolon separated list that determines how items will be grouped and sorted.
 
 - u:   user
 
-and/or a *date specifications*. A *date specification* is either
+and/or a *date specifications* where a *date specification* is either
 
 - w:   week number
 
@@ -58,7 +56,7 @@ When a date specification is not included in the groupby setting, undated notes 
 
 Within groups, items are automatically sorted by date, type and time.
 
-### Groupby examples
+## Groupby examples
 
 For example, the specification `c ddd, MMM dd yyyy` would group by year, month and day together to give output such as
 
@@ -68,7 +66,7 @@ For example, the specification `c ddd, MMM dd yyyy` would group by year, month a
         items for April 2
     ...
 
-On the other hand, the specificaton `a w; u; k[0]; k[1:]` would group by week number, user and keywords to give output such as
+On the other hand, the specification `a w; u; k[0]; k[1:]` would group by week number, user and keywords to give output such as
 
     13.1) 2014 Week 14: Mar 31 - Apr 6
        6.3) agent 1
@@ -121,9 +119,9 @@ Suppose that keywords have the format `client:project`. Then grouping by year an
              0.7) project 2
                 0.7) Activity 23
 
-## Options
+## View Options
 
-Report options are listed below. Report types `c` supports all options except `-d`. Report type `a` supports all options except `-o` and `-h`. These options can be used to further limit which items are displayed.
+View options are listed below. View type `c` supports all options except `-d`. Type `a` supports all options except `-o` and `-h`. These options can be used to further limit which items are displayed.
 
 ### -b  BEGIN_DATE
 
@@ -133,7 +131,7 @@ Fuzzy parsed date. Limit the display of dated items to those with datetimes fall
 
 Regular expression. Limit the display to items with contexts matching CONTEXT (ignoring case). Prepend an exclamation mark, i.e., use !CONTEXT rather than CONTEXT, to limit the display to items which do NOT have contexts matching CONTEXT.
 
-### -d DEPTH
+### -d DEPTH (currently broken)
 
 CLI only. In the GUI use *View/Set outline depth*. The default, `-d 0`, includes all outline levels. Use `-d 1` to include only level 1, `-d 2` to include levels 1 and 2 and so forth. This setting applies to the CLI only. In the GUI use the command *set outline depth*.
 
