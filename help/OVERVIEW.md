@@ -512,7 +512,7 @@ Gives a display such as
       20 21 22 23 24 25 26    17 18 19 20 21 22 23    22 23 24 25 26 27 28
       27 28 29 30 31          24 25 26 27 28 29 30    29 30 31
 
-Left and right cursor keys move backward and forward a year at a time, respectively, and pressing the space bar returns to the current year.
+Left and right cursor keys move backward and forward a year at a time, respectively, and pressing the Home key returns to the current year.
 
 ### History of changes
 
