@@ -102,7 +102,7 @@ in an action would give this expansion in an action template:
 
     action_minutes: 6
 
-Round action times up to the nearest `action_minutes` in action reports. Possible choices are 1, 6, 12, 15, 30 and 60. With 1, no rounding is done and times are reported as integer minutes. Otherwise, the prescribed rounding is done and times are reported as floating point hours.
+Round action times up to the nearest `action_minutes` in action custom view. Possible choices are 1, 6, 12, 15, 30 and 60. With 1, no rounding is done and times are reported as integer minutes. Otherwise, the prescribed rounding is done and times are reported as floating point hours.
 
 ### action_rates
 
@@ -136,7 +136,7 @@ would aggregate to
 
     action_template: '!hours!h) !label! (!count!)'
 
-Used for action reports. With the above settings for `action_minutes` and `action_template`, a report might appear as follows:
+Used for action type custom view. With the above settings for `action_minutes` and `action_template`, a report might appear as follows:
 
     27.5h) Client 1 (3)
         4.9h) Project A (1)
@@ -292,7 +292,7 @@ Note. Windows users should place each absolute path in quotes and escape backsla
 
 - Reports
 
-    Each line in a reports file provides a possible reports specification. These are available when using the CLI `m` command and in the GUI custom view. See [Reports](#reports) for details.
+    Each line in a reports file provides a possible reports specification. These are available when using the CLI `m` command and in the GUI custom view. See [Custom](#custom) for details.
 
 - Users
 
