@@ -8,7 +8,7 @@ A view *specification* begins with a *type character*, either `a` or `c`, follow
 
 - **a**: action
 
-    A report of expenditures of time and money recorded in *actions* with output formatted using `action_template` computations and expansions. See [Preferences](#preferences) for further details about the role of `action_template` in formatting action report output. Note that only *actions* are included in this view and, by default, all actions in your active calendars will be included.
+    Expenditures of time and money recorded in *actions* with output formatted using `action_template` computations and expansions. See [Preferences](#preferences) for further details about the role of `action_template` in formatting actions output. Note that only *actions* are included in this view and, by default, all actions in your active calendars will be included.
 
 - **c**: composite
 
@@ -97,7 +97,7 @@ With the heirarchial elements, file path and keyword, it is possible to use part
 
 Suppose that keywords have the format `client:project`. Then grouping by year and month, then client and finally project to give output such as
 
-    report: a MMM yyyy; u; k[0]; k[1] -b 1 -e +1/1
+    specification: a MMM yyyy; u; k[0]; k[1] -b 1 -e +1/1
 
     13.1) Feb 2014
        6.3) agent 1
@@ -135,10 +135,10 @@ Regular expression. Limit the display to items with contexts matching CONTEXT (i
 
 CLI only. In the GUI use *View/Set outline depth*. The default, `-d 0`, includes all outline levels. Use `-d 1` to include only level 1, `-d 2` to include levels 1 and 2 and so forth. This setting applies to the CLI only. In the GUI use the command *set outline depth*.
 
-For example, modifying the report above by adding `-d 3` would give the
+For example, modifying the specification above by adding `-d 3` would give the
 following:
 
-    report: a MMM yyyy; u; k[0]; k[1] -b 1 -e +1/1 -d 3
+    specification: a MMM yyyy; u; k[0]; k[1] -b 1 -e +1/1 -d 3
 
     13.1) Feb 2014
        6.3) agent 1
@@ -167,7 +167,7 @@ Regular expression. Limit the display to items with a location matching LOCATION
 
 ### -o OMIT
 
-String. Composite reports only. Show/hide a)ctions, d)elegated tasks, e)vents, g)roup tasks, n)otes, o)ccasions and/or other t)asks. For example, `-o on` would show everything except occasions and notes and `-o !on` would show only occasions and notes.
+String. Composite type only. Show/hide a)ctions, d)elegated tasks, e)vents, g)roup tasks, n)otes, o)ccasions and/or other t)asks. For example, `-o on` would show everything except occasions and notes and `-o !on` would show only occasions and notes.
 
 ### -s SUMMARY
 
@@ -175,7 +175,7 @@ Regular expression. Limit the display to items containing SUMMARY (ignoring case
 
 ### -S SEARCH
 
-Regular expression. Composite reports only. Limit the display to items containing SEARCH (ignoring case) anywhere in the *item* or its file path. Prepend an exclamation mark, i.e., use !SEARCH rather than SEARCH, to limit the display to items which do NOT contain SEARCH in the item or its file path.
+Regular expression. Composite type only. Limit the display to items containing SEARCH (ignoring case) anywhere in the *item* or its file path. Prepend an exclamation mark, i.e., use !SEARCH rather than SEARCH, to limit the display to items which do NOT contain SEARCH in the item or its file path.
 
 ### -t TAGS
 
