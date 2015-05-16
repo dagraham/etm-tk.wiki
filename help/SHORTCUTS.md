@@ -18,7 +18,7 @@
         ----                                                 
         Quit                                        Ctrl-Q   
     View                                                     
-        Home                                        Space    
+        Home                                        Home    
         Show remaining alerts for today               A      
         Jump to date                                  J      
         ----                                                 
