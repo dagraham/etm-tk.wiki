@@ -207,7 +207,7 @@ All views display only items consistent with the current choices of active calen
 
 If a (case-insensitive) filter is entered then the display in all views other than week, month and custom view will be limited to items that match somewhere in either the branch or the leaf.  Relevant branches will automatically be expanded to show matches.
 
-In day, week and month views, pressing the space bar will move the display to the current date. In all other views, pressing the space bar will move the display to the first item in the outline.
+In day, week and month views, pressing the Home key will move the display to the current date. In all other views, pressing the Home key will move the display to the first item in the outline.
 
 In day, week and month views, pressing *J* will first prompt for a fuzzy-parsed date and then "jump" to the specified date.
 
@@ -512,7 +512,7 @@ Gives a display such as
       20 21 22 23 24 25 26    17 18 19 20 21 22 23    22 23 24 25 26 27 28
       27 28 29 30 31          24 25 26 27 28 29 30    29 30 31
 
-Left and right cursor keys move backward and forward a year at a time, respectively, and pressing the spacebar returns to the current year.
+Left and right cursor keys move backward and forward a year at a time, respectively, and pressing the space bar returns to the current year.
 
 ### History of changes
 
