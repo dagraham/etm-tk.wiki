@@ -94,8 +94,8 @@ You can add a command to use the CLI instead of the GUI. For example, to get the
                 expansion.)
         d ARG   display the day view using ARG, if given, as a filter.
         k ARG   display the keywords view using ARG, if given, as a filter.
-        m INT   display a report using the remaining argument, which must be a
-                positive integer, to display a report using the corresponding
+        m INT   display a custom view using the remaining argument, which must be 
+                a positive integer, to display a report using the corresponding
                 entry from the file given by report_specifications in etmtk.cfg.
                 Use ? m to display the numbered list of entries from this file.
         n ARG   display the notes view using ARG, if given, as a filter.
@@ -223,9 +223,9 @@ In all views other than week and month view, pressing *L* will toggle the displa
 
 In all views other than week and month view, pressing *S* will show a text verion of the current display suitable for copy and paste. The text version will respect the current outline depth in the view.
 
-In custom view it is possible to export the current report in either text or CSV (comma separated values) format to a file of your choosing.
+In custom view it is possible to export the current view in either text or CSV (comma separated values) format to a file of your choosing.
 
-Note. In custom view you need to move the focus from the report specification entry field in order for the shortcuts *O*, *L* and *S* to work.
+Note. In custom view you need to move the focus from the view specification entry field in order for the shortcuts *O*, *L* and *S* to work.
 
 In all views:
 
@@ -309,7 +309,7 @@ All notes grouped and sorted by keyword and summary.
 
 ### Custom View
 
-Design your own view. See [Custom view](#reports) for details.
+Design your own view. See [Custom view](#custom) for details.
 
 ## Creating New Items
 
