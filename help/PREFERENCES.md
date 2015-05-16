@@ -136,7 +136,7 @@ would aggregate to
 
     action_template: '!hours!h) !label! (!count!)'
 
-Used for action type custom view. With the above settings for `action_minutes` and `action_template`, a report might appear as follows:
+Used for action type custom view. With the above settings for `action_minutes` and `action_template`, a custom view might appear as follows:
 
     27.5h) Client 1 (3)
         4.9h) Project A (1)
@@ -170,7 +170,7 @@ Available template expansions for `action_template` include:
 
 - `!total!`: the sum of `!value!` and `!charge!`.
 
-Note: when aggregating amounts in action reports, billing and markup rates are applied first to times and expenses for individual actions and the resulting amounts are then aggregated. Similarly, when times are rounded up, the rounding is done for individual actions and the results are then aggregated.
+Note: when aggregating amounts in action type custom view, billing and markup rates are applied first to times and expenses for individual actions and the resulting amounts are then aggregated. Similarly, when times are rounded up, the rounding is done for individual actions and the results are then aggregated.
 
 ### action_timer
 
@@ -551,7 +551,7 @@ Report begin and end are fuzzy parsed dates specifying the default period for re
     c ddd MMM d yyyy
     c f
 
-In custom view these appear in the report specifications pop-up list. A specification from the list can be selected and, perhaps, modified or an entirely new specification can be entered. See [Reports](#reports) for details. See also the [agenda](#agenda) settings above.
+In custom view these appear in the report specifications pop-up list. A specification from the list can be selected and, perhaps, modified or an entirely new specification can be entered. See [Custom](#custom) for details. See also the [agenda](#agenda) settings above.
 
 ### retain_ids
 
