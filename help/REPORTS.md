@@ -8,7 +8,7 @@ A view *specification* begins with a *type character*, either `a` or `c`, follow
 
 - **a**: action
 
-    Expenditures of time and money recorded in *actions* with output formatted using `action_template` computations and expansions. See [Preferences](#preferences) for further details about the role of `action_template` in formatting action report output. Note that only *actions* are included in this view and, by default, all actions in your active calendars will be included.
+    Expenditures of time and money recorded in *actions* with output formatted using `action_template` computations and expansions. See [Preferences](#preferences) for further details about the role of `action_template` in formatting actions output. Note that only *actions* are included in this view and, by default, all actions in your active calendars will be included.
 
 - **c**: composite
 
