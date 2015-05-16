@@ -292,7 +292,7 @@ Note. Windows users should place each absolute path in quotes and escape backsla
 
 - Reports
 
-    Each line in a reports file provides a possible reports specification. These are available when using the CLI `m` command and in the GUI custom view. See [Reports](#custom) for details.
+    Each line in a reports file provides a possible reports specification. These are available when using the CLI `m` command and in the GUI custom view. See [Reports](#custom view) for details.
 
 - Users
 
@@ -551,7 +551,7 @@ Report begin and end are fuzzy parsed dates specifying the default period for re
     c ddd MMM d yyyy
     c f
 
-In custom view these appear in the report specifications pop-up list. A specification from the list can be selected and, perhaps, modified or an entirely new specification can be entered. See [Reports](#custom) for details. See also the [agenda](#agenda) settings above.
+In custom view these appear in the report specifications pop-up list. A specification from the list can be selected and, perhaps, modified or an entirely new specification can be entered. See [Reports](#custom view) for details. See also the [agenda](#agenda) settings above.
 
 ### retain_ids
 
