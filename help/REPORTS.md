@@ -121,7 +121,7 @@ Suppose that keywords have the format `client:project`. Then grouping by year an
 
 ## View Options
 
-View options are listed below. View type `c` supports all options except `-d`. Type `a` supports all options except `-o` and `-h`. These options can be used to further limit which items are displayed.
+View options are listed below. View type `c` supports all options except `-d`. Type `a` supports all options except `-o`. These options can be used to further limit which items are displayed.
 
 ### -b  BEGIN_DATE
 
