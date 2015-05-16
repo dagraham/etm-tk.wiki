@@ -292,7 +292,7 @@ Note. Windows users should place each absolute path in quotes and escape backsla
 
 - Reports
 
-    Each line in a reports file provides a possible reports specification. These are available when using the CLI `m` command and in the GUI custom view. See [Custom](#custom) for details.
+    Each line in a reports file provides a possible reports specification. These are available when using the CLI `m` command and in the GUI custom view. See [Reports](#custom view) for details.
 
 - Users
 
