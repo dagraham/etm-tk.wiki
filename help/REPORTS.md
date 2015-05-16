@@ -195,6 +195,6 @@ Regular expression. Limit the display to items with user matching USER (ignoring
 
 ## Saving view specifications
 
-You can save view specifications in your specifications file, `~./etm/reports.cfg` by default and then select them in the selection box at the bottom of the custom view window in the GUI or from a list in the CLI.
+You can save view specifications in your specifications file, `~./etm/reports.cfg` by default, and then select them in the selection box at the bottom of the custom view window in the GUI or from a list in the CLI.
 
 You can also add specifications to file in the GUI by selecting any item from the list and then replacing the content with anything you like. Press *Return* to *add* your specification temporarily to the list. *Note that the original entry will not be affected.*  When you leave the custom view you will have an opportunity to save the additions you have made. If you choose a file, your additions will be inserted into the list and it will be opened for editing. 
