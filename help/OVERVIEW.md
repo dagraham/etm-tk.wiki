@@ -176,12 +176,12 @@ You can add a question mark to a command to get details about the commmand, e.g.
     Options include:
         -b begin date
         -c context regex
-        -d depth (CLI a reports only)
+        -d depth (CLI type a only)
         -e end date
         -f file regex
         -k keyword regex
         -l location regex
-        -o omit (r reports only)
+        -o omit (type c only)
         -s summary regex
         -S search regex
         -t tags regex
@@ -309,7 +309,7 @@ All notes grouped and sorted by keyword and summary.
 
 ### Custom View
 
-Design your own view. See [Reports](#reports) for details.
+Design your own view. See [Custom view](#reports) for details.
 
 ## Creating New Items
 
