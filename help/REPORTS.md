@@ -2,7 +2,7 @@
 
 You can create a custom display of your items using either the *custom view* in the GUI or the "c" command in the CLI. In both cases, you enter a specification that determines which items will be displayed and how they will be grouped and sorted. 
 
-A view *specification* begins with a *type character*, either "a" or "c", followed by a *groupby setting* and then, perhaps, by one or more *options*. 
+A view *specification* begins with a *type character*, either `a` or `c`, followed by a *groupby setting* and then, perhaps, by one or more *options*. 
 
 ## View type
 
