@@ -8,7 +8,7 @@ A record of the expenditure of time (`@e`) and/or money (`@x`). Actions are not 
 
         ~ picked up lumber and paint @s mon 3p @e 1h15m @x 127.32
 
-Entries such as `@s mon 3p`, `@e 1h15m` and `@x 127.32` are discussed below under *Item details*. Action entries form the basis for time and expense billing using action reports - see [Custom view](#reports) for details.
+Entries such as `@s mon 3p`, `@e 1h15m` and `@x 127.32` are discussed below under *Item details*. Action entries form the basis for time and expense billing using action reports - see [REPORTS](#custom) for details.
 
 Tip: You can use either path or keyword or a combination of the two to organize your actions.
 
