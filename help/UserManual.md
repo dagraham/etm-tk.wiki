@@ -96,9 +96,9 @@ You can add a command to use the CLI instead of the GUI. For example, to get the
                 expansion.)
         d ARG   display the day view using ARG, if given, as a filter.
         k ARG   display the keywords view using ARG, if given, as a filter.
-        m INT   display a custom view using the remaining argument, which must be 
-                a positive integer, to display a report using the corresponding
-                entry from the file given by report_specifications in etmtk.cfg.
+        m INT   display a custom view using the remaining argument, which 
+                must be a positive integer, to display a custom view using the 
+                corresponding entry from the file given by report_specifications in etmtk.cfg.
                 Use ? m to display the numbered list of entries from this file.
         n ARG   display the notes view using ARG, if given, as a filter.
         N ARGS  Create a new item using the remaining arguments as the item
@@ -578,7 +578,7 @@ A record of the expenditure of time (`@e`) and/or money (`@x`). Actions are not 
 
         ~ picked up lumber and paint @s mon 3p @e 1h15m @x 127.32
 
-Entries such as `@s mon 3p`, `@e 1h15m` and `@x 127.32` are discussed below under *Item details*. Action entries form the basis for time and expense billing using action reports - see [Custom view](#custom-view) for details.
+Entries such as `@s mon 3p`, `@e 1h15m` and `@x 127.32` are discussed below under *Item details*. Action entries form the basis for time and expense billing using action type custom views - see [Custom view](#custom-view) for details.
 
 Tip: You can use either path or keyword or a combination of the two to organize your actions.
 
