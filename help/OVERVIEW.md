@@ -309,7 +309,7 @@ All notes grouped and sorted by keyword and summary.
 
 ### Custom View
 
-Design your own view. See [Reports](#custom-view) for details.
+Design your own view. See [Custom view](#custom-view) for details.
 
 ## Creating New Items
 
