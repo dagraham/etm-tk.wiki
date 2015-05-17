@@ -307,7 +307,7 @@ Note: Items that you have "commented out" by beginning the item with a `#` will 
 
 All notes grouped and sorted by keyword and summary.
 
-### Custom View
+### Custom
 
 Design your own view. See [Custom view](#custom-view) for details.
 
