@@ -96,8 +96,8 @@ You can add a command to use the CLI instead of the GUI. For example, to get the
                 expansion.)
         d ARG   display the day view using ARG, if given, as a filter.
         k ARG   display the keywords view using ARG, if given, as a filter.
-        m INT   display a report using the remaining argument, which must be a
-                positive integer, to display a report using the corresponding
+        m INT   display a custom view using the remaining argument, which must be 
+                a positive integer, to display a report using the corresponding
                 entry from the file given by report_specifications in etmtk.cfg.
                 Use ? m to display the numbered list of entries from this file.
         n ARG   display the notes view using ARG, if given, as a filter.
@@ -178,12 +178,12 @@ You can add a question mark to a command to get details about the commmand, e.g.
     Options include:
         -b begin date
         -c context regex
-        -d depth (CLI a reports only)
+        -d depth (CLI type a only)
         -e end date
         -f file regex
         -k keyword regex
         -l location regex
-        -o omit (r reports only)
+        -o omit (type c only)
         -s summary regex
         -S search regex
         -t tags regex
@@ -209,7 +209,7 @@ All views display only items consistent with the current choices of active calen
 
 If a (case-insensitive) filter is entered then the display in all views other than week, month and custom view will be limited to items that match somewhere in either the branch or the leaf.  Relevant branches will automatically be expanded to show matches.
 
-In day, week and month views, pressing the space bar will move the display to the current date. In all other views, pressing the space bar will move the display to the first item in the outline.
+In day, week and month views, pressing the Home key will move the display to the current date. In all other views, pressing the Home key will move the display to the first item in the outline.
 
 In day, week and month views, pressing *J* will first prompt for a fuzzy-parsed date and then "jump" to the specified date.
 
@@ -225,9 +225,9 @@ In all views other than week and month view, pressing *L* will toggle the displa
 
 In all views other than week and month view, pressing *S* will show a text verion of the current display suitable for copy and paste. The text version will respect the current outline depth in the view.
 
-In custom view it is possible to export the current report in either text or CSV (comma separated values) format to a file of your choosing.
+In custom view it is possible to export the current view in either text or CSV (comma separated values) format to a file of your choosing.
 
-Note. In custom view you need to move the focus from the report specification entry field in order for the shortcuts *O*, *L* and *S* to work.
+Note. In custom view you need to move the focus from the view specification entry field in order for the shortcuts *O*, *L* and *S* to work.
 
 In all views:
 
@@ -309,9 +309,9 @@ Note: Items that you have "commented out" by beginning the item with a `#` will 
 
 All notes grouped and sorted by keyword and summary.
 
-### Custom View
+### Custom
 
-Design your own view. See [Reports](#reports) for details.
+Design your own view. See [Custom view](#custom-view) for details.
 
 ## Creating New Items
 
@@ -514,7 +514,7 @@ Gives a display such as
       20 21 22 23 24 25 26    17 18 19 20 21 22 23    22 23 24 25 26 27 28
       27 28 29 30 31          24 25 26 27 28 29 30    29 30 31
 
-Left and right cursor keys move backward and forward a year at a time, respectively, and pressing the spacebar returns to the current year.
+Left and right cursor keys move backward and forward a year at a time, respectively, and pressing the Home key returns to the current year.
 
 ### History of changes
 
@@ -578,7 +578,7 @@ A record of the expenditure of time (`@e`) and/or money (`@x`). Actions are not 
 
         ~ picked up lumber and paint @s mon 3p @e 1h15m @x 127.32
 
-Entries such as `@s mon 3p`, `@e 1h15m` and `@x 127.32` are discussed below under *Item details*. Action entries form the basis for time and expense billing using action reports - see [Reports](#reports) for details.
+Entries such as `@s mon 3p`, `@e 1h15m` and `@x 127.32` are discussed below under *Item details*. Action entries form the basis for time and expense billing using action reports - see [Custom view](#custom-view) for details.
 
 Tip: You can use either path or keyword or a combination of the two to organize your actions.
 
@@ -1169,7 +1169,7 @@ in an action would give this expansion in an action template:
 
     action_minutes: 6
 
-Round action times up to the nearest `action_minutes` in action reports. Possible choices are 1, 6, 12, 15, 30 and 60. With 1, no rounding is done and times are reported as integer minutes. Otherwise, the prescribed rounding is done and times are reported as floating point hours.
+Round action times up to the nearest `action_minutes` in action custom view. Possible choices are 1, 6, 12, 15, 30 and 60. With 1, no rounding is done and times are reported as integer minutes. Otherwise, the prescribed rounding is done and times are reported as floating point hours.
 
 ### action_rates
 
@@ -1203,7 +1203,7 @@ would aggregate to
 
     action_template: '!hours!h) !label! (!count!)'
 
-Used for action reports. With the above settings for `action_minutes` and `action_template`, a report might appear as follows:
+Used for action type custom view. With the above settings for `action_minutes` and `action_template`, a custom view might appear as follows:
 
     27.5h) Client 1 (3)
         4.9h) Project A (1)
@@ -1237,7 +1237,7 @@ Available template expansions for `action_template` include:
 
 - `!total!`: the sum of `!value!` and `!charge!`.
 
-Note: when aggregating amounts in action reports, billing and markup rates are applied first to times and expenses for individual actions and the resulting amounts are then aggregated. Similarly, when times are rounded up, the rounding is done for individual actions and the results are then aggregated.
+Note: when aggregating amounts in action type custom view, billing and markup rates are applied first to times and expenses for individual actions and the resulting amounts are then aggregated. Similarly, when times are rounded up, the rounding is done for individual actions and the results are then aggregated.
 
 ### action_timer
 
@@ -1359,7 +1359,7 @@ Note. Windows users should place each absolute path in quotes and escape backsla
 
 - Reports
 
-    Each line in a reports file provides a possible reports specification. These are available when using the CLI `m` command and in the GUI custom view. See [Reports](#reports) for details.
+    Each line in a reports file provides a possible reports specification. These are available when using the CLI `m` command and in the GUI custom view. See [Custom view](#custom-view) for details.
 
 - Users
 
@@ -1618,7 +1618,8 @@ Report begin and end are fuzzy parsed dates specifying the default period for re
     c ddd MMM d yyyy
     c f
 
-In custom view these appear in the report specifications pop-up list. A specification from the list can be selected and, perhaps, modified or an entirely new specification can be entered. See [Reports](#reports) for details. See also the [agenda](#agenda) settings above.
+In custom view these appear in the report specifications pop-up list. A specification from the list can be selected and, perhaps, modified or an entirely new specification can be entered. 
+See [Custom view](#custom-view) for details. See also the [agenda](#agenda) settings above.
 
 ### retain_ids
 
@@ -1733,33 +1734,25 @@ In the day view, all non-repeating, dated items are shown. Additionally all repe
 
 If yearfirst is true, the YY-MM-DD format will have precedence over MM-DD-YY in an ambiguous date. See also `dayfirst`.
 
-# Reports
+# Custom view
 
-To create a report open the custom view in the GUI. If you have entries in your report specifications file, `~./etm/reports.cfg` by default, you can choose one of them in the selection box at the bottom of the window.
+You can create a custom display of your items using either the *custom view* in the GUI or the "c" command in the CLI. In both cases, you enter a specification that determines which items will be displayed and how they will be grouped and sorted. 
 
-You can also add report specifications to the list by selecting any item from the list and then replacing the content with anything you like. Press *Return* to *add* your specification temporarily to the list. *Note that the original entry will not be affected.*  When you leave the custom view you will have an opportunity to save the additions you have made. If you choose a file, your additions will be inserted into the list and it will be opened for editing. 
+A view *specification* begins with a *type character*, either `a` or `c`, followed by a *groupby setting* and then, perhaps, by one or more view *options*. 
 
-When you have selected a report specification, press *Return* to generate the report and display it.
+## View type
 
-A *report specification* is created by entering a report *type character*, either "a" or "c", followed by a *groupby setting* and, perhaps, by one or more *report options*:
+- **a**: action
 
-    <a|c> <groupby setting> [options]
+    Expenditures of time and money recorded in *actions* with output formatted using `action_template` computations and expansions. See [Preferences](#preferences) for further details about the role of `action_template` in formatting actions output. Note that only *actions* are included in this view and, by default, all actions in your active calendars will be included.
 
-Together, the type character, groupby setting and options determine which items will appear in the report and how they will be organized and displayed.
+- **c**: composite
 
-## Report type characters
-
-- **a**: action report.
-
-    A report of expenditures of time and money recorded in *actions* with output formatted using `action_template` computations and expansions. See [Preferences](#preferences) for further details about the role of `action_template` in formatting action report output.
-
-- **c**: composite report.
-
-    Any item types, including actions, but without `action_template` computations and expansions. Note that only unfinished tasks and unfinished instances of repeating tasks will be displayed.
+    Any item types, including actions, but without `action_template` computations and expansions. Note that only unfinished tasks and unfinished instances of repeating tasks will be displayed. By default, all items from your active calendars will be included.
 
 ## Groupby setting
 
-A semicolon separated list that determines how items will be grouped and sorted. Possible elements include *date specifications* and elements from
+A semicolon separated list that determines how items will be grouped and sorted. Possible elements include elements from
 
 - c:   context
 
@@ -1771,7 +1764,7 @@ A semicolon separated list that determines how items will be grouped and sorted.
 
 - u:   user
 
-A *date specification* is either
+and/or a *date specifications* where a *date specification* is either
 
 - w:   week number
 
@@ -1793,7 +1786,15 @@ or a combination of one or more of the following:
 
 - dddd:   locale specific week day: Monday - Sunday
 
-For example, the report specification `c ddd, MMM dd yyyy` would group by year, month and day together to give output such as
+Note that the groupby specification affects which items will be displayed. Items that are missing an element specified in `groupby` will be omitted from the output. E.g., undated tasks and notes will be omitted when a date specification is included, items without keywords will be omitted when `k` is included and so forth.
+
+When a date specification is not included in the groupby setting, undated notes and tasks will be potentially included, but only those instances of dated items that correspond to the *relevant datetime* of the item of the item will be included, where the *relevant datetime* is the past due date for any past due tasks, the starting datetime for any non-repeating item and the datetime of the next instance for any repeating item.
+
+Within groups, items are automatically sorted by date, type and time.
+
+## Groupby examples
+
+For example, the specification `c ddd, MMM dd yyyy` would group by year, month and day together to give output such as
 
     Fri, Apr 1 2011
         items for April 1
@@ -1801,7 +1802,7 @@ For example, the report specification `c ddd, MMM dd yyyy` would group by year, 
         items for April 2
     ...
 
-On the other hand, the report specificaton `a w; u; k[0]; k[1:]` would group by week number, user and keywords to give output such as
+On the other hand, the specification `a w; u; k[0]; k[1:]` would group by week number, user and keywords to give output such as
 
     13.1) 2014 Week 14: Mar 31 - Apr 6
        6.3) agent 1
@@ -1832,7 +1833,7 @@ With the heirarchial elements, file path and keyword, it is possible to use part
 
 Suppose that keywords have the format `client:project`. Then grouping by year and month, then client and finally project to give output such as
 
-    report: a MMM yyyy; u; k[0]; k[1] -b 1 -e +1/1
+    specification: a MMM yyyy; u; k[0]; k[1] -b 1 -e +1/1
 
     13.1) Feb 2014
        6.3) agent 1
@@ -1854,15 +1855,9 @@ Suppose that keywords have the format `client:project`. Then grouping by year an
              0.7) project 2
                 0.7) Activity 23
 
-Items that are missing an element specified in `groupby` will be omitted from the output. E.g., undated tasks and notes will be omitted when a date specification is included, items without keywords will be omitted when `k` is included and so forth.
+## View Options
 
-When a date specification is not included in the groupby setting, undated notes and tasks will be potentially included, but only those instances of dated items that correspond to the *relevant datetime* of the item of the item will be included, where the *relevant datetime* is the past due date for any past due tasks, the starting datetime for any non-repeating item and the datetime of the next instance for any repeating item.
-
-Within groups, items are automatically sorted by date, type and time.
-
-## Options
-
-Report options are listed below. Report types `c` supports all options except `-d`. Report type `a` supports all options except `-o` and `-h`.
+View options are listed below. View type `c` supports all options except `-d`. Type `a` supports all options except `-o`. These options can be used to further limit which items are displayed.
 
 ### -b  BEGIN_DATE
 
@@ -1872,14 +1867,14 @@ Fuzzy parsed date. Limit the display of dated items to those with datetimes fall
 
 Regular expression. Limit the display to items with contexts matching CONTEXT (ignoring case). Prepend an exclamation mark, i.e., use !CONTEXT rather than CONTEXT, to limit the display to items which do NOT have contexts matching CONTEXT.
 
-### -d DEPTH
+### -d DEPTH (currently broken)
 
 CLI only. In the GUI use *View/Set outline depth*. The default, `-d 0`, includes all outline levels. Use `-d 1` to include only level 1, `-d 2` to include levels 1 and 2 and so forth. This setting applies to the CLI only. In the GUI use the command *set outline depth*.
 
-For example, modifying the report above by adding `-d 3` would give the
+For example, modifying the specification above by adding `-d 3` would give the
 following:
 
-    report: a MMM yyyy; u; k[0]; k[1] -b 1 -e +1/1 -d 3
+    specification: a MMM yyyy; u; k[0]; k[1] -b 1 -e +1/1 -d 3
 
     13.1) Feb 2014
        6.3) agent 1
@@ -1904,11 +1899,11 @@ Regular expression. Limit the display to items with contexts matching KEYWORD (i
 
 ### -l LOCATION
 
-Regular expression. Limit the display to items with location matching LOCATION (ignoring case). Prepend an exclamation mark, i.e., use !LOCATION rather than LOCATION, to limit the display to items which do NOT have a location that matches LOCATION.
+Regular expression. Limit the display to items with a location matching LOCATION (ignoring case). Prepend an exclamation mark, i.e., use !LOCATION rather than LOCATION, to limit the display to items which do NOT have a location that matches LOCATION.
 
 ### -o OMIT
 
-String. Composite reports only. Show/hide a)ctions, d)elegated tasks, e)vents, g)roup tasks, n)otes, o)ccasions and/or other t)asks. For example, `-o on` would show everything except occasions and notes and `-o !on` would show only occasions and notes.
+String. Composite type only. Show/hide a)ctions, d)elegated tasks, e)vents, g)roup tasks, n)otes, o)ccasions and/or other t)asks. For example, `-o on` would show everything except occasions and notes and `-o !on` would show only occasions and notes.
 
 ### -s SUMMARY
 
@@ -1916,7 +1911,7 @@ Regular expression. Limit the display to items containing SUMMARY (ignoring case
 
 ### -S SEARCH
 
-Regular expression. Composite reports only. Limit the display to items containing SEARCH (ignoring case) anywhere in the item or its file path. Prepend an exclamation mark, i.e., use !SEARCH rather than SEARCH, to limit the display to items which do NOT contain SEARCH in the item or its file path.
+Regular expression. Composite type only. Limit the display to items containing SEARCH (ignoring case) anywhere in the *item* or its file path. Prepend an exclamation mark, i.e., use !SEARCH rather than SEARCH, to limit the display to items which do NOT contain SEARCH in the item or its file path.
 
 ### -t TAGS
 
@@ -1933,6 +1928,12 @@ to display items with one or more tags that match 'tag1' but none that match 'ta
 ### -u USER
 
 Regular expression. Limit the display to items with user matching USER (ignoring case). Prepend an exclamation mark, i.e., use !USER rather than USER, to limit the display to items which do NOT have a user that matches USER.
+
+## Saving view specifications
+
+You can save view specifications in your specifications file, `~./etm/reports.cfg` by default, and then select them in the selection box at the bottom of the custom view window in the GUI or from a list in the CLI.
+
+You can also add specifications to file in the GUI by selecting any item from the list and then replacing the content with anything you like. Press *Return* to *add* your specification temporarily to the list. *Note that the original entry will not be affected.*  When you leave the custom view you will have an opportunity to save the additions you have made. If you choose a file, your additions will be inserted into the list and it will be opened for editing. 
 
 # Shortcuts
 
@@ -1954,7 +1955,7 @@ Regular expression. Limit the display to items with user matching USER (ignoring
         ----                                                 
         Quit                                        Ctrl-Q   
     View                                                     
-        Home                                        Space    
+        Home                                        Home    
         Show remaining alerts for today               A      
         Jump to date                                  J      
         ----                                                 
