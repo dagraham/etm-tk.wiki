@@ -24,6 +24,8 @@ A semicolon separated list that determines how items will be grouped and sorted.
 
 - k:   keyword
 
+- l:   location
+
 - t:   tag
 
 - u:   user
@@ -164,6 +166,10 @@ Regular expression. Limit the display to items with contexts matching KEYWORD (i
 ### -l LOCATION
 
 Regular expression. Limit the display to items with a location matching LOCATION (ignoring case). Prepend an exclamation mark, i.e., use !LOCATION rather than LOCATION, to limit the display to items which do NOT have a location that matches LOCATION.
+
+### -m MISSING
+
+Either 0 (the default) or 1. When 1 include items that would otherwise be excluded because of a *non-date*, groupby specification. E.g., `c k` would omit items without a keyword entry, but `c k -m 1` would include such items under a "None" heading. If a date specification is part of the groupby setting, then undated items will be excluded whatever the value of `-m`.
 
 ### -o OMIT
 
