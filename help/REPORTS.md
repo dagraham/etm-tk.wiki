@@ -169,7 +169,7 @@ Regular expression. Limit the display to items with a location matching LOCATION
 
 ### -o OMIT
 
-String. Composite type only. Show/hide a)ctions, d)elegated tasks, e)vents, g)roup tasks, n)otes, o)ccasions and/or other t)asks. For example, `-o on` would show everything except occasions and notes and `-o !on` would show only occasions and notes.
+String. Composite type only. Show/hide a)ctions, d)elegated tasks, e)vents, g)roup tasks, n)otes, o)ccasions, s) someday items and/or t)asks. For example, `-o on` would show everything except occasions and notes and `-o !on` would show only occasions and notes.
 
 ### -s SUMMARY
 
