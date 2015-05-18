@@ -14,7 +14,7 @@ To flag something that needs fixing just put your comment in double square brack
 * [&#64;Keys](ATKEYS)
 * [Dates](DATES)
 * [Preferences](PREFERENCES)
-* [Reports](REPORTS)
+* [Custom view](REPORTS)
 * [Shortcuts](SHORTCUTS)
 
 ### Menubar
