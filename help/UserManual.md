@@ -1744,7 +1744,7 @@ A view *specification* begins with a *type character*, either `a` or `c`, follow
 
 - **a**: action
 
-    Expenditures of time and money recorded in *actions* with output formatted using `action_template` computations and expansions. See [Preferences](#preferences) for further details about the role of `action_template` in formatting actions output. Note that only *actions* are included in this view and, by default, all actions in your active calendars will be included.
+    Actions only. Expenditures of time and money recorded in *actions* with output formatted using `action_template` computations and expansions. See [Preferences](#preferences) for further details about the role of `action_template` in formatting actions output. Note that only *actions* are included in this view and, by default, all actions in your active calendars will be included.
 
 - **c**: composite
 
@@ -1788,7 +1788,7 @@ or a combination of one or more of the following:
 
 - dddd:   locale specific week day: Monday - Sunday
 
-Note that the groupby specification affects which items will be displayed. Items that are missing an element specified in `groupby` will be omitted from the output. E.g., undated tasks and notes will be omitted when a date specification is included, items without keywords will be omitted when `k` is included and so forth.
+Note that the groupby specification affects which items will be displayed. Items that are missing an element specified in `groupby` will be omitted from the output. E.g., undated tasks and notes will be omitted when a date specification is included, items without keywords will be omitted when `k` is included and so forth. The latter behavior depends upon the value of the [-m MISSING](#m-missing) option. 
 
 When a date specification is not included in the groupby setting, undated notes and tasks will be potentially included, but only those instances of dated items that correspond to the *relevant datetime* of the item of the item will be included, where the *relevant datetime* is the past due date for any past due tasks, the starting datetime for any non-repeating item and the datetime of the next instance for any repeating item.
 
@@ -1905,7 +1905,7 @@ Regular expression. Limit the display to items with a location matching LOCATION
 
 ### -m MISSING
 
-Either 0 (the default) or 1. When 1 include items that would otherwise be excluded because of a *non-date*, groupby specification. E.g., `c k` would omit items without a keyword entry, but `c k -m 1` would include such items under a "None" heading. If a date specification is part of the groupby setting, then undated items will be excluded whatever the value of `-m`.
+Either 0 (the default) or 1. When 1 include items that would otherwise be excluded because of a *non-date*, groupby specification. E.g., `c k` would omit items without a keyword entry, but `c k -m 1` would include such items under a "None" heading. This option does not apply to date specifications, i.e., if a date specification is part of the groupby setting, then undated items will be excluded whatever the value of `-m`.
 
 ### -o OMIT
 
