@@ -125,7 +125,7 @@ View options are listed below. View type `c` supports all options except `-d`. T
 
 ### -b  BEGIN_DATE
 
-Fuzzy parsed date. Limit the display of dated items to those with datetimes falling *on or after* this datetime. Relative day and month expressions can also be used so that, for example, `-b -14` would begin 14 days before the current date and `-b -1/1` would begin on the first day of the previous month. It is also possible to add (or subtract) a time period from the fuzzy date, e.g., `-b mon + 7d` would begin with the second Monday falling on or after today. Default: None.
+Fuzzy parsed date. When a date specification is provided, limit the display of dated items to those with datetimes falling *on or after* this datetime. Relative day and month expressions can also be used so that, for example, `-b -14` would begin 14 days before the current date and `-b -1/1` would begin on the first day of the previous month. It is also possible to add (or subtract) a time period from the fuzzy date, e.g., `-b mon + 7d` would begin with the second Monday falling on or after today. Default: None.
 
 ### -c CONTEXT
 
@@ -150,7 +150,7 @@ following:
 
 ### -e END_DATE
 
-Fuzzy parsed date. Limit the display of dated items to those with datetimes falling *before* this datetime. As with BEGIN_DATE relative month expressions can be used so that, for example, `-b -1/1  -e 1` would include all items from the previous month. As with `-b`, period strings can be appended, e.g., `-b mon -e mon + 7d` would include items from the week that begins with the first Monday falling on or after today. Default: None.
+Fuzzy parsed date. When a date specification is provided, limit the display of dated items to those with datetimes falling *before* this datetime. As with BEGIN_DATE relative month expressions can be used so that, for example, `-b -1/1  -e 1` would include all items from the previous month. As with `-b`, period strings can be appended, e.g., `-b mon -e mon + 7d` would include items from the week that begins with the first Monday falling on or after today. Default: None.
 
 ### -f FILE
 
@@ -167,7 +167,7 @@ Regular expression. Limit the display to items with a location matching LOCATION
 
 ### -o OMIT
 
-String. Composite type only. Show/hide a)ctions, d)elegated tasks, e)vents, g)roup tasks, n)otes, o)ccasions, s) someday items and/or t)asks. For example, `-o on` would show everything except occasions and notes and `-o !on` would show only occasions and notes.
+String. Composite type only. Show/hide a)ctions, d)elegated tasks, e)vents, g)roup tasks, n)otes, o)ccasions, s)omeday items and/or t)asks. For example, `-o on` would show everything except occasions and notes and `-o !on` would show only occasions and notes.
 
 ### -s SUMMARY
 
