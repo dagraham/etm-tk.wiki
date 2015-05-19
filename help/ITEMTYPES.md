@@ -82,7 +82,7 @@ If you create an item using *etm* and forget to provide a type character, an `$`
 
 ## ? Someday maybe
 
-Something are you don't want to forget about altogether but don't want to appear on your next or scheduled lists. Someday maybe items begin with a question mark, `?`.
+Something you don't want to forget about altogether but don't want to appear on your next or scheduled lists. Someday maybe items begin with a question mark, `?`.
 
         ? lose weight and exercise more
 
