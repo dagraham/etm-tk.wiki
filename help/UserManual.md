@@ -793,9 +793,9 @@ The path to a file or a URL to be opened using the system default application wh
 Template expansion is supported so it is also possible to use a `mailto` link such as the following:
 
     - the subject of the email @d The body of the email 
-      @g mailto:sam@whatever.com?cc=joe@whenever.net\&subject=!summary!\&body='d'
+      @g mailto:sam@what.com?cc=joe@when.net\&subject=!summary!\&body=!d!
       
-Pressing *G* with this item selected would create a new message in your email application with "To: sam@whatever.com", "Cc: joe@whenever.net", "Subject: The subject of the email" and "The body of the email" already entered. 
+Pressing *G* with this item selected would create a new message in your email application with "To: sam@what.com", "Cc: joe@when.net", "Subject: The subject of the email" and "The body of the email" already entered. 
 
 Tip. Have a pdf file with the agenda for a meeting? Stick an @g entry with the path to the file in the event you create for the meeting. Then whenever the meeting is selected, *G* will bring up the agenda.
 
