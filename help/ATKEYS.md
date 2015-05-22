@@ -126,6 +126,10 @@ Tip. Have a pdf file with the agenda for a meeting? Stick an @g entry with the p
 
 Used internally with task groups to track completion done;due pairs.
 
+## @i invitees
+
+An email address or a list of email addresses for people participating in the item.
+
 ## @j job
 
 Component tasks or jobs within a task group are given by `@j job` entries. `@key value` entries prior to the first `@j` become the defaults for the jobs that follow. `&key value` entries given in jobs use `&` rather than `@` and apply only to the specific job.
