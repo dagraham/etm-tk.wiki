@@ -52,9 +52,9 @@ When an `@e` (extent) is provided for any type of task, it is regarded as an est
 
 * Tasks with an `@s` entry that specifies `12am` (or `0h`) as the starting time are to be completed on or before the date specified. 
 
-* Tasks with an `@s` entry that specifies a starting time *other than* `12am` (or `0h`) but without an `@e` entry are to be completed on or before the date *and time* specified.
+* Tasks with an `@s` entry that specifies a starting time *other than* `12am` (or `0h`) but without an `@e` entry are to be completed on or before the date *and time* specified. These will be displayed in etm Agenda and Day views before other tasks sorted by and displaying the starting time. 
 
-* Tasks with an `@s` entry that specifies a starting time *other than* `12am` (or `0h`) and with an `@e` entry are to be completed during the period that extends from the starting time until `@e` after the starting time. Use a non-midnight starting time and an extent when you want to block off a specific period to complete the task. This period will be regarded as busy time and treated as such by etm in displaying busy/free periods. 
+* Tasks with an `@s` entry that specifies a starting time *other than* `12am` (or `0h`) and with an `@e` entry are to be completed during the period that extends from the starting time until `@e` after the starting time. These will be displayed in etm Agenda and Day views before other tasks sorted by and displaying the time period in the same manner as events. This period will be regarded as busy time and treated as such by etm in displaying busy/free periods. [Tip: Use a non-midnight starting time and an extent when you want to block off a specific period to complete the task.]
 
 ### - Task
 
