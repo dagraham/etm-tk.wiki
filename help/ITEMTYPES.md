@@ -44,20 +44,17 @@ Tip: Since both the GUI and CLI note views group and sort by keyword, it is a go
 
 ## Tasks
 
-Tasks are reminders of something that needs to be done. When an `@e` (extent) is provided for a task, it is regarded as an estimate of the time required to complete the task.  
+Tasks are reminders of something that needs to be done. There are three possible type characters for tasks: `-`, `%` and `+`; these are discussed below.  Each of these can be further distinguished by whether or not the task has entries for `@e` and/or `@s`. 
 
-Tasks can be
- 
-* Undated (without an `@s` entry). These have no due date and are to be done when convenient.
+When an `@e` (extent) is provided for any type of task, it is regarded as an estimate of the time required to complete the task.  
 
-* Dated (with an `@s` entry that specifies a date only or one that also specifies `12am` as the starting time). These are to be completed on or before this due date.
+* Tasks without an `@s` entry have no due date and are to be done whenever convenient. 
 
-* Have a starting time (an `@s` entry with a date and non-midnight time). 
+* Tasks with an `@s` entry that specifies `12am` (or `0h`) as the starting time are to be completed on or before the date specified. 
 
-** When no `@e` entry is provided, the task is to be completed on or before the starting time.
+* Tasks with an `@s` entry that specifies a starting time *other than* `12am` (or `0h`) but without an `@e` entry are to be completed on or before the date *and time* specified.
 
-** When an `@e` entry is provided, the task is to be completed during the period that extends from the starting time until `@e` after the starting time. 
-
+* Tasks with an `@s` entry that specifies a starting time *other than* `12am` (or `0h`) and with an `@e` entry are to be completed during the period that extends from the starting time until `@e` after the starting time. Use a non-midnight starting time and an extent when you want to block off a specific period to complete the task. This period will be regarded as busy time and treated as such by etm in displaying busy/free periods. 
 
 ### - Task
 
@@ -120,4 +117,3 @@ on the first line of the file and
     =
 
 on the twentieth line of the file would set the default keyword for entries between the first and twentieth line in the file.
-
