@@ -44,13 +44,20 @@ Tip: Since both the GUI and CLI note views group and sort by keyword, it is a go
 
 ## Tasks
 
-Tasks are reminders of something that needs to be done. They can be
+Tasks are reminders of something that needs to be done. When an `@e` (extent) is provided for a task, it is regarded as an estimate of the time required to complete the task.  
+
+Tasks can be
  
-* undated (without an `@s` entry)
+* Undated (without an `@s` entry). These have no due date and are to be done when convenient.
 
-* have a due date (an `@s` entry that specifies a date only or one that also specifies `12am` as the time) 
+* Dated (with an `@s` entry that specifies a date only or one that also specifies `12am` as the starting time). These are to be completed on or before this due date.
 
-* have a starting time (an `@s` entry with a date and non-midnight time)  
+* Have a starting time (an `@s` entry with a date and non-midnight time). 
+
+** When no `@e` entry is provided, the task is to be completed on or before the starting time.
+
+** When an `@e` entry is provided, the task is to be completed during the period that extends from the starting time until `@e` after the starting time. 
+
 
 ### - Task
 
