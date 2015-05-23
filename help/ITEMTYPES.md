@@ -42,7 +42,17 @@ A record of some useful information. Note lines begin with an exclamation point,
 
 Tip: Since both the GUI and CLI note views group and sort by keyword, it is a good idea to use keywords to organize your notes.
 
-## - Task
+## Tasks
+
+Tasks are reminders of something that needs to be done. They can be
+ 
+* undated (without an `@s` entry)
+
+* have a due date (an `@s` entry that specifies a date only or one that also specifies `12am` as the time) 
+
+* have a starting time (an `@s` entry with a date and non-midnight time)  
+
+### - Task
 
 Something that needs to be done. It may or may not have a due date. Task lines begin with a minus sign, `-`.
 
@@ -50,13 +60,13 @@ Something that needs to be done. It may or may not have a due date. Task lines b
 
 A task with an `@s` entry becomes due on that date and past due when that date has passed. If the task also has an `@b` begin-by entry, then advance warnings of the task will begin appearing the specified number of days before the task is due.  An `@e` entry in a task is interpreted as an estimate of the time required to finish the task.
 
-## % Delegated task
+### % Delegated task
 
 A task that is assigned to someone else, usually the person designated in an `@u` entry. Delegated tasks begin with a percent sign, `%`.
 
         % make reservations for trip @u joe @s fri
 
-## + Task group
+### + Task group
 
 A collection of related tasks, some of which may be prerequisite for others. Task groups begin with a plus sign, `+`.
 
