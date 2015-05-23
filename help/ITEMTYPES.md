@@ -58,15 +58,15 @@ When an `@e` (extent) is provided for any type of task, it is regarded as an est
 
 ### - Task
 
-Something that needs to be done. It may or may not have a due date. Task lines begin with a minus sign, `-`.
+This is the basic task and begins with a minus sign, `-`.
 
     - pay bills @s Oct 25
 
-A task with an `@s` entry becomes due on that date and past due when that date has passed. If the task also has an `@b` begin-by entry, then advance warnings of the task will begin appearing the specified number of days before the task is due.  An `@e` entry in a task is interpreted as an estimate of the time required to finish the task.
+A task with an `@s` entry becomes due on that date and time and past due when that date has passed. If the task also has an `@b` begin-by entry, then advance warnings of the task will begin appearing the specified number of days before the task is due.  
 
 ### % Delegated task
 
-A task that is assigned to someone else, usually the person designated in an `@u` entry. Delegated tasks begin with a percent sign, `%`.
+A task that is assigned to someone else, usually the person designated in an `@u` entry. Delegated tasks begin with a percent sign, `%`. 
 
         % make reservations for trip @u joe @s fri
 
