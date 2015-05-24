@@ -281,9 +281,9 @@ Events and occasions displayed graphically by month. Left and right cursor keys 
 
 The current date and days with occasions are highlighted.
  
-Days with scheduled events have an *active times* border that wraps clockwise around the date box with 7am - 11am to the right along the top, 11am - 3pm down the right side, 3pm - 7pm to the left along the bottom and 7pm - 11pm upward along the left side.  Days with events scheduled that fall outside the 7am - 11pm range have a red box in the top, left-hand corner of the date box.
+Days with scheduled events have an *active times* border that wraps clockwise around the date box with 12am - 6am upward along the left side, 6am - 12pm to the right along the top, 12pm - 6pm down the right side and 6pm - 12am to the left along the bottom.  Days with conflicting (overlapping) busy times have a red box in the lower, left-hand corner of the date box.
 
-Tip. You can display a list of busy times or, after providing the needed period in minutes, a list of free times that would accomodate the requirement within the selected month. Both options are in the *View* menu.
+Tip. You can display a list of busy times or, after providing the needed period in minutes, a list of free times that would accommodate the requirement within the selected month. Both options are in the *View* menu.
 
 ### Tag View
 
