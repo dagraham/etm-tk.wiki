@@ -112,19 +112,12 @@ You can add a command to use the CLI instead of the GUI. For example, to get the
 For example, you can print your agenda to the terminal window by adding the letter "a":
 
     $ etm a
-    Sun Apr 06, 2014
+    Today
       > set up luncheon meeting with Joe Smith           4d
-    Mon Apr 07, 2014
+    Tomorrow
       * test command line event                      3pm ~ 4pm
       * Aerobics                                     5pm ~ 6pm
       - follow up with Mary Jones
-    Wed Apr 09, 2014
-      * Aerobics                                     5pm ~ 6pm
-    Thu Apr 10, 2014
-      * Frank Burns conference call 1pm Pacif..     4pm ~ 5:30pm
-      * Book club                                    7pm ~ 9pm
-      - sales meeting
-      - set up luncheon meeting with Joe Smith          15m
     Now
       Available
         - Hair cut                                      -1d
@@ -141,8 +134,6 @@ You can filter the output by adding a (case-insensitive) argument:
     $ etm a smith
     Sun Apr 06, 2014
       > set up luncheon meeting with Joe Smith           4d
-    Thu Apr 10, 2014
-      - set up luncheon meeting with Joe Smith          15m
 
 or `etm d mar .*2014` to show your items for March, 2014.
 
