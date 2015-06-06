@@ -251,7 +251,7 @@ Note: Finished tasks, actions and notes are not displayed in this view.
 
 ### Week and Month Views
 
-These views differ in whether the graphic in the top pane describes a week or a month. All dated items appear in the middle, tree pane in these view, grouped by date and sorted by starting time and item type. Displayed items include:
+These views only differ in whether the graphic in the top pane describes a week or a month. All dated items appear in the middle, tree pane in these view, grouped by date and sorted by starting time and item type. Displayed items include:
 
 - All non-repeating, dated items.
 
