@@ -199,9 +199,9 @@ All views display only items consistent with the current choices of active calen
 
 Week and month views have three panes. The top one displays a graphic illustration of scheduled times for the relevant period, the middle one displays an tree view of items grouped by date and the bottom one displays detail information. Custom view also has three panes but the top one is an entry area for providing the specification for the custom view. All other views have two panes - a tree view in the top pane and details in the bottom pane. 
 
-If a (case-insensitive) filter is entered then the display will be limited to items that match somewhere in either the branch or the leaf.  Relevant branches will automatically be expanded to show matches.
+If a (case-insensitive) filter is entered then the display in the tree view will be limited to items that match somewhere in either the branch or the leaf.  Relevant branches will automatically be expanded to show matches.
 
-In all views other than week and month, *Home* moves the display to the first item in the outline. In week and month views, *Home* selects the current date.
+In week and month views, *Home* selects the current date. In all views other than week and month, *Home* selects the first item in the tree pane. 
 
 In all views, pressing *Return* with an item selected will open a context menu with options to copy, delete, edit and so forth. 
 
