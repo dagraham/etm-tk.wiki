@@ -283,9 +283,9 @@ Events and occasions displayed graphically by month. Left and right cursor keys 
 
 The current date and days with occasions are highlighted.
  
-Days with scheduled events have an *active times* border that wraps clockwise around the date box with 7am - 11am to the right along the top, 11am - 3pm down the right side, 3pm - 7pm to the left along the bottom and 7pm - 11pm upward along the left side.  Days with events scheduled that fall outside the 7am - 11pm range have a red box in the top, left-hand corner of the date box.
+Days with scheduled events have an *active times* border that wraps clockwise around the date box with 12am - 6am upward along the left side, 6am - 12pm to the right along the top, 12pm - 6pm down the right side and 6pm - 12am to the left along the bottom.  Days with conflicting (overlapping) busy times have a red box in the lower, left-hand corner of the date box.
 
-Tip. You can display a list of busy times or, after providing the needed period in minutes, a list of free times that would accomodate the requirement within the selected month. Both options are in the *View* menu.
+Tip. You can display a list of busy times or, after providing the needed period in minutes, a list of free times that would accommodate the requirement within the selected month. Both options are in the *View* menu.
 
 ### Tag View
 
@@ -612,21 +612,35 @@ A record of some useful information. Note lines begin with an exclamation point,
 
 Tip: Since both the GUI and CLI note views group and sort by keyword, it is a good idea to use keywords to organize your notes.
 
-## - Task
+## Tasks
 
-Something that needs to be done. It may or may not have a due date. Task lines begin with a minus sign, `-`.
+Tasks are reminders of something that needs to be done. There are three possible type characters for tasks: `-`, `%` and `+`; these are discussed below.  Each of these can be further distinguished by whether or not the task has entries for `@e` and/or `@s`. 
+
+When an `@e` (extent) is provided for any type of task, it is regarded as an estimate of the time required to complete the task.  
+
+* Tasks without an `@s` entry have no due date and are to be done whenever convenient. 
+
+* Tasks with an `@s` entry that specifies `12am` (or `0h`) as the starting time are to be completed on or before the date specified. 
+
+* Tasks with an `@s` entry that specifies a starting time *other than* `12am` (or `0h`) but without an `@e` entry are to be completed on or before the date *and time* specified. These will be displayed in etm Agenda and Day views before other tasks, sorted by and displaying the starting time. 
+
+* Tasks with an `@s` entry that specifies a starting time *other than* `12am` (or `0h`) and with an `@e` entry are to be completed during the period that extends from the starting time until `@e` after the starting time. These will be displayed in etm Agenda and Day views before other tasks, sorted by and displaying the time period in the same manner as events. This period will be regarded as busy time and treated as such by etm in, e.g., Week view. [Tip: Use a non-midnight starting time and an extent when you want to block off a specific period to complete a task.]
+
+### - Task
+
+This is the basic task and begins with a minus sign, `-`.
 
     - pay bills @s Oct 25
 
-A task with an `@s` entry becomes due on that date and past due when that date has passed. If the task also has an `@b` begin-by entry, then advance warnings of the task will begin appearing the specified number of days before the task is due.  An `@e` entry in a task is interpreted as an estimate of the time required to finish the task.
+A task with an `@s` entry becomes due on that date and time and past due when that date has passed. If the task also has an `@b` begin-by entry, then advance warnings of the task will begin appearing the specified number of days before the task is due.  
 
-## % Delegated task
+### % Delegated task
 
-A task that is assigned to someone else, usually the person designated in an `@u` entry. Delegated tasks begin with a percent sign, `%`.
+A task that is assigned to someone else, usually the person designated in an `@u` entry. Delegated tasks begin with a percent sign, `%`. 
 
         % make reservations for trip @u joe @s fri
 
-## + Task group
+### + Task group
 
 A collection of related tasks, some of which may be prerequisite for others. Task groups begin with a plus sign, `+`.
 
@@ -673,7 +687,6 @@ on the first line of the file and
     =
 
 on the twentieth line of the file would set the default keyword for entries between the first and twentieth line in the file.
-
 
 # &#64;Keys
 
@@ -802,6 +815,10 @@ Tip. Have a pdf file with the agenda for a meeting? Stick an @g entry with the p
 ## @h history
 
 Used internally with task groups to track completion done;due pairs.
+
+## @i invitees
+
+An email address or a list of email addresses for people participating in the item.
 
 ## @j job
 
