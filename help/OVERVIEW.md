@@ -131,9 +131,10 @@ For example, you can print your agenda to the terminal window by adding the lett
 
 You can filter the output by adding a (case-insensitive) argument:
 
-    $ etm a smith
-    Sun Apr 06, 2014
-      > set up luncheon meeting with Joe Smith           4d
+    $ etm a hair
+    Now
+      Available
+        - Hair cut                                      -1d
 
 or `etm d mar .*2014` to show your items for March, 2014.
 
