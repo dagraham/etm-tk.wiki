@@ -1,7 +1,6 @@
 # Shortcuts
 
 ## Menubar                                                      
-
     File                                                     
         New                                                  
             Item                                      N      
@@ -18,26 +17,20 @@
         ----                                                 
         Quit                                        Ctrl-Q   
     View                                                     
-        Home                                        Home    
-        Show remaining alerts for today               A      
-        Jump to date                                  J      
+        Agenda                                      Ctrl-A   
+        Week                                        Ctrl-W   
+        Month                                       Ctrl-M   
+        Tag                                         Ctrl-T   
+        Keyword                                     Ctrl-K   
+        Path                                        Ctrl-P   
+        Note                                        Ctrl-N   
+        Custom                                      Ctrl-C   
         ----                                                 
-        Next sibling                             Control-Down
-        Previous sibling                          Control-Up 
         Set outline filter                          Ctrl-F   
         Clear outline filter                     Shift-Ctrl-F
-        Toggle displaying labels column               L      
+        Toggle labels                                 L      
         Set outline depth                             O      
-        Show outline as text                          S      
-        Print outline                                 P      
-        Toggle displaying finished                    X      
-        ----                                                 
-        Previous week/month                          Left    
-        Next week/month                             Right    
-        Previous item/day in week/month               Up     
-        Next item/day in week/month                  Down    
-        List busy times in week/month                 B      
-        List free times in week/month                 F      
+        Toggle displayings finished                   X      
     Item                                                     
         Copy                                          C      
         Delete                                    BackSpace  
@@ -50,13 +43,22 @@
         Open link                                     G      
         Show user details                             U      
     Tools                                                    
+        Home                                         Home    
+        Jump to date                                  J      
+        ----                                                 
+        Show remaining alerts for today               A      
+        List busy times in week/month                 B      
+        List free times in week/month                 F      
         Date and time calculator                   Shift-D   
         Available dates calculator                 Shift-A   
         Yearly calendar                            Shift-Y   
-        History of changes                         Shift-H   
+        ----                                                 
+        Show outline as text                          S      
+        Print outline                                 P      
         Export to iCal                             Shift-X   
         Update calendar subscriptions              Shift-M   
         Reload data from files                     Shift-L   
+        History of changes                         Shift-H   
     Custom                                                   
         Create and display selected report          Return   
         Export report in text format ...            Ctrl-T   
@@ -70,24 +72,7 @@
         About                                         F2     
         Check for update                              F3     
 
-## Main                                                         
-
-    Views                                                    
-        Agenda                                      Ctrl-A   
-        ----                                                 
-        Day                                         Ctrl-D   
-        Week                                        Ctrl-W   
-        Month                                       Ctrl-M   
-        ----                                                 
-        Tag                                         Ctrl-T   
-        Keyword                                     Ctrl-K   
-        Path                                        Ctrl-P   
-        ----                                                 
-        Note                                        Ctrl-N   
-        Custom                                      Ctrl-C   
-
 ## Edit                                                         
-
     Show completions                              Ctrl-Space 
     Cancel                                          Escape   
     Finish ...                                      Ctrl-W   
