@@ -1,14 +1,15 @@
 # Shortcuts
-
+                                                     
 ## Menubar                                                      
     File                                                     
         New                                                  
             Item                                      N      
             File                                   Shift-N   
-            Begin/Pause Action Timer                  T      
+        Timer                                                
+            Start Action Timer                        T      
             Finish Action Timer                    Shift-T   
-            Start/Resolve Idle Timer                  I      
-            Stop Idle Timer                        Shift-I   
+            Toggle Current Timer                      I      
+            Delete Action Timer                    Shift-I   
         Open                                                 
             Data file ...                          Shift-F   
             Configuration file ...                 Shift-C   
@@ -58,7 +59,6 @@
         Export to iCal                             Shift-X   
         Update calendar subscriptions              Shift-M   
         Reload data from files                     Shift-L   
-        History of changes                         Shift-H   
     Custom                                                   
         Create and display selected report          Return   
         Export report in text format ...            Ctrl-T   

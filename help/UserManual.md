@@ -114,19 +114,12 @@ You can add a command to use the CLI instead of the GUI. For example, to get the
 For example, you can print your agenda to the terminal window by adding the letter "a":
 
     $ etm a
-    Sun Apr 06, 2014
+    Today
       > set up luncheon meeting with Joe Smith           4d
-    Mon Apr 07, 2014
+    Tomorrow
       * test command line event                      3pm ~ 4pm
       * Aerobics                                     5pm ~ 6pm
       - follow up with Mary Jones
-    Wed Apr 09, 2014
-      * Aerobics                                     5pm ~ 6pm
-    Thu Apr 10, 2014
-      * Frank Burns conference call 1pm Pacif..     4pm ~ 5:30pm
-      * Book club                                    7pm ~ 9pm
-      - sales meeting
-      - set up luncheon meeting with Joe Smith          15m
     Now
       Available
         - Hair cut                                      -1d
@@ -140,11 +133,10 @@ For example, you can print your agenda to the terminal window by adding the lett
 
 You can filter the output by adding a (case-insensitive) argument:
 
-    $ etm a smith
-    Sun Apr 06, 2014
-      > set up luncheon meeting with Joe Smith           4d
-    Thu Apr 10, 2014
-      - set up luncheon meeting with Joe Smith          15m
+    $ etm a hair
+    Now
+      Available
+        - Hair cut                                      -1d
 
 or `etm d mar .*2014` to show your items for March, 2014.
 
@@ -205,25 +197,19 @@ would create an entry in your inbox with this phone number. (With no type charac
 
 ## Views
 
-All views display only items consistent with the current choices of active calendars.
+All views display only items consistent with the current choices of active calendars. Click the settings icon on the left side of the top menu bar to choose active calendars.
 
-If a (case-insensitive) filter is entered then the display in all views other than week, month and custom view will be limited to items that match somewhere in either the branch or the leaf.  Relevant branches will automatically be expanded to show matches.
+Week and month views have three panes. The top one displays a graphic illustration of scheduled times for the relevant period, the middle one displays an tree view of items grouped by date and the bottom one displays detail information. Custom view also has three panes but the top one is an entry area for providing the specification for the custom view. All other views have two panes - a tree view in the top pane and details in the bottom pane. 
 
-In day, week and month views, pressing the Home key will move the display to the current date. In all other views, pressing the Home key will move the display to the first item in the outline.
+If a (case-insensitive) filter is entered then the display in the tree view will be limited to items that match somewhere in either the branch or the leaf.  Relevant branches will automatically be expanded to show matches.
 
-In day, week and month views, pressing *J* will first prompt for a fuzzy-parsed date and then "jump" to the specified date.
+In week and month views, *Home* selects the current date. In all views other than week and month, *Home* selects the first item in the tree pane. 
 
-If you scroll or jump to a date in day, week or month view and then switch to another one of these views, the same day(s) will be displayed.
-
-In all views, pressing *Return* with an item selected or double clicking an item or a busy period in week view will open a context menu with options to copy, delete, edit and so forth.
+In all views, pressing *Return* with an item selected will open a context menu with options to copy, delete, edit and so forth. 
 
 In all views, clicking in the details panel with an item selected will open the item for editing if it is not repeating and otherwise prompt for the instance(s) to be changed.
 
-In all views other than week and month view, pressing *O* will open a dialog to choose the outline depth.
-
-In all views other than week and month view, pressing *L* will toggle the display of a column displaying item *labels* where, for example, an item with @a, @d and @u fields would have the label "adu".
-
-In all views other than week and month view, pressing *S* will show a text verion of the current display suitable for copy and paste. The text version will respect the current outline depth in the view.
+In all views, pressing *O* will open a dialog to choose the outline depth. Pressing *L* will toggle the display of a column displaying item *labels* where, for example, an item with @a, @d and @u fields would have the label "adu". Pressing *S* will show a text verion of the current display suitable for copy and paste. The text version will respect the current outline depth in the view.
 
 In custom view it is possible to export the current view in either text or CSV (comma separated values) format to a file of your choosing.
 
@@ -257,9 +243,9 @@ What you need to know now beginning with your schedule for the next few days and
 
 Note: Finished tasks, actions and notes are not displayed in this view.
 
-### Day View
+### Week and Month Views
 
-All dated items appear in this view, grouped by date and sorted by starting time and item type. This includes:
+These views only differ in whether the graphic in the top pane describes a week or a month. All dated items appear in the middle, tree pane in these view, grouped by date and sorted by starting time and item type. Displayed items include:
 
 - All non-repeating, dated items.
 
@@ -267,15 +253,22 @@ All dated items appear in this view, grouped by date and sorted by starting time
 
 - For repeating items with an infinite number of repetitions, those repetitions that occur within the first `weeks_after` weeks after the current week are displayed along with the first repetition after this interval. This assures that at least one repetition will be displayed for infrequently repeating items such as voting for president.
 
+The graphic display in the top pane has a square cell for each week/month date. Within this cell, scheduled, *busy* times are indicated by segments of a square busy border that surrounds the date. This border can be regarded as a 24-hour clock face that proceeds clockwise from 12am at the lower, left-hand corner with 6 hour segments for each side: 12am - 6am moving upward on the left side, 6am - 12pm moving rightward along the top, 12pm - 6pm moving downward along the right side and, finally, 6pm - 12pm moving leftward along the bottom. When nothing is scheduled for a date, the border is blank. When only one event is scheduled for a date, say from 9am until 3pm, then the border would be colored from the middle of the top side (9am) around the top, right-hand corner and downward to the middle of the right side (3pm). When other periods are scheduled, corresponding portions of the border would be colored. If two or more scheduled periods overlap, then a small, red box appears in the lower, left-hand corner of the border to warn of the conflict.
+
+When the top pane has the focus, the left/right cursor keys move to the previous/subsequent week or month and the up/down cursor keys move to the previous/subsequent date. Either *Home* or *Space* moves the display to the current date. Pressing *J* will first prompt for a fuzzy-parsed date and then "jump" to the specified date. Whenever a date is selected in the top pane, the date tree in the middle pane is scrolled, if necessary, to display the selected date first. Whenever a date is selected in either week or month view, the same date is automatically becomes the selection in the other view as well.
+
+Note: If a date is selected for which no items are scheduled, then the last date with scheduled items on or before the selected date will become the selected date in the middle, tree pane.
+
 Tip: Want to see your next appointment with Dr. Jones? Switch to day view and enter "jones" in the filter.
+
+Tip. You can display a list of busy times or, after providing the needed period in minutes, a list of free times that would accommodate the requirement within the selected week/month. Both options are in the *View* menu.
+
 
 ### Week View
 
 Events and occasions displayed graphically by week with one column for each day. Left and right cursor keys change, respectively, to the previous and next week. Up and down cursor keys select, respectively, the previous and next items within the given week. Items can also be selected by moving the mouse over the item. The details for the selected item are displayed at the bottom of the screen. Pressing return with an item selected or double-clicking an item opens a context menu. Control-clicking an unscheduled time opens a dialog to create an event for that date and time.
 
 Days with events that fall outside the 7am - 11pm range will have a red line at the top (earlier than 7am) or at the bottom (later than 11pm).
-
-Tip. You can display a list of busy times or, after providing the needed period in minutes, a list of free times that would accomodate the requirement within the selected week. Both options are in the *View* menu.
 
 ### Month View
 
@@ -1966,17 +1959,17 @@ You can save view specifications in your specifications file, `~./etm/reports.cf
 You can also add specifications to file in the GUI by selecting any item from the list and then replacing the content with anything you like. Press *Return* to *add* your specification temporarily to the list. *Note that the original entry will not be affected.*  When you leave the custom view you will have an opportunity to save the additions you have made. If you choose a file, your additions will be inserted into the list and it will be opened for editing. 
 
 # Shortcuts
-
+                                                     
 ## Menubar                                                      
-
     File                                                     
         New                                                  
             Item                                      N      
             File                                   Shift-N   
-            Begin/Pause Action Timer                  T      
+        Timer                                                
+            Start Action Timer                        T      
             Finish Action Timer                    Shift-T   
-            Start/Resolve Idle Timer                  I      
-            Stop Idle Timer                        Shift-I   
+            Toggle Current Timer                      I      
+            Delete Action Timer                    Shift-I   
         Open                                                 
             Data file ...                          Shift-F   
             Configuration file ...                 Shift-C   
@@ -1985,26 +1978,20 @@ You can also add specifications to file in the GUI by selecting any item from th
         ----                                                 
         Quit                                        Ctrl-Q   
     View                                                     
-        Home                                        Home    
-        Show remaining alerts for today               A      
-        Jump to date                                  J      
+        Agenda                                      Ctrl-A   
+        Week                                        Ctrl-W   
+        Month                                       Ctrl-M   
+        Tag                                         Ctrl-T   
+        Keyword                                     Ctrl-K   
+        Path                                        Ctrl-P   
+        Note                                        Ctrl-N   
+        Custom                                      Ctrl-C   
         ----                                                 
-        Next sibling                             Control-Down
-        Previous sibling                          Control-Up 
         Set outline filter                          Ctrl-F   
         Clear outline filter                     Shift-Ctrl-F
-        Toggle displaying labels column               L      
+        Toggle labels                                 L      
         Set outline depth                             O      
-        Show outline as text                          S      
-        Print outline                                 P      
-        Toggle displaying finished                    X      
-        ----                                                 
-        Previous week/month                          Left    
-        Next week/month                             Right    
-        Previous item/day in week/month               Up     
-        Next item/day in week/month                  Down    
-        List busy times in week/month                 B      
-        List free times in week/month                 F      
+        Toggle displayings finished                   X      
     Item                                                     
         Copy                                          C      
         Delete                                    BackSpace  
@@ -2017,10 +2004,18 @@ You can also add specifications to file in the GUI by selecting any item from th
         Open link                                     G      
         Show user details                             U      
     Tools                                                    
+        Home                                         Home    
+        Jump to date                                  J      
+        ----                                                 
+        Show remaining alerts for today               A      
+        List busy times in week/month                 B      
+        List free times in week/month                 F      
         Date and time calculator                   Shift-D   
         Available dates calculator                 Shift-A   
         Yearly calendar                            Shift-Y   
-        History of changes                         Shift-H   
+        ----                                                 
+        Show outline as text                          S      
+        Print outline                                 P      
         Export to iCal                             Shift-X   
         Update calendar subscriptions              Shift-M   
         Reload data from files                     Shift-L   
@@ -2037,24 +2032,7 @@ You can also add specifications to file in the GUI by selecting any item from th
         About                                         F2     
         Check for update                              F3     
 
-## Main                                                         
-
-    Views                                                    
-        Agenda                                      Ctrl-A   
-        ----                                                 
-        Day                                         Ctrl-D   
-        Week                                        Ctrl-W   
-        Month                                       Ctrl-M   
-        ----                                                 
-        Tag                                         Ctrl-T   
-        Keyword                                     Ctrl-K   
-        Path                                        Ctrl-P   
-        ----                                                 
-        Note                                        Ctrl-N   
-        Custom                                      Ctrl-C   
-
 ## Edit                                                         
-
     Show completions                              Ctrl-Space 
     Cancel                                          Escape   
     Finish ...                                      Ctrl-W   
