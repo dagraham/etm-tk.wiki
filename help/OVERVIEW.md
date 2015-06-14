@@ -310,11 +310,15 @@ Items of any type can be created by pressing *N* in the GUI and then providing t
 
 An event can also be created by double-clicking in a free period in the Week View - the date and time corresponding to the mouse position will be entered as the starting datetime when the dialog opens.
 
-An action can also be created by pressing *T* to start a timer for the action. You will be prompted for a summary (title) and, optionally, an `@e` entry to specify a starting time for the timer. If an item is selected when you press *T* then you will have the additional option of creating the action as a copy of the selected item.
+An action can also be created by pressing *T* to start a timer. You will see an entry area with a list of any existing timers below. As you enter characters in the entry area, the list below will shrink to those whose beginnings match the characters you've entered. You can either select a timer from the list to activate that timer or enter new name in the entry area to create and start a new timer. If a timer is running when you create a new timer or switch to another timers, it will automatically be paused when the new timer is started. 
 
-The timer starts automatically when you close the dialog. Once the timer is running, pressing *T* toggles the timer between running and paused. Pressing *Shift-T* when a timer is active (either running or paused) stops the timer and begins a dialog to provide the details of the action - the elapsed time will already be entered.
+Once the timer is running, pressing *I* toggles the timer between running and paused. You can also press *Shift-T* to select a timer to finish. It will be paused if it is running and you will be presented with an entry area to create a new action already filled in as follows: `~ timer name @s starting datetime @e elapsed time`. You can edit this entry in any way you like and then save it. When you do so, this timer will be removed from your list of active timers.
 
-While a timer is active, the title, elapsed time and status - running or paused - is displayed in the status bar.
+While a timer is active, the name, elapsed time and status - running or paused - is displayed in the status bar along with the number of active timers in parentheses.
+
+The state of your active timers is saved whenever you quit etm using by choosing *Quit* from the file menu or using the shortcut so that whenever you restart etm on the same day, the active timers will be restored. If you quit with one running, it will even be running when you restart etm but, of course, none of the elapsed time between stopping etm and starting it again will be included in the timer's elapsed time.
+
+If etm is running when a new day begins (midnight local time) or if you stop etm and start it again on a later date, in-basket entries for each of your active timers will be created in the relevant monthly file. These entries will be exactly the same as if you had finished each of the timers save for the use of `$` (in basket) rather than `~` (action) as the type character. You can edit or delete these as you wish. If a timer is selected (displayed in the status bar), then a new timer with the same name will be created for the new date with the same running/paused status as the original but with zero elapsed time. 
 
 When editing an item, clicking on *Finish* or pressing *Shift-Return* will validate your entry. If there are errors, they will be displayed and you can return to the editor to correct them. If there are no errors, this will be indicated in a dialog, e.g.,
 
