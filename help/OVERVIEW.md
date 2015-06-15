@@ -320,7 +320,7 @@ When you have one or more active timers, you can press *Shift-T* to select one t
 
 A final way to start a timer is to select an item, event, note, task or whatever, from one of *etm*'s Views and then choose *Item/Klone as timer* from the menu or press *K*. A timer will be started using the summary of the item you selected as the name. If you already have an active timer with this name, it will be restarted. Otherwise a new timer will be created and started.  
 
-Tip. Want to work on a task and keep track of time you spend? Select the task and press *K*. When you're done, you can finish the timer using *Shift-T* and add any details you like, e.g., context, keyword, tag or whatever, before saving the action.
+Tip. Want to work on a task and keep track of the time you spend? Select the task and press *K*. When you're done, you can finish the timer using *Shift-T* and add any details you like, e.g., context, keyword, tag or whatever, before saving the action.
 
 The state of your active timers is saved whenever you quit etm using by choosing *Quit* from the file menu or using the shortcut so that whenever you restart etm on the same day, the active timers will be restored.
 
