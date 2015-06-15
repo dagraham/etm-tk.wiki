@@ -310,13 +310,23 @@ Design your own view. See [Custom view](#custom-view) for details.
 
 Items of any type can be created by pressing *N* in the GUI and then providing the details for the item in the resulting dialog.
 
-An event can also be created by double-clicking in a free period in the Week View - the date and time corresponding to the mouse position will be entered as the starting datetime when the dialog opens.
+An event can also be created by double-clicking in a date cell in either Week or Month View - the corresponding date will be entered as the starting date when the dialog opens.
 
-An action can also be created by pressing *T* to start a timer for the action. You will be prompted for a summary (title) and, optionally, an `@e` entry to specify a starting time for the timer. If an item is selected when you press *T* then you will have the additional option of creating the action as a copy of the selected item.
+For people who bill their time or just like to keep track of how they spend their time, etm allows you to create an action by pressing *T* to start a timer. You will see an entry area with a list of any existing timers below. As you enter characters in the entry area, the list below will shrink to those whose beginnings match the characters you've entered. You can either select a timer from the list to start that timer or enter new name in the entry area to create and start a new timer. If a timer is running, it will automatically be paused when you start a new timer or switch to another timer. 
 
-The timer starts automatically when you close the dialog. Once the timer is running, pressing *T* toggles the timer between running and paused. Pressing *Shift-T* when a timer is active (either running or paused) stops the timer and begins a dialog to provide the details of the action - the elapsed time will already be entered.
+Tip. Devoting time to two different clients this morning? Create two timers, one for each client and just switch back and forth using *T* when you switch from one client to the other. The timers are ordered in the list so that the most recently paused will be at the top.
 
-While a timer is active, the title, elapsed time and status - running or paused - is displayed in the status bar.
+While a timer is selected, the name, elapsed time and status - running or paused - is displayed in the status bar along with the number of active timers in parentheses. Pressing *I* toggles the timer between running and paused. You can configure etm's options to, for example, play one sound at intervals when a timer is running and another sound when the selected timer is paused and you can also specify the length of the interval and the volume.  
+
+When you have one or more active timers, you can press *Shift-T* to select one to finish. The selected timer will be paused if it is running and you will be presented with an entry area to create a new action with the following details already filled in: `~ timer name @s starting datetime @e elapsed time`. You can edit this entry in any way you like and then save it. When you do so, this timer will be removed from your list of active timers. Alternatively, you can press *Shift-I* to select a timer to be deleted from your list of active timers.
+
+A final way to start a timer is to select an item, event, note, task or whatever, from one of *etm*'s Views and then choose *Item/Klone as timer* from the menu or press *K*. A timer will be started using the summary of the item you selected as the name. If you already have an active timer with this name, it will be restarted. Otherwise a new timer will be created and started.  
+
+Tip. Want to work on a task and keep track of the time you spend? Select the task and press *K*. When you're done, you can finish the timer using *Shift-T* and add any details you like, e.g., context, keyword, tag or whatever, before saving the action.
+
+The state of your active timers is saved whenever you quit etm using by choosing *Quit* from the file menu or using the shortcut so that whenever you restart etm on the same day, the active timers will be restored.
+
+If etm is running when a new day begins (midnight local time) or if you stop etm and start it again on a later date, in-basket entries for each of your active timers will be created in the relevant monthly file. These entries will be exactly the same as if you had finished each of the timers save for the use of `$` (in basket) rather than `~` (action) as the type character. You can edit or delete these as you wish. If a timer is selected (displayed in the status bar), then a new timer with the same name will be created for the new date but with zero elapsed time. If the timer was running at midnight, then the new timer will also be running. 
 
 When editing an item, clicking on *Finish* or pressing *Shift-Return* will validate your entry. If there are errors, they will be displayed and you can return to the editor to correct them. If there are no errors, this will be indicated in a dialog, e.g.,
 
@@ -513,13 +523,9 @@ Left and right cursor keys move backward and forward a year at a time, respectiv
 
 This requires that either *git* or *mercurial* is installed. If an item is selected show a history of changes to the file that contains the item. Otherwise show a history of changes for all etm data files. In either case, choose an integer number of the most recent changes to show or choose 0 to show all changes.
 
-## Data Organization and Calendars
+## Calendars
 
-*etm* offers two hierarchical ways of organizing your data: by keyword and file path. There are no hard and fast rules about how to use these hierarchies but the goal is a system that makes complementary uses of folder and keyword and fits your needs. As with any filing system, planning and consistency are paramount.
-
-For example, one pattern of use for a business would be to use folders for people and keywords for client-project-category.
-
-Similarly, a family could use folders to separate personal and shared items for family members, for example:
+*etm* supports using the directory structure in your data directory to create separate *calendars*. For example, my wife, *erp*, and I, *dag*, separate personal and shared items with this structure:
 
     root etm data directory
         personal
@@ -530,28 +536,28 @@ Similarly, a family could use folders to separate personal and shared items for 
             birthdays
             events
 
-Here
+Here, our etm configuration files are located in our home directories:
 
     ~dag/.etm/etm.cfg
     ~erp/.etm/etm.cfg
 
-would both contain `datadir` entries specifying the common root data directory. Additionally, if these configuration files contained, respectively, the entries
+Both contain `datadir` entries specifying the common root data directory mentioned above with these additional entries, respectively:
 
-    ~dag/.etm/etm.cfg
+In `~dag/.etm/etm.cfg`:
+    
         calendars
         - [dag, true, personal/dag]
         - [erp, false, personal/erp]
         - [shared, true, shared]
 
-and
+In `~erp/.etm/etm.cfg`:
 
-    ~erp/.etm/etm.cfg
         calendars
         - [erp, true, personal/erp]
         - [dag, false, personal/dag]
         - [shared, true, shared]
 
-then, by default, both dag and erp would see the entries from their personal files as well as the shared entries and each could optionally view the entries from the other's personal files as well.  See the [Preferences](#preferences) for details on the `calendars` entry.
+Thus, by default, both *dag* and *erp* see the entries from their personal files as well as the shared entries and each can optionally view the entries from the other's personal files as well.  See the [Preferences](#preferences) for details on the `calendars` entry.
 
 Note for Windows users. The path separator needs to be "escaped" in the calendar paths, e.g., you should enter
 
@@ -560,6 +566,69 @@ Note for Windows users. The path separator needs to be "escaped" in the calendar
 instead of
 
      - [dag, true, personal\dag]
+
+## Data Organization 
+
+*etm* offers many ways of organizing your data. Perhaps, the most obvious is by *path*, i.e., the directory structure inside your data directory. *Path View* presents your data using this organization and, as noted above, calendars can be specified using this structure to allow you to choose quickly the calendars whose items will appear other etm views as well. 
+ 
+ The other hierarchical way of organizing your data uses the keywords you specify in your items. *Keyword View* presents your data using this organization. E.g., 
+ 
+    - my task @k A:B:C
+    - my other task
+    
+ would appear in *Keyword View* as:
+ 
+    A
+        B
+            C
+                - my task
+    ~ none ~
+        - my other task
+    
+ 
+There are no hard and fast rules about how to use these hierarchies but the goal is a system that makes complementary uses of path and keyword and fits your needs. As with any filing system, planning and consistency are paramount. For example, one pattern of use for a business might be to use folders for departments and people and keywords for client and project.
+
+It is also possible to add one or more tags to items and use *Tag View* to see the resulting organization. For example
+ 
+    - item 1 @t red, white, blue
+    - item 2 @t red @t white
+    - item 3 @t white @t blue
+    - item 4 @t red, blue
+    - item 5 @t white
+    
+would appear in *Tag View* as
+
+    blue
+        - item 1
+        - item 3
+        - item 4
+    red 
+        - item 1
+        - item 2
+        - item 4
+    white
+        - item 1
+        - item 2
+        - item 3
+        - item 5
+    
+A final important way of organizing your data is provided by *context*. This is designed to support a GTD (Getting Things Done) common practice where possible contexts includes things like phone, errands, email and so forth. Undated tasks such as
+ 
+    - pick up milk @c errands
+    - call Saul @c phone
+    - confirm schedule with Bob @c email
+    
+would appear *Agenda View* as
+
+    Next
+        email
+            - confirm schedule with Bob
+        errands
+            - pick up milk
+        phone
+            - call Saul
+            
+When you are next checking email, running errands, using the phone or whatever, you can check *Agenda View* to see what else might be accomplished at the same time. Note that, unlike tags, items can have at most a single context.
 
 # Item types
 

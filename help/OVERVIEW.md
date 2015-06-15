@@ -521,13 +521,9 @@ Left and right cursor keys move backward and forward a year at a time, respectiv
 
 This requires that either *git* or *mercurial* is installed. If an item is selected show a history of changes to the file that contains the item. Otherwise show a history of changes for all etm data files. In either case, choose an integer number of the most recent changes to show or choose 0 to show all changes.
 
-## Data Organization and Calendars
+## Calendars
 
-*etm* offers two hierarchical ways of organizing your data: by keyword and file path. There are no hard and fast rules about how to use these hierarchies but the goal is a system that makes complementary uses of folder and keyword and fits your needs. As with any filing system, planning and consistency are paramount.
-
-For example, one pattern of use for a business would be to use folders for people and keywords for client-project-category.
-
-Similarly, a family could use folders to separate personal and shared items for family members, for example:
+*etm* supports using the directory structure in your data directory to create separate *calendars*. For example, my wife, *erp*, and I, *dag*, separate personal and shared items with this structure:
 
     root etm data directory
         personal
@@ -538,28 +534,28 @@ Similarly, a family could use folders to separate personal and shared items for 
             birthdays
             events
 
-Here
+Here, our etm configuration files are located in our home directories:
 
     ~dag/.etm/etm.cfg
     ~erp/.etm/etm.cfg
 
-would both contain `datadir` entries specifying the common root data directory. Additionally, if these configuration files contained, respectively, the entries
+Both contain `datadir` entries specifying the common root data directory mentioned above with these additional entries, respectively:
 
-    ~dag/.etm/etm.cfg
+In `~dag/.etm/etm.cfg`:
+    
         calendars
         - [dag, true, personal/dag]
         - [erp, false, personal/erp]
         - [shared, true, shared]
 
-and
+In `~erp/.etm/etm.cfg`:
 
-    ~erp/.etm/etm.cfg
         calendars
         - [erp, true, personal/erp]
         - [dag, false, personal/dag]
         - [shared, true, shared]
 
-then, by default, both dag and erp would see the entries from their personal files as well as the shared entries and each could optionally view the entries from the other's personal files as well.  See the [Preferences](#preferences) for details on the `calendars` entry.
+Thus, by default, both *dag* and *erp* see the entries from their personal files as well as the shared entries and each can optionally view the entries from the other's personal files as well.  See the [Preferences](#preferences) for details on the `calendars` entry.
 
 Note for Windows users. The path separator needs to be "escaped" in the calendar paths, e.g., you should enter
 
@@ -568,3 +564,66 @@ Note for Windows users. The path separator needs to be "escaped" in the calendar
 instead of
 
      - [dag, true, personal\dag]
+
+## Data Organization 
+
+*etm* offers many ways of organizing your data. Perhaps, the most obvious is by *path*, i.e., the directory structure inside your data directory. *Path View* presents your data using this organization and, as noted above, calendars can be specified using this structure to allow you to choose quickly the calendars whose items will appear other etm views as well. 
+ 
+ The other hierarchical way of organizing your data uses the keywords you specify in your items. *Keyword View* presents your data using this organization. E.g., 
+ 
+    - my task @k A:B:C
+    - my other task
+    
+ would appear in *Keyword View* as:
+ 
+    A
+        B
+            C
+                - my task
+    ~ none ~
+        - my other task
+    
+ 
+There are no hard and fast rules about how to use these hierarchies but the goal is a system that makes complementary uses of path and keyword and fits your needs. As with any filing system, planning and consistency are paramount. For example, one pattern of use for a business might be to use folders for departments and people and keywords for client and project.
+
+It is also possible to add one or more tags to items and use *Tag View* to see the resulting organization. For example
+ 
+    - item 1 @t red, white, blue
+    - item 2 @t red @t white
+    - item 3 @t white @t blue
+    - item 4 @t red, blue
+    - item 5 @t white
+    
+would appear in *Tag View* as
+
+    blue
+        - item 1
+        - item 3
+        - item 4
+    red 
+        - item 1
+        - item 2
+        - item 4
+    white
+        - item 1
+        - item 2
+        - item 3
+        - item 5
+    
+A final important way of organizing your data is provided by *context*. This is designed to support a GTD (Getting Things Done) common practice where possible contexts includes things like phone, errands, email and so forth. Undated tasks such as
+ 
+    - pick up milk @c errands
+    - call Saul @c phone
+    - confirm schedule with Bob @c email
+    
+would appear *Agenda View* as
+
+    Next
+        email
+            - confirm schedule with Bob
+        errands
+            - pick up milk
+        phone
+            - call Saul
+            
+When you are next checking email, running errands, using the phone or whatever, you can check *Agenda View* to see what else might be accomplished at the same time. Note that, unlike tags, items can have at most a single context.
