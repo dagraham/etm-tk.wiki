@@ -318,9 +318,19 @@ While a timer is selected, the name, elapsed time and status - running or paused
 
 When you have one or more active timers, you can press *Shift-T* to select one to finish. The selected timer will be paused if it is running and you will be presented with an entry area to create a new action with the following details already filled in: `~ timer name @s starting datetime @e elapsed time`. You can edit this entry in any way you like and then save it. When you do so, this timer will be removed from your list of active timers. Alternatively, you can press *Shift-I* to select a timer to be deleted from your list of active timers.
 
-A final way to start a timer is to select an item, event, note, task or whatever, from one of *etm*'s Views and then choose *Item/Klone as timer* from the menu or press *K*. A timer will be started using the summary of the item you selected as the name. If you already have an active timer with this name, it will be restarted. Otherwise a new timer will be created and started.  
+A final way to start a timer is to select an item, event, note, task or whatever, from one of *etm*'s Views and then choose *Item/Klone as timer* from the menu or press *K*. A start timer dialog will be with the summary of the item you selected as the name. You can edit this name if you like or just press *Return* to accept it and start the timer. If you already have an active timer with this name, it will be restarted. Otherwise a new timer will be created and started.  
 
-Tip. Want to work on a task and keep track of the time you spend? Select the task and press *K*. When you're done, you can finish the timer using *Shift-T* and add any details you like, e.g., context, keyword, tag or whatever, before saving the action.
+---
+Tip. Suppose you have a client, John Smith, and will be doing some work for him this morning relating to the project "Motion". Begin by creating a task for today, June 16, 2015, by pressing *N* and entering
+
+    - SmithJohn:Motion @s +0
+
+The first activity related to this task involves a phone call to Sally. Select the task you just created and then press *K* to start a timer. Change the name for the new timer from `SmithJohn:Motion` to `call Sally @k SmithJohn:Motion` and press *Return* to start the timer. When you've finished the call, press *I* to pause the timer. Based on this phone conversation, you decide the next activity should be to review local Rule 4567, so once again select the task, press *K* and then change `SmithJohn:Motion` to `review Local Rule 4567 @k SmithJohn:Motion` and press *Return* to start this timer. When you're done, once again press *I* to pause this timer. You can repeat this process as often as you like. If you need to spend more time on 4567, press *T* and select it from the list of timers. When you're done, you can press *Shift-T* to select a timer from the list and finish it. Selecting the "call Sally" timer would produce a new action something like the following:
+
+    ~ call Sally @k SmithJohn:Motion @s 2015-06-16 9:27am @e 12m
+
+This action is already set up to bill 12 minutes to the "Motion" project for client "John Smith" for an activity labeled "call Sally" and will appear as such in reports you generate for this period, so you can just save it as it is. Do the same with your other timers and you will have a complete record of time spent by client, project and activity for the day.
+---
 
 The state of your active timers is saved whenever you quit etm using by choosing *Quit* from the file menu or using the shortcut so that whenever you restart etm on the same day, the active timers will be restored.
 
