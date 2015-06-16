@@ -321,6 +321,7 @@ When you have one or more active timers, you can press *Shift-T* to select one t
 A final way to start a timer is to select an item, event, note, task or whatever, from one of *etm*'s Views and then choose *Item/Klone as timer* from the menu or press *K*. A start timer dialog will be with the summary of the item you selected as the name. You can edit this name if you like or just press *Return* to accept it and start the timer. If you already have an active timer with this name, it will be restarted. Otherwise a new timer will be created and started.  
 
 ---
+
 Tip. Suppose you have a client, John Smith, and will be doing some work for him this morning relating to the project "Motion". Begin by creating a task for today, June 16, 2015, by pressing *N* and entering
 
     - SmithJohn:Motion @s +0
@@ -330,6 +331,7 @@ The first activity related to this task involves a phone call to Sally. Select t
     ~ call Sally @k SmithJohn:Motion @s 2015-06-16 9:27am @e 12m
 
 This action is already set up to bill 12 minutes to the "Motion" project for client "John Smith" for an activity labeled "call Sally" and will appear as such in reports you generate for this period, so you can just save it as it is. Do the same with your other timers and you will have a complete record of time spent by client, project and activity for the day.
+
 ---
 
 The state of your active timers is saved whenever you quit etm using by choosing *Quit* from the file menu or using the shortcut so that whenever you restart etm on the same day, the active timers will be restored.
