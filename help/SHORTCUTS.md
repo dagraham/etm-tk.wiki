@@ -41,6 +41,7 @@
         Move                                          M      
         Reschedule                                    R      
         Schedule new                               Shift-R   
+        Klone as timer                                K      
         Open link                                     G      
         Show user details                             U      
     Tools                                                    
@@ -59,6 +60,7 @@
         Export to iCal                             Shift-X   
         Update calendar subscriptions              Shift-M   
         Reload data from files                     Shift-L   
+        History of changes                         Shift-H   
     Custom                                                   
         Create and display selected report          Return   
         Export report in text format ...            Ctrl-T   
@@ -71,7 +73,6 @@
         User manual                                   F1     
         About                                         F2     
         Check for update                              F3     
-
 ## Edit                                                         
     Show completions                              Ctrl-Space 
     Cancel                                          Escape   
