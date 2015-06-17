@@ -326,7 +326,7 @@ Tip. Suppose you have a client, John Smith, and will be doing some work for him 
 
     - SmithJohn:Motion @s +0
 
-The first activity related to this task involves a phone call to Sally. Select the task you just created and then press *K* to start a timer. Change the name for the new timer from  `SmithJohn:Motion`  to  `called Sally @k SmithJohn:Motion`  and press *Return* to start the timer. When you've finished the call, press *I* to pause the timer. Based on this phone conversation, you decide the next activity should be to review local Rule 4567, so once again select the task, press *K* and then change `SmithJohn:Motion` to `reviewed Local Rule 4567 @k SmithJohn:Motion` and press *Return* to start this timer. When you're done, once again press *I* to pause this timer. You can repeat this process as often as you like. If you need to spend more time on 4567, press *T* and select it from the list of timers. When you're done, you can press *Shift-T* to select a timer from the list and finish it. Selecting the "called Sally" timer would produce a new action something like the following:
+The first activity related to this task involves a phone call to Sally. Select the task you just created and then press *K* to start a timer. Change the name for the new timer from  `SmithJohn:Motion`  to  `called Sally @k SmithJohn:Motion`  and press *Return* to start the timer. When you've finished the call, press *I* to pause the timer. Based on this phone conversation, you decide the next activity should be to review Local Rule 4567, so once again select the task, press *K* and then change `SmithJohn:Motion` to `reviewed Local Rule 4567 @k SmithJohn:Motion` and press *Return* to start this timer. When you're done, once again press *I* to pause this timer. You can repeat this process as often as you like. If you need to spend more time on 4567, press *T* and select it from the list of timers. When you're done, you can press *Shift-T* to select a timer from the list and finish it. Selecting the "called Sally" timer would produce a new action something like the following:
 
     ~ called Sally @k SmithJohn:Motion @s 2015-06-16 9:27am @e 12m
 
@@ -371,6 +371,7 @@ Double-clicking an item or pressing *Return* when an item is selected will open 
 - Finish (unfinished tasks only)
 - Reschedule
 - Schedule new
+- Klone as timer
 - Open link (items with `@g` entries only)
 - Show user details (items with `@u` entries only)
 
