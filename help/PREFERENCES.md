@@ -352,7 +352,9 @@ If dayfirst is False, the MM-DD-YYYY format will have precedence over DD-MM-YYYY
 
 The number of rows to display in the bottom, details panel of the main window.
 
-### early_hour: 6
+### early_hour
+
+   early_hour : 6
 
 When scheduling an event or action with a starting time that begins before this hour, append the query "Is this the starting time you intended?" to the confirmation. Use 0 to disable this warning altogether. 
 
