@@ -350,16 +350,6 @@ Click on *Ok* or press *Return* or *Shift-Return* to save the item and close the
 
 If this is a new item and there are no errors, clicking on *Ok* or pressing *Return* will open a dialog to select the file to store the item with the current monthly file already selected. Pressing *Shift-Return* will bypass the file selection dialog and save to the current monthly file.
 
-Idle timing is also supported. An illustrative work flow would be to activate the idle timer first thing each morning by pressing *I*. The current value of this timer will then be displayed in brackets in the lower, left-hand corner of the GUI.
-
-If you later start an action timer, a dialog will open showing the current idle time and offering the opportunity to assign some or all of this period to a keyword that you select from a list. You can continue assigning time in this fashion until idle time is zero or you can press *Cancel* or *Escape* at any point to cancel the dialog and open the action timer dialog. While the action timer is running, the idle timer will be paused and vice-versa.
-
-If an action timer is canceled (stopped and not recorded), then the time for the action timer will be added to the current idle time.
-
-You can assign idle time without starting an action timer by pressing *I* or, at the end of the day, by pressing *Shift-I* to stop the idle timer.
-
-Note that the dialog to assign idle time will only open when starting or restarting an action timer if the current idle time is at least the number of minutes specified by `idle_minimum` in your etmtk.cfg file.
-
 ## Editing Existing Items
 
 Double-clicking an item or pressing *Return* when an item is selected will open a context menu of possible actions:
