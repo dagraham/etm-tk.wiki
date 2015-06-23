@@ -177,9 +177,8 @@ Note: when aggregating amounts in action type custom view, billing and markup ra
     action_timer:
         paused: 'play ~/.etm/sounds/timer_paused.wav'
         running: 'play ~/.etm/sounds/timer_running.wav'
-        idle: 'play ~/.etm/sounds/timer_idle.wav'
 
-The command `running` is executed every `action_interval` minutes whenever the action timer is running and `paused` every minute when the action timer is paused. The command `idle` is executed every `action_interval` minutes when the idle timer is running and the action timer is neither running nor paused.
+The command `running` is executed every `action_interval` minutes whenever the action timer is running and `paused` every minute when the action timer is paused. 
 
 
 ### agenda
@@ -499,12 +498,6 @@ A list of (URL, path) tuples for automatic updates. The URL is a calendar subscr
         - ['https://www.google.com/calendar/ical/.../basic.ics', 'personal/dag/google.txt']
         
 With this entry, pressing Shift-M in the gui would import the calendar from the URL, convert it from ics to etm format and then write the result to `personal/google.txt` in the etm data directory. Note that this data file should be regarded as read-only since any changes made to it will be lost with the next subscription update. 
-
-### idle_minutes
-
-    idle_minutes: 10
-
-When the idle timer is running and an action timer is started or restarted, only open the dialog to assign idle time if the current idle time is at least this many minutes.
 
 ### local_timezone
 
