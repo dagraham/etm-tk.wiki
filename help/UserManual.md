@@ -320,9 +320,17 @@ While a timer is selected, the name, elapsed time and status - running or paused
 
 When you have one or more active timers, you can press *Shift-T* to select one to finish. The selected timer will be paused if it is running and you will be presented with an entry area to create a new action with the following details already filled in: `~ timer name @s starting datetime @e elapsed time`. You can edit this entry in any way you like and then save it. When you do so, this timer will be removed from your list of active timers. Alternatively, you can press *Shift-I* to select a timer to be deleted from your list of active timers.
 
-A final way to start a timer is to select an item, event, note, task or whatever, from one of *etm*'s Views and then choose *Item/Klone as timer* from the menu or press *K*. A timer will be started using the summary of the item you selected as the name. If you already have an active timer with this name, it will be restarted. Otherwise a new timer will be created and started.  
+A final way to start a timer is to select an item, event, note, task or whatever, from one of *etm*'s Views and then choose *Item/Klone as timer* from the menu or press *K*. A start timer dialog will be opened with the summary of the item you selected as the name. You can edit this name if you like or just press *Return* to accept it and start the timer. If you already have an active timer with this name, it will be restarted. Otherwise a new timer will be created and started.  
 
-Tip. Want to work on a task and keep track of the time you spend? Select the task and press *K*. When you're done, you can finish the timer using *Shift-T* and add any details you like, e.g., context, keyword, tag or whatever, before saving the action.
+Tip. Suppose you have a client, John Smith, and will be doing some work for him this morning relating to the project "Motion". Begin by creating a task for today, June 16, 2015, by pressing *N* and entering
+
+    - SmithJohn:Motion @s +0
+
+The first activity related to this task involves a phone call to Sally. Select the task you just created and then press *K* to start a timer. Change the name for the new timer from  `SmithJohn:Motion`  to  `called Sally @k SmithJohn:Motion`  and press *Return* to start the timer. When you've finished the call, press *I* to pause the timer. Based on this phone conversation, you decide the next activity should be to review Local Rule 4567, so once again select the task, press *K* and then change `SmithJohn:Motion` to `reviewed Local Rule 4567 @k SmithJohn:Motion` and press *Return* to start this timer. When you're done, once again press *I* to pause this timer. You can repeat this process as often as you like. If you need to spend more time on 4567, press *T* and select it from the list of timers. When you're done, you can press *Shift-T* to select a timer from the list and finish it. Selecting the "called Sally" timer would produce a new action something like the following
+
+    ~ called Sally @k SmithJohn:Motion @s 2015-06-16 9:27am @e 12m
+
+You can edit this action if you like, but it is already set up to bill 12 minutes to the "Motion" project for client "John Smith" for an activity labeled "called Sally" and will appear as such in reports you generate for this period, so you can just save it as it is. Do the same with your other timers and you will have a complete record of time spent by client, project and activity for the day.
 
 The state of your active timers is saved whenever you quit etm using by choosing *Quit* from the file menu or using the shortcut so that whenever you restart etm on the same day, the active timers will be restored.
 
@@ -340,16 +348,6 @@ Click on *Ok* or press *Return* or *Shift-Return* to save the item and close the
 
 If this is a new item and there are no errors, clicking on *Ok* or pressing *Return* will open a dialog to select the file to store the item with the current monthly file already selected. Pressing *Shift-Return* will bypass the file selection dialog and save to the current monthly file.
 
-Idle timing is also supported. An illustrative work flow would be to activate the idle timer first thing each morning by pressing *I*. The current value of this timer will then be displayed in brackets in the lower, left-hand corner of the GUI.
-
-If you later start an action timer, a dialog will open showing the current idle time and offering the opportunity to assign some or all of this period to a keyword that you select from a list. You can continue assigning time in this fashion until idle time is zero or you can press *Cancel* or *Escape* at any point to cancel the dialog and open the action timer dialog. While the action timer is running, the idle timer will be paused and vice-versa.
-
-If an action timer is canceled (stopped and not recorded), then the time for the action timer will be added to the current idle time.
-
-You can assign idle time without starting an action timer by pressing *I* or, at the end of the day, by pressing *Shift-I* to stop the idle timer.
-
-Note that the dialog to assign idle time will only open when starting or restarting an action timer if the current idle time is at least the number of minutes specified by `idle_minimum` in your etmtk.cfg file.
-
 ## Editing Existing Items
 
 Double-clicking an item or pressing *Return* when an item is selected will open a context menu of possible actions:
@@ -361,6 +359,7 @@ Double-clicking an item or pressing *Return* when an item is selected will open 
 - Finish (unfinished tasks only)
 - Reschedule
 - Schedule new
+- Klone as timer
 - Open link (items with `@g` entries only)
 - Show user details (items with `@u` entries only)
 
@@ -629,6 +628,61 @@ would appear *Agenda View* as
             - call Saul
             
 When you are next checking email, running errands, using the phone or whatever, you can check *Agenda View* to see what else might be accomplished at the same time. Note that, unlike tags, items can have at most a single context.
+
+## Internationalization
+
+Versions of etm after 3.1.20 provide support for languages beyond English. 
+
+[etmtk languages]: http://people.duke.edu/~dgraham/etmtk/languages
+[GitHub locale]: https://github.com/dagraham/locale
+[poedit]: https://poedit.net/
+   
+### End User
+
+If you, for example, are French and would like to use a version of etm in which menu items and standard phrases are French then you need to download the file `fr_FR.mo` either from [GitHub locale][] or from [etmtk languages][] and copy it to the following location in your `etmdir`:
+
+    <your etmdir>
+        languages
+            fr_FR
+                LC_MESSAGES
+                    fr_FR.mo
+                    
+creating the corresponding directory structure when necessary. Be sure to get the file with the `.mo` extension, not the one with the `.po` extension. Next you need to create a file named `locale.cfg` in your `etmdir` with the line:
+ 
+    [[fr_FR, UTF-8], QLocale.French, QLocale.France]
+    
+perhaps modifying `UTF-8` to reflect your actual file encoding.
+
+That's it! When you next start etm, `locale.cfg` will be read, `fr_FR` will be set as the desired locale and, if it can be found in the specified directory, the translations in `fr_FR.mo` will be loaded. Now, e.g, instead of *Agenda* you will see *Ordre du jour*.
+
+### Translator
+
+If you would like to assist in providing etm for a particular language, the process is pretty simple. You will need to download the program [poedit][]. A free version is available for all major platforms.  
+
+In the etm source code, whenever a word or phrase appears that will be seen by the user, it is wrapped in a special format using `_()` so that, e.g., `Agenda` appears in the source code as `_("Agenda")`, `Today` as `_("Today")` and so forth.
+
+When etm is being prepared for distribution a program called *gettext* is used to extract the `_()` entries from wherever they appear in the source and copy them to  specially formatted file called `etm.pot`. This file can be then be used in the open-source program *poedit* to create a special translation files for different languages. This is how `fr_FR.po` was created, for example. Translation files are available from the above sources for French (`fr_FR.po`), German (`de_DE.po`), Spanish (`es_ES.po`) and Polish (`pl_PL.mo`). Alternatively, `etm.pot` is also available and you can use it to create whatever translation files you wish. 
+
+When a `.po` translation file is opened in *poedit*, two columns are displayed, the first lists the `_()` entries from the source code and the second lists the corresponding translation. E.g., 
+
+        Agenda          Ordre du jour
+        Today           Aujourd’hui
+
+Initially, of course, the translation column is empty and it is the job of the translator to provide the translations. The *pro* version of *poedit* (~ $20) provides a third column with likely guesses about the appropriate translation. Most of the choices in `fr_FR.po`, in fact, came from accepting these best guesses since my knowledge of French is miniscule.
+
+Whenever a `.po` file is saved in *poedit*, a compiled version with the extension `.mo` is automatically created. This compiled version is the one actually used by etm and the only file that an end user needs. 
+
+When an end user has followed the steps given above to enable support for a particular language, the actual translations will, of course be limited to those with "second column choices". Extending the example above, suppose the translator has omitted some items
+
+        Agenda          Ordre du jour
+        Yesterday
+        Today           Aujourd’hui
+        Tomorrow
+
+Then whenever `_("Agenda")` appears in the source, it will effectively be replaced by `"Ordre du jour"` and whenever `_("Yesterday")` appears, it will be replaced by `"Yesterday"`. I.e., when a translation is available,  it will be used; otherwise, the original text will be used.
+
+A translator can thus do as much or as little as he or she pleases and then send me the resulting `.po` file. I'll replace the current on-line version with this updated version so the next translator can improve upon prior results.
+
 
 # Item types
 
@@ -1505,6 +1559,12 @@ If dayfirst is False, the MM-DD-YYYY format will have precedence over DD-MM-YYYY
 
 The number of rows to display in the bottom, details panel of the main window.
 
+### early_hour
+
+    early_hour: 6
+
+When scheduling an event or action with a starting time that begins before this hour, append the query "Is __ the starting time you intended?" to the confirmation. Use 0 to disable this warning altogether. The default, 6, will warn for starting times *before* 6am. 
+
 ### edit_cmd
 
     edit_cmd: ~/bin/vim !file! +!line!
@@ -2070,6 +2130,7 @@ You can also add specifications to file in the GUI by selecting any item from th
         Move                                          M      
         Reschedule                                    R      
         Schedule new                               Shift-R   
+        Klone as timer                                K      
         Open link                                     G      
         Show user details                             U      
     Tools                                                    
@@ -2088,6 +2149,7 @@ You can also add specifications to file in the GUI by selecting any item from th
         Export to iCal                             Shift-X   
         Update calendar subscriptions              Shift-M   
         Reload data from files                     Shift-L   
+        History of changes                         Shift-H   
     Custom                                                   
         Create and display selected report          Return   
         Export report in text format ...            Ctrl-T   
@@ -2100,7 +2162,6 @@ You can also add specifications to file in the GUI by selecting any item from th
         User manual                                   F1     
         About                                         F2     
         Check for update                              F3     
-
 ## Edit                                                         
     Show completions                              Ctrl-Space 
     Cancel                                          Escape   
