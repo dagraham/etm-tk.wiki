@@ -82,6 +82,16 @@ Note that 'now', 'from now', 'days', 'day', 'hours' and so forth are determined 
 
 Every `action_interval` minutes, execute `action_timercmd` when the timer is running and `action_pausecmd` when the timer is paused. Choose zero to disable executing these commands.
 
+### action_keys
+
+    action_keys: "k"
+
+When klone is used to create an action timer, copy the values of the at-keys in this string from the item to the timer. E.g., when 
+
+    - my task @c my context @k my keyword @t my tag
+
+is selected, then the default would create a timer with the name `my task @k my keyword`.
+
 ### action_markups
 
     action_markups:
