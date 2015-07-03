@@ -86,7 +86,9 @@ Every `action_interval` minutes, execute `action_timercmd` when the timer is run
 
     action_keys: "k"
 
-When klone is used to create an action timer, copy the values of the at-keys in this string from the item to the timer. E.g., when 
+When klone is used to create an action timer, copy the values of the @-keys in this string from the item to the timer. With the default, "k", klone will copy the item's @k entry, if there is one, in addition to the summary when creating the action. Replacing "k", with "c" would cause klone to copy the item's @c entry in addition to the summary. With "ck", both the @c and @k entries would be copied.  Any key that is valid for an action can be used.
+
+E.g., when 
 
     - my task @c my context @k my keyword @t my tag
 
