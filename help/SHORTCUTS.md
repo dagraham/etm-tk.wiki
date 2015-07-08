@@ -1,6 +1,6 @@
 # Shortcuts
-                                                     
-## Menubar                                                      
+
+## Menu                                                         
     File                                                     
         New                                                  
             Item                                      N      
@@ -31,7 +31,7 @@
         Clear outline filter                     Shift-Ctrl-F
         Toggle labels                                 L      
         Set outline depth                             O      
-        Toggle displayings finished                   X      
+        Toggle finished                               X      
     Item                                                     
         Copy                                          C      
         Delete                                    BackSpace  
@@ -40,9 +40,10 @@
         Finish                                        F      
         Move                                          M      
         Reschedule                                    R      
-        Schedule new                               Shift-R   
+        Schedule new                                  S      
         Klone as timer                                K      
         Open link                                     G      
+        Show date and time details                    D      
         Show user details                             U      
     Tools                                                    
         Home                                         Home    
@@ -55,12 +56,11 @@
         Available dates calculator                 Shift-A   
         Yearly calendar                            Shift-Y   
         ----                                                 
-        Show outline as text                          S      
+        Show outline as text                       Shift-O   
         Print outline                                 P      
         Export to iCal                             Shift-X   
         Update calendar subscriptions              Shift-M   
         Reload data from files                     Shift-L   
-        History of changes                         Shift-H   
     Custom                                                   
         Create and display selected report          Return   
         Export report in text format ...            Ctrl-T   
@@ -73,7 +73,8 @@
         User manual                                   F1     
         About                                         F2     
         Check for update                              F3     
+
 ## Edit                                                         
     Show completions                              Ctrl-Space 
     Cancel                                          Escape   
-    Finish ...                                      Ctrl-W   
+    Finish                                          Ctrl-W   
