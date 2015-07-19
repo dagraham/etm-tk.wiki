@@ -15,6 +15,7 @@
             Configuration file ...                 Shift-C   
             preferences                            Shift-P   
             scratchpad                             Shift-S   
+            colors.cfg                             Shift-G   
         ----                                                 
         Quit                                        Ctrl-Q   
     View                                                     
@@ -42,8 +43,8 @@
         Reschedule                                    R      
         Schedule new                                  S      
         Klone as timer                                K      
-        Open link                                     G      
         Show date and time details                    D      
+        Open link                                     G      
         Show user details                             U      
     Tools                                                    
         Home                                         Home    
