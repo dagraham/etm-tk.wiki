@@ -608,6 +608,12 @@ Required settings for text messaging in alerts. Enter the 10-digit area code and
     VoiceStream     @voicestream.net
     Verizon         @vtext.com
 
+### style
+
+    style: default
+
+The style to be used for Tk/Tcl widgets. Options for linux include clam, alt, default and classic. Options for OSX add aqua. Note that aqua does not support background colors for buttons and may not be suitable with darker background colors.
+
 ### sundayfirst
 
     sundayfirst: false
