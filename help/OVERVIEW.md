@@ -627,6 +627,10 @@ would appear *Agenda View* as
             
 When you are next checking email, running errands, using the phone or whatever, you can check *Agenda View* to see what else might be accomplished at the same time. Note that, unlike tags, items can have at most a single context.
 
+## Colors
+
+Versions of etm after 3.1.35 support custom color settings for the GUI. If a file named `colors.cfg` is found in the etm directory on startup, then the color settings in this file will be used. Example files for dark and light backgrounds are available for download and customization. See also the setting for `style` under options. 
+
 ## Internationalization
 
 Versions of etm after 3.1.20 provide support for languages beyond English. 
