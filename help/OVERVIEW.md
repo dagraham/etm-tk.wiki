@@ -629,7 +629,7 @@ When you are next checking email, running errands, using the phone or whatever, 
 
 ## Colors
 
-Versions of etm after 3.1.35 support custom color settings for the GUI. If a file named `colors.cfg` is found in the etm directory on startup, then the color settings in this file will be used. Example files for dark and light backgrounds are available for download and customization. You can also download `colors.py`, set your preferred background color inside this script and then run it to see how the different font colors would appear against your background. See also the setting for `style` under Preferences. 
+Versions of etm after 3.1.35 support custom color settings for the GUI. If a file named `colors.cfg` is found in the etm directory on startup, then the color settings in this file will be used instead of the default colors. Example files for both dark and light backgrounds are available for download and customization. You can also download `colors.py`, set your preferred background color inside this script and then run it to see how the different font colors would appear against your background. See also the setting for `style` under Preferences. 
 
 ## Internationalization
 
