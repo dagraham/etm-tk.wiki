@@ -15,7 +15,6 @@
             Configuration file ...                 Shift-C   
             preferences                            Shift-P   
             scratchpad                             Shift-S   
-            colors.cfg                             Shift-G   
         ----                                                 
         Quit                                        Ctrl-Q   
     View                                                     
