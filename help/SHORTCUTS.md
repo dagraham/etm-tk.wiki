@@ -10,6 +10,8 @@
             Finish Action Timer                    Shift-T   
             Toggle Current Timer                      I      
             Delete Action Timer                    Shift-I   
+            Toggle Idle Timer Display               Ctrl-I   
+            Reset Idle Timer                                 
         Open                                                 
             Data file ...                          Shift-F   
             Configuration file ...                 Shift-C   
@@ -60,7 +62,6 @@
         Print outline                                 P      
         Export to iCal                             Shift-X   
         Update calendar subscriptions              Shift-M   
-        Reload data from files                     Shift-L   
         History of changes                         Shift-H   
     Custom                                                   
         Create and display selected report          Return   
