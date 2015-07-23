@@ -363,6 +363,12 @@ If dayfirst is False, the MM-DD-YYYY format will have precedence over DD-MM-YYYY
 
 The number of rows to display in the bottom, details panel of the main window.
 
+### display_idletime
+
+    display_idletime: True
+
+Show idle time in the status bar by default if True. Display can be toggled on and off in the File/Timer menu. Idle time is accumulated when there are are one or more active timers and none are running.
+
 ### early_hour
 
     early_hour: 6
