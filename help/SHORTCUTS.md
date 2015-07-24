@@ -1,25 +1,26 @@
 # Shortcuts
 
 ## Menu                                                         
-    File                                                     
+    ### File                                                     
         New                                                  
             Item                                      N      
             File                                   Shift-N   
         Timer                                                
-            Start Action Timer                        T      
-            Finish Action Timer                    Shift-T   
-            Toggle Current Timer                      I      
-            Delete Action Timer                    Shift-I   
-            Toggle Idle Timer Display               Ctrl-I   
-            Reset Idle Timer                                 
+            Start action timer                        T      
+            Finish action timer                    Shift-T   
+            Toggle current timer                      I      
+            Delete action timer                    Shift-I   
+            Assign idle time                        Ctrl-I   
+            Reset idle to zero minutes                       
+            Toggle idle timer display                        
         Open                                                 
             Data file ...                          Shift-F   
             Configuration file ...                 Shift-C   
-            preferences                            Shift-P   
-            scratchpad                             Shift-S   
+            Preferences                            Shift-P   
+            Scratchpad                             Shift-S   
         ----                                                 
         Quit                                        Ctrl-Q   
-    View                                                     
+    ### View                                                     
         Agenda                                      Ctrl-A   
         Week                                        Ctrl-W   
         Month                                       Ctrl-M   
@@ -34,7 +35,7 @@
         Toggle labels                                 L      
         Set outline depth                             O      
         Toggle finished                               X      
-    Item                                                     
+    ### Item                                                     
         Copy                                          C      
         Delete                                    BackSpace  
         Edit                                          E      
@@ -47,7 +48,7 @@
         Show date and time details                    D      
         Open link                                     G      
         Show user details                             U      
-    Tools                                                    
+    ### Tools                                                    
         Home                                         Home    
         Jump to date                                  J      
         ----                                                 
@@ -63,13 +64,13 @@
         Export to iCal                             Shift-X   
         Update calendar subscriptions              Shift-M   
         History of changes                         Shift-H   
-    Custom                                                   
+    ### Custom                                                   
         Create and display selected report          Return   
         Export report in text format ...            Ctrl-T   
         Export report in csv format ...             Ctrl-X   
         Save changes to report specifications       Ctrl-W   
         Expand report list                           Down    
-    Help                                                     
+    ### Help                                                     
         Search                                               
         Shortcuts                                     ?      
         User manual                                   F1     
