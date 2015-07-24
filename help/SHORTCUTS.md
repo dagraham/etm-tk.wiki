@@ -1,8 +1,7 @@
 # Shortcuts
 
-## Menu    
-                                                     
-    ### File                                                     
+## Menu                                                         
+    File                                                     
         New                                                  
             Item                                      N      
             File                                   Shift-N   
@@ -21,9 +20,7 @@
             Scratchpad                             Shift-S   
         ----                                                 
         Quit                                        Ctrl-Q   
-
-    ### View                                                     
-
+    View                                                     
         Agenda                                      Ctrl-A   
         Week                                        Ctrl-W   
         Month                                       Ctrl-M   
@@ -38,9 +35,7 @@
         Toggle labels                                 L      
         Set outline depth                             O      
         Toggle finished                               X      
-
-    ### Item                                                     
-
+    Item                                                     
         Copy                                          C      
         Delete                                    BackSpace  
         Edit                                          E      
@@ -53,9 +48,7 @@
         Show date and time details                    D      
         Open link                                     G      
         Show user details                             U      
-
-    ### Tools                                                    
-
+    Tools                                                    
         Home                                         Home    
         Jump to date                                  J      
         ----                                                 
@@ -71,17 +64,13 @@
         Export to iCal                             Shift-X   
         Update calendar subscriptions              Shift-M   
         History of changes                         Shift-H   
-
-    ### Custom                                                   
-
+    Custom                                                   
         Create and display selected report          Return   
         Export report in text format ...            Ctrl-T   
         Export report in csv format ...             Ctrl-X   
         Save changes to report specifications       Ctrl-W   
         Expand report list                           Down    
-
-    ### Help                                                     
-
+    Help                                                     
         Search                                               
         Shortcuts                                     ?      
         User manual                                   F1     
@@ -89,7 +78,6 @@
         Check for update                              F3     
 
 ## Edit                                                         
-
     Show completions                              Ctrl-Space 
     Cancel                                          Escape   
     Finish                                          Ctrl-W   
