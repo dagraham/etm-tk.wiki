@@ -16,11 +16,3 @@ To flag something that needs fixing just put your comment in double square brack
 * [Preferences](PREFERENCES)
 * [Custom view](REPORTS)
 * [Shortcuts](SHORTCUTS)
-
-### Menubar
-
-* [File](File)
-* [View](View)
-* [Item](Item)
-* [Tools](Tools)
-* [Custom](Custom)
