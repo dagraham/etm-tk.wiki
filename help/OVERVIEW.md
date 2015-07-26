@@ -38,13 +38,10 @@ Dates in the examples below are entered using *fuzzy parsing* - e.g., `+7` for s
 
 * Move the water sprinkler (a reminder) every thirty mi[n]utes on Sunday afternoons using the default alert zero minutes before each reminder:
 
-        * Move sprinkler @s 1 @r w &w SU &h 14, 15, 16, 17 &n 0, 30 @a 0
+        * Move sprinkler @s 1 @r n &i 30 &w SU &h 14, 15, 16, 17 @a 0
+
 
     To limit the sprinkler movement reminders to the [M]onths of April through September each year change the @r entry to this:
-
-        @r w &w SU &h 14, 15, 16, 17 &n 0, 30 &M 4, 5, 6, 7, 8, 9
-
-    or this:
 
         @r n &i 30 &w SU &h 14, 15, 16, 17 &M 4, 5, 6, 7, 8, 9
 
