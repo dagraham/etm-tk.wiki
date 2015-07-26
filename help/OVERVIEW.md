@@ -41,9 +41,7 @@ Dates in the examples below are entered using *fuzzy parsing* - e.g., `+7` for s
         * Move sprinkler @s 1 @r n &i 30 &w SU &h 14, 15, 16, 17 @a 0
 
 
-    To limit the sprinkler movement reminders to the [M]onths of April through September each year change the @r entry to this:
-
-        @r n &i 30 &w SU &h 14, 15, 16, 17 &M 4, 5, 6, 7, 8, 9
+    To limit the sprinkler movement reminders to the [M]onths of April through September each year append `&M 4, 5, 6, 7, 8, 9` to the @r entry.
 
 * Presidential election day (an occasion) every four years on the first Tuesday after a Monday in November:
 
@@ -685,4 +683,3 @@ When an end user has followed the steps given above to enable support for a part
 Then whenever `_("Agenda")` appears in the source, it will effectively be replaced by `"Ordre du jour"` and whenever `_("Yesterday")` appears, it will be replaced by `"Yesterday"`. I.e., when a translation is available,  it will be used; otherwise, the original text will be used.
 
 A translator can thus do as much or as little as he or she pleases and then send me the resulting `.po` file. I'll replace the current on-line version with this updated version so the next translator can improve upon prior results.
-
