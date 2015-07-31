@@ -11,7 +11,7 @@ Suppose, for example, that it is currently 8:30am on Friday, February 15, 2013. 
         9a -1/1 or 9h -1/1   9:00am Tuesday, January 1
         +2/15                12:00am Monday, April 15 2013
         8p +7 or 20h +7      8:00pm Friday, February 22
-        -14                  12:00am Friday, February 1
+        -14                  8:30am Friday, February 1
         now                  8:30am Friday, February 15
 
 Note that expressions using `+` or `-` give datetimes relative to the current datetime.
@@ -28,7 +28,7 @@ Time periods are entered using the format `WwDdHhMm` where W, D, H and M are int
         2w3d                 2 weeks, 3 days
         45m                  45 minutes
 
-As an example, if it is currently 8:50am on Friday February 15, 2013, then entering `now + 2d4h30m` into the date calculator would give `2013-02-17 1:20pm`.
+As an example, if it is currently 8:50am on Friday February 15, 2013, then entering `now + 2d4h30m` into the date calculator would give `2013-02-17 1:20pm`. Similarly, `@s +1h10m` would expand to 10am on February 15.
 
 ## Time zones
 
