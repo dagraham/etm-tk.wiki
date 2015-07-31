@@ -28,7 +28,9 @@ Time periods are entered using the format `WwDdHhMm` where W, D, H and M are int
         2w3d                 2 weeks, 3 days
         45m                  45 minutes
 
-As an example, if it is currently 8:50am on Friday February 15, 2013, then entering `now + 2d4h30m` into the date calculator would give `2013-02-17 1:20pm`. Similarly, `@s +1h10m` would expand to 10am on February 15.
+As an example, if it is currently 8:50am on Friday February 15, 2013, then entering `now + 2d4h30m` into the date calculator would give `2013-02-17 1:20pm`. 
+
+Tip. Need to schedule a reminder in 15 minutes? Use `@s +15m`.
 
 ## Time zones
 
