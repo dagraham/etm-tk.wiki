@@ -91,7 +91,8 @@ You can add a command to use the CLI instead of the GUI. For example, to get the
         k ARG   display the keywords view using ARG, if given, as a filter.
         m INT   display a custom view using the remaining argument, which 
                 must be a positive integer, to display a custom view using the 
-                corresponding entry from the file given by report_specifications in etmtk.cfg.
+                corresponding entry from the file given by report_specifications 
+                in etmtk.cfg.
                 Use ? m to display the numbered list of entries from this file.
         n ARG   display the notes view using ARG, if given, as a filter.
         N ARGS  Create a new item using the remaining arguments as the item
