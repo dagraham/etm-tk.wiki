@@ -7,19 +7,19 @@ The specification of the alert(s) to use with the item. One or more alerts can b
     @a 10m, 5m
     @a 1h: s
 
-would trigger the alert(s) specified by `default_alert` in your `etm.cfg` at 10 and 5 minutes before the starting time and a (s)ound alert one hour before the starting time.
+would trigger the alert(s) specified by `default_alert` in your `etmtk.cfg` at 10 and 5 minutes before the starting time and a (s)ound alert one hour before the starting time.
 
 The alert
 
     @a 2d: e; who@what.com, where2@when.org; filepath1, filepath2
 
-would send an email to the two listed recipients exactly 2 days (48 hours) before the starting time of the item with the item summary as the subject, with file1 and file2 as attachments and with the body of the message composed using `email_template` from your `etm.cfg`.
+would send an email to the two listed recipients exactly 2 days (48 hours) before the starting time of the item with the item summary as the subject, with file1 and file2 as attachments and with the body of the message composed using `email_template` from your `etmtk.cfg`.
 
 Similarly, the alert
 
     @a 10m: t; 9191234567@vtext.com, 9197654321@txt.att.net
 
-would send a text message 10 minutes before the starting time of the item to the two mobile phones listed (using 10 digit area code and carrier mms extension) together with the settings for `sms` in `etm.cfg`. If no numbers are given, the number and mms extension specified in `sms.phone` will be used. Here are the mms extensions for the major US carriers:
+would send a text message 10 minutes before the starting time of the item to the two mobile phones listed (using 10 digit area code and carrier mms extension) together with the settings for `sms` in `etmtk.cfg`. If no numbers are given, the number and mms extension specified in `sms.phone` will be used. Here are the mms extensions for the major US carriers:
 
     Alltel          @message.alltel.com
     AT&T            @txt.att.net
@@ -42,19 +42,19 @@ The format for each of these:
 
 In addition to the default action used when the optional `: action` is not given, there are the following possible values for `action`:
 
-    d   Execute alert_displaycmd in etm.cfg.
+    d   Execute alert_displaycmd in etmtk.cfg.
 
-    e; recipients[;attachments]     Send an email to recipients (a comma separated list of email addresses) optionally attaching attachments (a comma separated list of file paths). The item summary is used as the subject of the email and the expanded value of email_template from etm.cfg as the body.
+    e; recipients[;attachments]     Send an email to recipients (a comma separated list of email addresses) optionally attaching attachments (a comma separated list of file paths). The item summary is used as the subject of the email and the expanded value of email_template from etmtk.cfg as the body.
 
     m   Display an internal etm message box using alert_template.
 
     p; process      Execute the command given by process.
 
-    s   Execute alert_soundcmd in etm.cfg.
+    s   Execute alert_soundcmd in etmtk.cfg.
 
     t [; phonenumbers]      Send text messages to phonenumbers (a comma separated list of 10 digit phone numbers with the sms extension of the carrier appended) with the expanded value of sms.message as the text message.
 
-    v   Execute alert_voicecmd in etm.cfg.
+    v   Execute alert_voicecmd in etmtk.cfg.
 
 Note: either `e` or `p` can be combined with other actions in a single alert but not with one another.
 
@@ -271,7 +271,7 @@ Intended to specify the person to whom a delegated task is assigned. Could also 
 
 ## @v action_rates key
 
-Actions only. A key from `action_rates` in your etm.cft to apply to the value of `@e`. Used in actions to apply a billing rate to time spent in an action. E.g., with
+Actions only. A key from `action_rates` in your etmtk.cfg to apply to the value of `@e`. Used in actions to apply a billing rate to time spent in an action. E.g., with
 
         minutes: 6
         action_rates:
@@ -282,7 +282,7 @@ then entries of `@v br1` and `@e 2h25m` in an action would entail a value of `45
 
 ## @w action_markups key
 
-A key from `action_markups` in your `etm.cfg` to apply to the value of `@x`. Used in actions to apply a markup rate to expense in an action. E.g., with
+A key from `action_markups` in your `etmtk.cfg` to apply to the value of `@x`. Used in actions to apply a markup rate to expense in an action. E.g., with
 
         weights:
             mr1: 1.5
