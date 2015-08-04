@@ -409,7 +409,7 @@ See the discussion of template expansions at the beginning of this tab for other
 
     etmdir: ~/.etm
 
-Absolute path to the directory for etm.cfg and other etm configuration files.
+Absolute path to the directory for etmtk.cfg and other etm configuration files.
 
 ### exportdir
 
