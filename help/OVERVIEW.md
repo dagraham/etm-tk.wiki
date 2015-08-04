@@ -532,19 +532,19 @@ This requires that either *git* or *mercurial* is installed. If an item is selec
 
 Here, our etm configuration files are located in our home directories:
 
-    ~dag/.etm/etm.cfg
-    ~erp/.etm/etm.cfg
+    ~dag/.etm/etmtk.cfg
+    ~erp/.etm/etmtk.cfg
 
 Both contain `datadir` entries specifying the common root data directory mentioned above with these additional entries, respectively:
 
-In `~dag/.etm/etm.cfg`:
+In `~dag/.etm/etmtk.cfg`:
     
         calendars
         - [dag, true, personal/dag]
         - [erp, false, personal/erp]
         - [shared, true, shared]
 
-In `~erp/.etm/etm.cfg`:
+In `~erp/.etm/etmtk.cfg`:
 
         calendars
         - [erp, true, personal/erp]
