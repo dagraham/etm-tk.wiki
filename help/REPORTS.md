@@ -199,6 +199,14 @@ to display items with one or more tags that match 'tag1' but none that match 'ta
 
 Regular expression. Limit the display to items with user matching USER (ignoring case). Prepend an exclamation mark, i.e., use !USER rather than USER, to limit the display to items which do NOT have a user that matches USER.
 
+### -w WIDTH
+
+Non-negative integer. Truncate the output for column 1 if it exceeds this integer. Do not truncate if this integer is zero. 
+
+### -W WIDTH
+
+Non-negative integer. Truncate the output for column 2 if it exceeds this integer. 
+
 ## Saving view specifications
 
 You can save view specifications in your specifications file, `~./etm/reports.cfg` by default, and then select them in the selection box at the bottom of the custom view window in the GUI or from a list in the CLI.
