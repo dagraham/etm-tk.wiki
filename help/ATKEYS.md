@@ -44,7 +44,7 @@ In addition to the default action used when the optional `: action` is not given
 
     d   Execute alert_displaycmd in etmtk.cfg.
 
-    e; recipients[;attachments]     Send an email to recipients (a comma separated list of email addresses) optionally attaching attachments (a comma separated list of file paths). The item summary is used as the subject of the email and the expanded value of email_template from etmtk.cfg as the body.
+    e; recipients[;attachments]     Send an email to recipients (a comma separated list of email addresses) optionally attaching attachments (a comma separated list of file paths). The item summary is used as the subject of the email and the expanded value of email_template from etmtk.cfg as the body. If there is an entry for @i (invitees), these email addresses will be appended to the list of recipients.
 
     m   Display an internal etm message box using alert_template.
 
@@ -128,7 +128,7 @@ Used internally with task groups to track completion done;due pairs.
 
 ## @i invitees
 
-An email address or a list of email addresses for people participating in the item.
+An email address or a list of email addresses for people participating in the item. These email addresses will be appended to the list of recipients for email alerts.
 
 ## @j job
 
