@@ -44,7 +44,13 @@ In addition to the default action used when the optional `: action` is not given
 
     d   Execute alert_displaycmd in etmtk.cfg.
 
-    e; recipients[;attachments]     Send an email to recipients (a comma separated list of email addresses) optionally attaching attachments (a comma separated list of file paths). The item summary is used as the subject of the email and the expanded value of email_template from etmtk.cfg as the body. If there is an entry for @i (invitees), these email addresses will be appended to the list of recipients.
+    e; recipients[;attachments]     Send an email to recipients 
+       (a comma separated list of email addresses) optionally 
+       attaching attachments (a comma separated list of file paths). 
+       The item summary is used as the subject of the email and 
+       the expanded value of email_template from etmtk.cfg as the 
+       body. If there is an entry for @i (invitees), these email 
+       addresses will be appended to the list of recipients.
 
     m   Display an internal etm message box using alert_template.
 
@@ -52,7 +58,10 @@ In addition to the default action used when the optional `: action` is not given
 
     s   Execute alert_soundcmd in etmtk.cfg.
 
-    t [; phonenumbers]      Send text messages to phonenumbers (a comma separated list of 10 digit phone numbers with the sms extension of the carrier appended) with the expanded value of sms.message as the text message.
+    t [; phonenumbers]      Send text messages to phonenumbers 
+      (a comma separated list of 10 digit phone numbers with the 
+      sms extension of the carrier appended) with the expanded 
+      value of sms.message as the text message.
 
     v   Execute alert_voicecmd in etmtk.cfg.
 
