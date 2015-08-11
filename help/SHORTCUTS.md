@@ -13,7 +13,7 @@
             Assign idle time                        Ctrl-I   
             Reset idle to zero minutes                       
             Toggle idle timer display                        
-            Countdown timer                           Z      
+            Snooze/Countdown timer                    Z      
         Open                                                 
             Data file ...                          Shift-F   
             Configuration file ...                 Shift-C   
