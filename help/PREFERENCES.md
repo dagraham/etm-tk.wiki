@@ -329,13 +329,6 @@ Note. Windows users should place each absolute path in quotes and escape backsla
         home: 123 456-7890
         birthday: 1978-12-14
 
-### countdown timer
-
-    countdown_command: ''
-    countdown_minutes: 10
-
-If `countdown_command` is given, it will be executed when a countdown timer expires; otherwise a beep will be sounded. The default number of minutes for a countdown is given by `countdown_minutes`.
-
 ### current files
 
     current_htmlfile:  ''
@@ -620,6 +613,13 @@ Required settings for text messaging in alerts. Enter the 10-digit area code and
     T-mobile        @tmomail.net
     VoiceStream     @voicestream.net
     Verizon         @vtext.com
+
+### snooze/countdown timer
+
+    countdown_command: ''
+    countdown_minutes: 10
+
+If `countdown_command` is given, it will be executed when the timer expires; otherwise a beep will be sounded. The default number of minutes for a countdown is given by `countdown_minutes`. When a timer is active, the time (H:M:S) that the timer will expire is displayed in the status bar.
 
 ### style
 
