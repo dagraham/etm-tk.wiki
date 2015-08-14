@@ -306,31 +306,6 @@ Items of any type can be created by pressing *N* in the GUI and then providing t
 
 An event can also be created by double-clicking in a date cell in either Week or Month View - the corresponding date will be entered as the starting date when the dialog opens.
 
-For people who bill their time or just like to keep track of how they spend their time, etm allows you to create an action by pressing *T* to start a timer. You will see an entry area with a list of any existing timers below. As you enter characters in the entry area, the list below will shrink to those whose beginnings match the characters you've entered. You can either select a timer from the list to start that timer or enter new name in the entry area to create and start a new timer. If a timer is running, it will automatically be paused when you start a new timer or switch to another timer. 
-
-Tip. Devoting time to two different clients this morning? Create two timers, one for each client and just switch back and forth using *T* when you switch from one client to the other. The timers are ordered in the list so that the most recently paused will be at the top.
-
-While a timer is selected, the name, elapsed time and status - running or paused - is displayed in the status bar along with the number of active timers in parentheses. Pressing *I* toggles the timer between running and paused. You can configure etm's options to, for example, play one sound at intervals when a timer is running and another sound when the selected timer is paused and you can also specify the length of the interval and the volume.  
-
-When one or more timers are active and none are running, idle time is accumulated and displayed, by default, in the status bar. The idle time display can be toggled on and off and accumulated idle time can be reset to zero. It is also possible to transfer minutes from accumulated idle time to the current action timer. 
-
-When you have one or more active timers, you can press *Shift-T* to select one to finish. The selected timer will be paused if it is running and you will be presented with an entry area to create a new action with the following details already filled in: `~ timer name @s starting datetime @e elapsed time`. You can edit this entry in any way you like and then save it. When you do so, this timer will be removed from your list of active timers. You can also press *Shift-I* to select a timer to delete. Any accumulated time for the selected timer will be added to the accumulated idle time and the timer will be removed from the list of active timers. 
-
-It is also possible to start a timer by selecting an event, note, task or whatever, from one of *etm*'s Views and then choosing *Item/Klone as timer* from the menu or pressing *K*. A start timer dialog will be opened with the summary of the item you selected as the name together with any @-keys from the selected item that are listed in `action_keys` in your `etmtk.cfg`. You can edit this entry if you like or just press *Return* to accept it and start the timer. If you already have an active timer with this name, it will be restarted. Otherwise a new timer will be created and started.  
-
-Tip. Suppose you have a client, John Smith, and will be doing some work for him this morning relating to the project "Motion". If you don't already have a task relating to this begin by creating one for today, June 16, 2015, by pressing *N* and entering
-
-    - work @k SmithJohn:Motion @s +0
-
-The first activity related to this task involves a phone call to Sally. Select the task you just created and then press *K* to start a timer. Change `work`  to  `call Sally`  and press *Return* to start the timer. When you've finished the call, press *I* to pause the timer. Based on this phone conversation, you decide the next activity should be to review Local Rule 4567, so once again select the task, press *K* and then change `work` to `review Local Rule 4567` and press *Return* to start this timer. When you're done, once again press *I* to pause this timer. You can repeat this process as often as you like. If you need to spend more time on 4567, press *T* and select it from the list of timers. When you're done, you can press *Shift-T* to select a timer from the list and finish it. Selecting the "call Sally" timer would produce an entry for the new action something like the following
-
-    ~ call Sally @k SmithJohn:Motion @s 2015-06-16 9:27am @e 12m
-
-You can edit this action if you like, but it is already set up to bill 12 minutes to the "Motion" project for client "John Smith" for an activity labeled "call Sally" and will appear as such in reports you generate for this period, so you can just save it as it is. Do the same with your other timers and you will have a complete record of time spent by client, project and activity for the day.
-
-The state of your active timers is saved whenever you quit etm using by choosing *Quit* from the file menu or using the shortcut so that whenever you restart etm on the same day, the active timers will be restored.
-
-If etm is running when a new day begins (midnight local time) or if you stop etm and start it again on a later date, in-basket entries for each of your active timers will be created in the relevant monthly file. These entries will be exactly the same as if you had finished each of the timers save for the use of `$` (in basket) rather than `~` (action) as the type character. You can edit or delete these as you wish. If a timer is selected (displayed in the status bar), then a new timer with the same name will be created for the new date but with zero elapsed time. If the timer was running at midnight, then the new timer will also be running. Idle time will automatically be reset to zero.
 
 When editing an item, clicking on *Finish* or pressing *Shift-Return* will validate your entry. If there are errors, they will be displayed and you can return to the editor to correct them. If there are no errors, this will be indicated in a dialog, e.g.,
 
@@ -370,6 +345,48 @@ When *Delete* is chosen for a repeating item, a further choice is available:
 4. all previous instances
 
 Tip: Use *Reschedule* to enter a date for an undated item or to change the scheduled date for the item or the selected instance of a repeating item. All you have to do is enter the new (fuzzy parsed) datetime.
+
+## Timers
+
+### countdown timer
+
+To start a countdown timer press *z*, change the default number of minutes if necessary and press *Return*. The time that the timer will expire will be displayed in the status bar with a `-` prefix.
+
+If `countdown_command` is given in *etmtk.cfg*, then it will be executed when the timer expires and the countdown message dialog will appear with the last chosen number of minutes as the default. You can either press *Return* to start another countdown or press *Escape* to cancel.
+
+### snooze timer
+
+When an alert of type `m` (message box) is triggered, the alert dialog that is displayed offers the option of repeating the alert after the number of minutes you choose. If activated, the time that the snooze timer will expire will be displayed in the status bar with a `+` prefix.
+
+If `snooze_command` is given in *etmtk.cfg*, then it will be executed when the timer expires and the dialog will appear with the last chosen number of minutes as the default. You can either press *Return* to snooze again or press *Escape* to cancel.
+
+### action timer
+
+For people who bill their time or just like to keep track of how they spend their time, etm allows you to create an action by pressing *T* to start a timer. You will see an entry area with a list of any existing timers below. As you enter characters in the entry area, the list below will shrink to those whose beginnings match the characters you've entered. You can either select a timer from the list to start that timer or enter new name in the entry area to create and start a new timer. If a timer is running, it will automatically be paused when you start a new timer or switch to another timer. 
+
+Tip. Devoting time to two different clients this morning? Create two timers, one for each client and just switch back and forth using *T* when you switch from one client to the other. The timers are ordered in the list so that the most recently paused will be at the top.
+
+While a timer is selected, the name, elapsed time and status - running or paused - is displayed in the status bar along with the number of active timers in parentheses. Pressing *I* toggles the timer between running and paused. You can configure etm's options to, for example, play one sound at intervals when a timer is running and another sound when the selected timer is paused and you can also specify the length of the interval and the volume.  
+
+When one or more timers are active and none are running, idle time is accumulated and displayed, by default, in the status bar. The idle time display can be toggled on and off and accumulated idle time can be reset to zero. It is also possible to transfer minutes from accumulated idle time to the current action timer. 
+
+When you have one or more active timers, you can press *Shift-T* to select one to finish. The selected timer will be paused if it is running and you will be presented with an entry area to create a new action with the following details already filled in: `~ timer name @s starting datetime @e elapsed time`. You can edit this entry in any way you like and then save it. When you do so, this timer will be removed from your list of active timers. You can also press *Shift-I* to select a timer to delete. Any accumulated time for the selected timer will be added to the accumulated idle time and the timer will be removed from the list of active timers. 
+
+It is also possible to start a timer by selecting an event, note, task or whatever, from one of *etm*'s Views and then choosing *Item/Klone as timer* from the menu or pressing *K*. A start timer dialog will be opened with the summary of the item you selected as the name together with any @-keys from the selected item that are listed in `action_keys` in your `etmtk.cfg`. You can edit this entry if you like or just press *Return* to accept it and start the timer. If you already have an active timer with this name, it will be restarted. Otherwise a new timer will be created and started.  
+
+Tip. Suppose you have a client, John Smith, and will be doing some work for him this morning relating to the project "Motion". If you don't already have a task relating to this begin by creating one for today, June 16, 2015, by pressing *N* and entering
+
+    - work @k SmithJohn:Motion @s +0
+
+The first activity related to this task involves a phone call to Sally. Select the task you just created and then press *K* to start a timer. Change `work`  to  `call Sally`  and press *Return* to start the timer. When you've finished the call, press *I* to pause the timer. Based on this phone conversation, you decide the next activity should be to review Local Rule 4567, so once again select the task, press *K* and then change `work` to `review Local Rule 4567` and press *Return* to start this timer. When you're done, once again press *I* to pause this timer. You can repeat this process as often as you like. If you need to spend more time on 4567, press *T* and select it from the list of timers. When you're done, you can press *Shift-T* to select a timer from the list and finish it. Selecting the "call Sally" timer would produce an entry for the new action something like the following
+
+    ~ call Sally @k SmithJohn:Motion @s 2015-06-16 9:27am @e 12m
+
+You can edit this action if you like, but it is already set up to bill 12 minutes to the "Motion" project for client "John Smith" for an activity labeled "call Sally" and will appear as such in reports you generate for this period, so you can just save it as it is. Do the same with your other timers and you will have a complete record of time spent by client, project and activity for the day.
+
+The state of your active timers is saved whenever you quit etm using by choosing *Quit* from the file menu or using the shortcut so that whenever you restart etm on the same day, the active timers will be restored.
+
+If etm is running when a new day begins (midnight local time) or if you stop etm and start it again on a later date, in-basket entries for each of your active timers will be created in the relevant monthly file. These entries will be exactly the same as if you had finished each of the timers save for the use of `$` (in basket) rather than `~` (action) as the type character. You can edit or delete these as you wish. If a timer is selected (displayed in the status bar), then a new timer with the same name will be created for the new date but with zero elapsed time. If the timer was running at midnight, then the new timer will also be running. Idle time will automatically be reset to zero.
 
 ## Sharing with other calendar applications 
 
