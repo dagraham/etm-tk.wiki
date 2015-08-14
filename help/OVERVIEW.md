@@ -364,7 +364,7 @@ Notes:
 
 * Snoozing a message alert when another snooze timer is active will cancel the first timer. 
 
-* If both a countdown and a snooze timer are active, then the one that expires first will be displayed in the status bar.
+* When both a countdown and a snooze timer are active, the one that expires first is displayed in the status bar.
 
 ### action timer
 
