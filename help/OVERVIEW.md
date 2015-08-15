@@ -356,15 +356,15 @@ If `countdown_command` is given in *etmtk.cfg*, then it will be executed when th
 
 ### snooze timer
 
-When an alert of type `m` (message) is triggered, the alert dialog that is displayed offers the option of snoozing, i.e., repeating the alert after a number of minutes you choose. If activated, the time that the snooze timer will expire will be displayed in the status bar with a `+` prefix. 
+When the last alert of type `m` (message) is triggered for an item, the alert dialog that is displayed offers the option of snoozing, i.e., repeating the alert after a number of minutes you choose. If activated, the time that the snooze timer will expire will be displayed in the status bar with a `+` prefix. 
 
 If `snooze_command` is given in *etmtk.cfg*, then it will be executed when the snooze timer expires and the alert message dialog will appear with the last chosen number of minutes as the default. You can either press *Return* to snooze again or press *Escape* to cancel.
 
 Notes: 
 
-* Snoozing a message alert when another snooze timer is active will cancel the first timer. 
+* Snoozing a message alert for an item when a snooze timer is active for another item will cancel the timer for the other item. Only one snooze timer can be active at any one time.
 
-* When both a countdown and a snooze timer are active, the one that expires first is displayed in the status bar.
+* When both a countdown and a snooze timer are active, the one that expires first is displayed in the status bar until it expires and then the second is displayed.
 
 ### action timer
 
