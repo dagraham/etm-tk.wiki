@@ -4,7 +4,7 @@
 
 In contrast to most calendar/todo applications, creating items (events, tasks, and so forth) in etm does not require filling out fields in a form. Instead, items are created as free-form text entries using a simple, intuitive format and stored in plain text files.
 
-Dates in the examples below are entered using *fuzzy parsing* - e.g., `+7` for seven days from today, `fri` for the first Friday on or after today, `+1/1` for the first day of next month, `sun - 6d` for Monday of the current week. See [Dates](DATES#dates) for details.
+Dates in the examples below are entered using *fuzzy parsing* - e.g., `+7` for seven days from today, `fri` for the first Friday on or after today, `+1/1` for the first day of next month, `sun - 6d` for Monday of the current week. See [Dates](#dates) for details.
 
 ## Sample entries
 
@@ -40,15 +40,10 @@ Dates in the examples below are entered using *fuzzy parsing* - e.g., `+7` for s
 
 * Move the water sprinkler (a reminder) every thirty mi[n]utes on Sunday afternoons using the default alert zero minutes before each reminder:
 
-        * Move sprinkler @s 1 @r w &w SU &h 14, 15, 16, 17 &n 0, 30 @a 0
+        * Move sprinkler @s 1 @r n &i 30 &w SU &h 14, 15, 16, 17 @a 0
 
-    To limit the sprinkler movement reminders to the [M]onths of April through September each year change the @r entry to this:
 
-        @r w &w SU &h 14, 15, 16, 17 &n 0, 30 &M 4, 5, 6, 7, 8, 9
-
-    or this:
-
-        @r n &i 30 &w SU &h 14, 15, 16, 17 &M 4, 5, 6, 7, 8, 9
+    To limit the sprinkler movement reminders to the [M]onths of April through September each year append `&M 4, 5, 6, 7, 8, 9` to the @r entry.
 
 * Presidential election day (an occasion) every four years on the first Tuesday after a Monday in November:
 
@@ -98,7 +93,8 @@ You can add a command to use the CLI instead of the GUI. For example, to get the
         k ARG   display the keywords view using ARG, if given, as a filter.
         m INT   display a custom view using the remaining argument, which 
                 must be a positive integer, to display a custom view using the 
-                corresponding entry from the file given by report_specifications in etmtk.cfg.
+                corresponding entry from the file given by report_specifications 
+                in etmtk.cfg.
                 Use ? m to display the numbered list of entries from this file.
         n ARG   display the notes view using ARG, if given, as a filter.
         N ARGS  Create a new item using the remaining arguments as the item
@@ -312,29 +308,6 @@ Items of any type can be created by pressing *N* in the GUI and then providing t
 
 An event can also be created by double-clicking in a date cell in either Week or Month View - the corresponding date will be entered as the starting date when the dialog opens.
 
-For people who bill their time or just like to keep track of how they spend their time, etm allows you to create an action by pressing *T* to start a timer. You will see an entry area with a list of any existing timers below. As you enter characters in the entry area, the list below will shrink to those whose beginnings match the characters you've entered. You can either select a timer from the list to start that timer or enter new name in the entry area to create and start a new timer. If a timer is running, it will automatically be paused when you start a new timer or switch to another timer. 
-
-Tip. Devoting time to two different clients this morning? Create two timers, one for each client and just switch back and forth using *T* when you switch from one client to the other. The timers are ordered in the list so that the most recently paused will be at the top.
-
-While a timer is selected, the name, elapsed time and status - running or paused - is displayed in the status bar along with the number of active timers in parentheses. Pressing *I* toggles the timer between running and paused. You can configure etm's options to, for example, play one sound at intervals when a timer is running and another sound when the selected timer is paused and you can also specify the length of the interval and the volume.  
-
-When you have one or more active timers, you can press *Shift-T* to select one to finish. The selected timer will be paused if it is running and you will be presented with an entry area to create a new action with the following details already filled in: `~ timer name @s starting datetime @e elapsed time`. You can edit this entry in any way you like and then save it. When you do so, this timer will be removed from your list of active timers. Alternatively, you can press *Shift-I* to select a timer to be deleted from your list of active timers.
-
-A final way to start a timer is to select an item, event, note, task or whatever, from one of *etm*'s Views and then choose *Item/Klone as timer* from the menu or press *K*. A start timer dialog will be opened with the summary of the item you selected as the name. You can edit this name if you like or just press *Return* to accept it and start the timer. If you already have an active timer with this name, it will be restarted. Otherwise a new timer will be created and started.  
-
-Tip. Suppose you have a client, John Smith, and will be doing some work for him this morning relating to the project "Motion". Begin by creating a task for today, June 16, 2015, by pressing *N* and entering
-
-    - SmithJohn:Motion @s +0
-
-The first activity related to this task involves a phone call to Sally. Select the task you just created and then press *K* to start a timer. Change the name for the new timer from  `SmithJohn:Motion`  to  `called Sally @k SmithJohn:Motion`  and press *Return* to start the timer. When you've finished the call, press *I* to pause the timer. Based on this phone conversation, you decide the next activity should be to review Local Rule 4567, so once again select the task, press *K* and then change `SmithJohn:Motion` to `reviewed Local Rule 4567 @k SmithJohn:Motion` and press *Return* to start this timer. When you're done, once again press *I* to pause this timer. You can repeat this process as often as you like. If you need to spend more time on 4567, press *T* and select it from the list of timers. When you're done, you can press *Shift-T* to select a timer from the list and finish it. Selecting the "called Sally" timer would produce a new action something like the following
-
-    ~ called Sally @k SmithJohn:Motion @s 2015-06-16 9:27am @e 12m
-
-You can edit this action if you like, but it is already set up to bill 12 minutes to the "Motion" project for client "John Smith" for an activity labeled "called Sally" and will appear as such in reports you generate for this period, so you can just save it as it is. Do the same with your other timers and you will have a complete record of time spent by client, project and activity for the day.
-
-The state of your active timers is saved whenever you quit etm using by choosing *Quit* from the file menu or using the shortcut so that whenever you restart etm on the same day, the active timers will be restored.
-
-If etm is running when a new day begins (midnight local time) or if you stop etm and start it again on a later date, in-basket entries for each of your active timers will be created in the relevant monthly file. These entries will be exactly the same as if you had finished each of the timers save for the use of `$` (in basket) rather than `~` (action) as the type character. You can edit or delete these as you wish. If a timer is selected (displayed in the status bar), then a new timer with the same name will be created for the new date but with zero elapsed time. If the timer was running at midnight, then the new timer will also be running. 
 
 When editing an item, clicking on *Finish* or pressing *Shift-Return* will validate your entry. If there are errors, they will be displayed and you can return to the editor to correct them. If there are no errors, this will be indicated in a dialog, e.g.,
 
@@ -374,6 +347,54 @@ When *Delete* is chosen for a repeating item, a further choice is available:
 4. all previous instances
 
 Tip: Use *Reschedule* to enter a date for an undated item or to change the scheduled date for the item or the selected instance of a repeating item. All you have to do is enter the new (fuzzy parsed) datetime.
+
+## Timers
+
+### countdown timer
+
+To start a countdown timer press *z*, change the default number of minutes if necessary and press *Return*. The time that the timer will expire will be displayed in the status bar with a `-` prefix.
+
+If `countdown_command` is given in *etmtk.cfg*, then it will be executed when the timer expires and the countdown message dialog will appear with the last chosen number of minutes as the default. You can either press *Return* to start another countdown or press *Escape* to cancel.
+
+### snooze timer
+
+When the last alert of type `m` (message) is triggered for an item, the alert dialog that is displayed offers the option of snoozing, i.e., repeating the alert after a number of minutes you choose. If activated, the time that the snooze timer will expire will be displayed in the status bar with a `+` prefix. 
+
+If `snooze_command` is given in *etmtk.cfg*, then it will be executed when the snooze timer expires and the alert message dialog will appear with the last chosen number of minutes as the default. You can either press *Return* to snooze again or press *Escape* to cancel.
+
+Notes: 
+
+* Snoozing a message alert for an item when a snooze timer is active for another item will cancel the timer for the other item. Only one snooze timer can be active at any one time.
+
+* When both a countdown and a snooze timer are active, the one that expires first is displayed in the status bar until it expires and then the second is displayed.
+
+### action timer
+
+For people who bill their time or just like to keep track of how they spend their time, etm allows you to create an action by pressing *T* to start a timer. You will see an entry area with a list of any existing timers below. As you enter characters in the entry area, the list below will shrink to those whose beginnings match the characters you've entered. You can either select a timer from the list to start that timer or enter new name in the entry area to create and start a new timer. If a timer is running, it will automatically be paused when you start a new timer or switch to another timer. 
+
+Tip. Devoting time to two different clients this morning? Create two timers, one for each client and just switch back and forth using *T* when you switch from one client to the other. The timers are ordered in the list so that the most recently paused will be at the top.
+
+While a timer is selected, the name, elapsed time and status - running or paused - is displayed in the status bar along with the number of active timers in parentheses. Pressing *I* toggles the timer between running and paused. You can configure etm's options to, for example, play one sound at intervals when a timer is running and another sound when the selected timer is paused and you can also specify the length of the interval and the volume.  
+
+When one or more timers are active and none are running, idle time is accumulated and displayed, by default, in the status bar. The idle time display can be toggled on and off and accumulated idle time can be reset to zero. It is also possible to transfer minutes from accumulated idle time to the current action timer. 
+
+When you have one or more active timers, you can press *Shift-T* to select one to finish. The selected timer will be paused if it is running and you will be presented with an entry area to create a new action with the following details already filled in: `~ timer name @s starting datetime @e elapsed time`. You can edit this entry in any way you like and then save it. When you do so, this timer will be removed from your list of active timers. You can also press *Shift-I* to select a timer to delete. Any accumulated time for the selected timer will be added to the accumulated idle time and the timer will be removed from the list of active timers. 
+
+It is also possible to start a timer by selecting an event, note, task or whatever, from one of *etm*'s Views and then choosing *Item/Klone as timer* from the menu or pressing *K*. A start timer dialog will be opened with the summary of the item you selected as the name together with any @-keys from the selected item that are listed in `action_keys` in your `etmtk.cfg`. You can edit this entry if you like or just press *Return* to accept it and start the timer. If you already have an active timer with this name, it will be restarted. Otherwise a new timer will be created and started.  
+
+Tip. Suppose you have a client, John Smith, and will be doing some work for him this morning relating to the project "Motion". If you don't already have a task relating to this begin by creating one for today, June 16, 2015, by pressing *N* and entering
+
+    - work @k SmithJohn:Motion @s +0
+
+The first activity related to this task involves a phone call to Sally. Select the task you just created and then press *K* to start a timer. Change `work`  to  `call Sally`  and press *Return* to start the timer. When you've finished the call, press *I* to pause the timer. Based on this phone conversation, you decide the next activity should be to review Local Rule 4567, so once again select the task, press *K* and then change `work` to `review Local Rule 4567` and press *Return* to start this timer. When you're done, once again press *I* to pause this timer. You can repeat this process as often as you like. If you need to spend more time on 4567, press *T* and select it from the list of timers. When you're done, you can press *Shift-T* to select a timer from the list and finish it. Selecting the "call Sally" timer would produce an entry for the new action something like the following
+
+    ~ call Sally @k SmithJohn:Motion @s 2015-06-16 9:27am @e 12m
+
+You can edit this action if you like, but it is already set up to bill 12 minutes to the "Motion" project for client "John Smith" for an activity labeled "call Sally" and will appear as such in reports you generate for this period, so you can just save it as it is. Do the same with your other timers and you will have a complete record of time spent by client, project and activity for the day.
+
+The state of your active timers is saved whenever you quit etm using by choosing *Quit* from the file menu or using the shortcut so that whenever you restart etm on the same day, the active timers will be restored.
+
+If etm is running when a new day begins (midnight local time) or if you stop etm and start it again on a later date, in-basket entries for each of your active timers will be created in the relevant monthly file. These entries will be exactly the same as if you had finished each of the timers save for the use of `$` (in basket) rather than `~` (action) as the type character. You can edit or delete these as you wish. If a timer is selected (displayed in the status bar), then a new timer with the same name will be created for the new date but with zero elapsed time. If the timer was running at midnight, then the new timer will also be running. Idle time will automatically be reset to zero.
 
 ## Sharing with other calendar applications 
 
@@ -537,19 +558,19 @@ This requires that either *git* or *mercurial* is installed. If an item is selec
 
 Here, our etm configuration files are located in our home directories:
 
-    ~dag/.etm/etm.cfg
-    ~erp/.etm/etm.cfg
+    ~dag/.etm/etmtk.cfg
+    ~erp/.etm/etmtk.cfg
 
 Both contain `datadir` entries specifying the common root data directory mentioned above with these additional entries, respectively:
 
-In `~dag/.etm/etm.cfg`:
+In `~dag/.etm/etmtk.cfg`:
     
         calendars
         - [dag, true, personal/dag]
         - [erp, false, personal/erp]
         - [shared, true, shared]
 
-In `~erp/.etm/etm.cfg`:
+In `~erp/.etm/etmtk.cfg`:
 
         calendars
         - [erp, true, personal/erp]
@@ -629,6 +650,12 @@ would appear *Agenda View* as
             
 When you are next checking email, running errands, using the phone or whatever, you can check *Agenda View* to see what else might be accomplished at the same time. Note that, unlike tags, items can have at most a single context.
 
+## Colors
+
+Versions of etm after 3.1.39 support custom settings for both foreground (font) and background colors in the GUI. If a file named `colors.cfg` is found in the etm directory on startup, then the color settings in this file will override the default color settings. If this file is not found, then it will be created and populated with the default color settings. This file can be opened for editing in etm using *File/Open/Configuration file* from the main menu.
+
+Example files for both dark and light backgrounds are available for download and customization. You can also download `colors.py`, set your preferred background color inside this script and then run it to see how the different font colors would appear against your chosen background. See also the setting for `style` under Preferences. 
+
 ## Internationalization
 
 Versions of etm after 3.1.20 provide support for languages beyond English. 
@@ -682,7 +709,6 @@ When an end user has followed the steps given above to enable support for a part
 Then whenever `_("Agenda")` appears in the source, it will effectively be replaced by `"Ordre du jour"` and whenever `_("Yesterday")` appears, it will be replaced by `"Yesterday"`. I.e., when a translation is available,  it will be used; otherwise, the original text will be used.
 
 A translator can thus do as much or as little as he or she pleases and then send me the resulting `.po` file. I'll replace the current on-line version with this updated version so the next translator can improve upon prior results.
-
 
 # Item types
 
@@ -813,19 +839,19 @@ The specification of the alert(s) to use with the item. One or more alerts can b
     @a 10m, 5m
     @a 1h: s
 
-would trigger the alert(s) specified by `default_alert` in your `etm.cfg` at 10 and 5 minutes before the starting time and a (s)ound alert one hour before the starting time.
+would trigger the alert(s) specified by `default_alert` in your `etmtk.cfg` at 10 and 5 minutes before the starting time and a (s)ound alert one hour before the starting time.
 
 The alert
 
     @a 2d: e; who@what.com, where2@when.org; filepath1, filepath2
 
-would send an email to the two listed recipients exactly 2 days (48 hours) before the starting time of the item with the item summary as the subject, with file1 and file2 as attachments and with the body of the message composed using `email_template` from your `etm.cfg`.
+would send an email to the two listed recipients exactly 2 days (48 hours) before the starting time of the item with the item summary as the subject, with file1 and file2 as attachments and with the body of the message composed using `email_template` from your `etmtk.cfg`.
 
 Similarly, the alert
 
     @a 10m: t; 9191234567@vtext.com, 9197654321@txt.att.net
 
-would send a text message 10 minutes before the starting time of the item to the two mobile phones listed (using 10 digit area code and carrier mms extension) together with the settings for `sms` in `etm.cfg`. If no numbers are given, the number and mms extension specified in `sms.phone` will be used. Here are the mms extensions for the major US carriers:
+would send a text message 10 minutes before the starting time of the item to the two mobile phones listed (using 10 digit area code and carrier mms extension) together with the settings for `sms` in `etmtk.cfg`. If no numbers are given, the number and mms extension specified in `sms.phone` will be used. Here are the mms extensions for the major US carriers:
 
     Alltel          @message.alltel.com
     AT&T            @txt.att.net
@@ -848,19 +874,28 @@ The format for each of these:
 
 In addition to the default action used when the optional `: action` is not given, there are the following possible values for `action`:
 
-    d   Execute alert_displaycmd in etm.cfg.
+    d   Execute alert_displaycmd in etmtk.cfg.
 
-    e; recipients[;attachments]     Send an email to recipients (a comma separated list of email addresses) optionally attaching attachments (a comma separated list of file paths). The item summary is used as the subject of the email and the expanded value of email_template from etm.cfg as the body.
+    e; recipients[;attachments]     Send an email to recipients 
+       (a comma separated list of email addresses) optionally 
+       attaching attachments (a comma separated list of file paths). 
+       The item summary is used as the subject of the email and 
+       the expanded value of email_template from etmtk.cfg as the 
+       body. If there is an entry for @i (invitees), these email 
+       addresses will be appended to the list of recipients.
 
     m   Display an internal etm message box using alert_template.
 
     p; process      Execute the command given by process.
 
-    s   Execute alert_soundcmd in etm.cfg.
+    s   Execute alert_soundcmd in etmtk.cfg.
 
-    t [; phonenumbers]      Send text messages to phonenumbers (a comma separated list of 10 digit phone numbers with the sms extension of the carrier appended) with the expanded value of sms.message as the text message.
+    t [; phonenumbers]      Send text messages to phonenumbers 
+      (a comma separated list of 10 digit phone numbers with the 
+      sms extension of the carrier appended) with the expanded 
+      value of sms.message as the text message.
 
-    v   Execute alert_voicecmd in etm.cfg.
+    v   Execute alert_voicecmd in etmtk.cfg.
 
 Note: either `e` or `p` can be combined with other actions in a single alert but not with one another.
 
@@ -934,7 +969,7 @@ Used internally with task groups to track completion done;due pairs.
 
 ## @i invitees
 
-An email address or a list of email addresses for people participating in the item.
+An email address or a list of email addresses for people participating in the item. These email addresses will be appended to the list of recipients for email alerts.
 
 ## @j job
 
@@ -989,6 +1024,10 @@ Repeating tasks only. One of the following choices: k) keep, r) restart, or s) s
 ## @p priority
 
 Either 0 (no priority) or an intger between 1 (highest priority) and 9 (lowest priority). Primarily used with undated tasks.
+
+## @q queue
+
+Tasks only. A fuzzy parsed datetime. Primarily used with undated tasks to establish a queue position for the task.
 
 ## @r repetition rule
 
@@ -1073,7 +1112,7 @@ Intended to specify the person to whom a delegated task is assigned. Could also 
 
 ## @v action_rates key
 
-Actions only. A key from `action_rates` in your etm.cft to apply to the value of `@e`. Used in actions to apply a billing rate to time spent in an action. E.g., with
+Actions only. A key from `action_rates` in your etmtk.cfg to apply to the value of `@e`. Used in actions to apply a billing rate to time spent in an action. E.g., with
 
         minutes: 6
         action_rates:
@@ -1084,7 +1123,7 @@ then entries of `@v br1` and `@e 2h25m` in an action would entail a value of `45
 
 ## @w action_markups key
 
-A key from `action_markups` in your `etm.cfg` to apply to the value of `@x`. Used in actions to apply a markup rate to expense in an action. E.g., with
+A key from `action_markups` in your `etmtk.cfg` to apply to the value of `@x`. Used in actions to apply a markup rate to expense in an action. E.g., with
 
         weights:
             mr1: 1.5
@@ -1136,7 +1175,7 @@ Suppose, for example, that it is currently 8:30am on Friday, February 15, 2013. 
         9a -1/1 or 9h -1/1   9:00am Tuesday, January 1
         +2/15                12:00am Monday, April 15 2013
         8p +7 or 20h +7      8:00pm Friday, February 22
-        -14                  12:00am Friday, February 1
+        -14                  8:30am Friday, February 1
         now                  8:30am Friday, February 15
 
 Note that expressions using `+` or `-` give datetimes relative to the current datetime.
@@ -1153,7 +1192,9 @@ Time periods are entered using the format `WwDdHhMm` where W, D, H and M are int
         2w3d                 2 weeks, 3 days
         45m                  45 minutes
 
-As an example, if it is currently 8:50am on Friday February 15, 2013, then entering `now + 2d4h30m` into the date calculator would give `2013-02-17 1:20pm`.
+As an example, if it is currently 8:50am on Friday February 15, 2013, then entering `now + 2d4h30m` into the date calculator would give `2013-02-17 1:20pm`. 
+
+Tip. Need to schedule a reminder in 15 minutes? Use `@s +15m`.
 
 ## Time zones
 
@@ -1288,6 +1329,18 @@ Note that 'now', 'from now', 'days', 'day', 'hours' and so forth are determined 
     action_interval: 1
 
 Every `action_interval` minutes, execute `action_timercmd` when the timer is running and `action_pausecmd` when the timer is paused. Choose zero to disable executing these commands.
+
+### action_keys
+
+    action_keys: "k"
+
+When klone is used to create an action timer, copy the values of the @-keys in this string from the item to the timer. With the default, "k", klone will copy the item's @k entry, if there is one, in addition to the summary when creating the action. Replacing "k", with "c" would cause klone to copy the item's @c entry in addition to the summary. With "ck", both the @c and @k entries would be copied.  Any key that is valid for an action can be used.
+
+E.g., when 
+
+    - my task @c my context @k my keyword @t my tag
+
+is selected, then the default would create a timer with the name `my task @k my keyword`.
 
 ### action_markups
 
@@ -1524,6 +1577,13 @@ Note. Windows users should place each absolute path in quotes and escape backsla
         home: 123 456-7890
         birthday: 1978-12-14
 
+### countdown timer
+
+    countdown_command: ''
+    countdown_minutes: 10
+
+If `countdown_command` is given, it will be executed when the timer expires; otherwise a beep will be sounded. The default number of minutes for a countdown is given by `countdown_minutes`. When a timer is active, the time that the timer will expire is displayed in the status bar using the format -H:M:S(am/pm). When a countdown and a snooze timer are both active, the one that will expire first is displayed in the status bar.
+ 
 ### current files
 
     current_htmlfile:  ''
@@ -1557,6 +1617,12 @@ If dayfirst is False, the MM-DD-YYYY format will have precedence over DD-MM-YYYY
     details_rows: 4
 
 The number of rows to display in the bottom, details panel of the main window.
+
+### display_idletime
+
+    display_idletime: True
+
+Show idle time in the status bar by default if True. Display can be toggled on and off in the File/Timer menu. Idle time is accumulated when there are are one or more active timers and none are running.
 
 ### early_hour
 
@@ -1598,7 +1664,7 @@ See the discussion of template expansions at the beginning of this tab for other
 
     etmdir: ~/.etm
 
-Absolute path to the directory for etm.cfg and other etm configuration files.
+Absolute path to the directory for etmtk.cfg and other etm configuration files.
 
 ### exportdir
 
@@ -1802,6 +1868,19 @@ Required settings for text messaging in alerts. Enter the 10-digit area code and
     T-mobile        @tmomail.net
     VoiceStream     @voicestream.net
     Verizon         @vtext.com
+
+### snooze
+
+    snooze_command: ''
+    snooze_minutes: 10
+
+If `snooze_command` is given, it will be executed when the timer expires; otherwise a beep will be sounded. The default number of minutes for a snooze is given by `snooze_minutes`. When a snooze timer is active, the time that the timer will expire is displayed in the status bar in the format +H:M:S(am/pm). When a countdown and a snooze timer are both active, the one that will expire first is displayed in the status bar.
+
+### style
+
+    style: default
+
+The style to be used for Tk/Tcl widgets. Options for linux include clam, alt, default and classic. Options for OSX add aqua. Note that aqua does not support background colors for buttons and may not be suitable with darker background colors.
 
 ### sundayfirst
 
@@ -2008,7 +2087,7 @@ Fuzzy parsed date. When a date specification is provided, limit the display of d
 
 Regular expression. Limit the display to items with contexts matching CONTEXT (ignoring case). Prepend an exclamation mark, i.e., use !CONTEXT rather than CONTEXT, to limit the display to items which do NOT have contexts matching CONTEXT.
 
-### -d DEPTH (currently broken)
+### -d DEPTH
 
 CLI only. In the GUI use *View/Set outline depth*. The default, `-d 0`, includes all outline levels. Use `-d 1` to include only level 1, `-d 2` to include levels 1 and 2 and so forth. This setting applies to the CLI only. In the GUI use the command *set outline depth*.
 
@@ -2074,6 +2153,14 @@ to display items with one or more tags that match 'tag1' but none that match 'ta
 
 Regular expression. Limit the display to items with user matching USER (ignoring case). Prepend an exclamation mark, i.e., use !USER rather than USER, to limit the display to items which do NOT have a user that matches USER.
 
+### -w WIDTH
+
+Non-negative integer. Truncate the output for column 1 if it exceeds this integer. Do not truncate if this integer is zero. 
+
+### -W WIDTH
+
+Non-negative integer. Truncate the output for column 2 if it exceeds this integer. 
+
 ## Saving view specifications
 
 You can save view specifications in your specifications file, `~./etm/reports.cfg` by default, and then select them in the selection box at the bottom of the custom view window in the GUI or from a list in the CLI.
@@ -2081,22 +2168,26 @@ You can save view specifications in your specifications file, `~./etm/reports.cf
 You can also add specifications to file in the GUI by selecting any item from the list and then replacing the content with anything you like. Press *Return* to *add* your specification temporarily to the list. *Note that the original entry will not be affected.*  When you leave the custom view you will have an opportunity to save the additions you have made. If you choose a file, your additions will be inserted into the list and it will be opened for editing. 
 
 # Shortcuts
-                                                     
-## Menubar                                                      
+
+## Menu                                                         
     File                                                     
         New                                                  
             Item                                      N      
             File                                   Shift-N   
         Timer                                                
-            Start Action Timer                        T      
-            Finish Action Timer                    Shift-T   
-            Toggle Current Timer                      I      
-            Delete Action Timer                    Shift-I   
+            Start action timer                        T      
+            Finish action timer                    Shift-T   
+            Toggle current timer                      I      
+            Delete action timer                    Shift-I   
+            Assign idle time                        Ctrl-I   
+            Reset idle to zero minutes                       
+            Toggle idle timer display                        
+            Countdown timer                           Z      
         Open                                                 
             Data file ...                          Shift-F   
             Configuration file ...                 Shift-C   
-            preferences                            Shift-P   
-            scratchpad                             Shift-S   
+            Preferences                            Shift-P   
+            Scratchpad                             Shift-S   
         ----                                                 
         Quit                                        Ctrl-Q   
     View                                                     
@@ -2113,7 +2204,7 @@ You can also add specifications to file in the GUI by selecting any item from th
         Clear outline filter                     Shift-Ctrl-F
         Toggle labels                                 L      
         Set outline depth                             O      
-        Toggle displayings finished                   X      
+        Toggle finished                               X      
     Item                                                     
         Copy                                          C      
         Delete                                    BackSpace  
@@ -2122,8 +2213,9 @@ You can also add specifications to file in the GUI by selecting any item from th
         Finish                                        F      
         Move                                          M      
         Reschedule                                    R      
-        Schedule new                               Shift-R   
+        Schedule new                                  S      
         Klone as timer                                K      
+        Show date and time details                    D      
         Open link                                     G      
         Show user details                             U      
     Tools                                                    
@@ -2137,11 +2229,10 @@ You can also add specifications to file in the GUI by selecting any item from th
         Available dates calculator                 Shift-A   
         Yearly calendar                            Shift-Y   
         ----                                                 
-        Show outline as text                          S      
+        Show outline as text                       Shift-O   
         Print outline                                 P      
         Export to iCal                             Shift-X   
         Update calendar subscriptions              Shift-M   
-        Reload data from files                     Shift-L   
         History of changes                         Shift-H   
     Custom                                                   
         Create and display selected report          Return   
@@ -2155,7 +2246,8 @@ You can also add specifications to file in the GUI by selecting any item from th
         User manual                                   F1     
         About                                         F2     
         Check for update                              F3     
+
 ## Edit                                                         
     Show completions                              Ctrl-Space 
     Cancel                                          Escape   
-    Finish ...                                      Ctrl-W   
+    Finish                                          Ctrl-W   
