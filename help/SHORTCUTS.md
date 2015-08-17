@@ -81,4 +81,4 @@
 ## Edit                                                         
     Show completions                              Ctrl-Space 
     Cancel                                          Escape   
-    Finish                                          Ctrl-W   
+    Save and Close                                  Ctrl-S   
