@@ -352,19 +352,13 @@ Tip: Use *Reschedule* to enter a date for an undated item or to change the sched
 
 To start a countdown timer press *z*, change the default number of minutes if necessary and press *Return*. The time that the timer will expire will be displayed in the status bar with a `-` prefix.
 
-If `countdown_command` is given in *etmtk.cfg*, then it will be executed when the timer expires and the countdown message dialog will appear with the last chosen number of minutes as the default. You can either press *Return* to start another countdown or press *Escape* to cancel.
+If `countdown_command` is given in *etmtk.cfg*, then it will be executed when the timer expires and the countdown message dialog will appear with the last chosen number of minutes as the default. You can either press *Return* to start another countdown or press *Escape* to cancel. If activated, the time that the countdown timer will expire will be displayed in the status bar. 
 
 ### snooze timer
 
-When the last alert of type `m` (message) is triggered for an item, the alert dialog that is displayed offers the option of snoozing, i.e., repeating the alert after a number of minutes you choose. If activated, the time that the snooze timer will expire will be displayed in the status bar with a `+` prefix. 
+When the last alert of type `m` (message) is triggered for an item, the alert dialog that is displayed offers the option of snoozing, i.e., repeating the alert after a number of minutes you choose. If activated, the alert corresponding to snooze timer can be displayed along with any other remaining alerts using *Tools/Show remaining alerts*. 
 
 If `snooze_command` is given in *etmtk.cfg*, then it will be executed when the snooze timer expires and the alert message dialog will appear with the last chosen number of minutes as the default. You can either press *Return* to snooze again or press *Escape* to cancel.
-
-Notes: 
-
-* Snoozing a message alert for an item when a snooze timer is active for another item will cancel the timer for the other item. Only one snooze timer can be active at any one time.
-
-* When both a countdown and a snooze timer are active, the one that expires first is displayed in the status bar until it expires and then the second is displayed.
 
 ### action timer
 
