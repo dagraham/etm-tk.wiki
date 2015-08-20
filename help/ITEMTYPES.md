@@ -100,9 +100,9 @@ Something you don't want to forget about altogether but don't want to appear on 
 
         ? lose weight and exercise more
 
-## # Hidden
+## # Comment
 
-Hidden items begin with a hash mark, `#`. Such items are ignored by etm save for appearing in the folder view.  Stick a hash mark in front of any item that you don't want to delete but don't want to see in your other views.
+Comments begin with a hash mark, `#`. Such items are ignored by etm save for appearing in the path view.  Stick a hash mark in front of any item that you don't want to delete but don't want to see in your other views.
 
 ## = Defaults
 
