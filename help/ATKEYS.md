@@ -187,7 +187,25 @@ Further information about the item not included in the summary or the descriptio
 
 ## @n noshow
 
-Type "-" tasks only. A view or a list of views in which the task should *not* be shown from: a) agenda, d) day (week and month views), k) keyword and t) tag. E.g., with "@n a, d, k, t", the task would appear only in path view. This is intended to provide a "poor man's cron" in which a repeating task with a process alert can be used to run a process at specified times without cluttering the etm views unnecessarily. 
+Only tasks of type "-" or "%". A value or list of values specifying views in which the task should *not* be shown. Acceptable values include the following: 
+
+### d) day 
+
+Do not display the task in the day views: agenda, week and month.
+
+Since an undated task would not appear in week or month view, using "d" for such a task only prevents it from being displayed in the "next" section of agenda view. Using "d" for a dated task, on the other hand, prevents it from being displayed in the day lists of agenda, week and month views as well as the "now" section of agenda view.
+
+### k) keyword
+
+Do not display the task in keyword view 
+
+### t) tag
+
+Do not display the task in tag view 
+
+E.g., with the entry "@n d, k, t", a task would appear only in path view.
+
+This is intended to provide a "poor man's cron" in which a repeating task with a process alert could be used to run a process at specified times without cluttering the etm views unnecessarily.
 
 ## @o overdue
 
