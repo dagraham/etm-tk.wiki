@@ -187,7 +187,7 @@ Further information about the item not included in the summary or the descriptio
 
 ## @n noshow
 
-Only tasks of type "-" or "%". A value or list of values specifying views in which the task should *not* be shown. Acceptable values include the following: 
+Only tasks of type "-" or "%". A value or list of values from *d*, *k*, and *t*, that specify views in which the task should *not* be shown.
 
 #### d) day 
 
