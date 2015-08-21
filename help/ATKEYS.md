@@ -183,11 +183,11 @@ The location at which, for example, an event will take place.
 
 ## @m memo
 
-Further information about the item not included in the summary or the description. Since the summary is used as the subject of an email alert and the descripton is commonly included in the body of an email alert, this field could be used for information not to be included in the email.
+Further information about the item not included in the summary or the description. Since the summary is used as the subject of an email alert and the description is commonly included in the body of an email alert, this field could be used for information not to be included in the email.
 
 ## @n noshow
 
-Type "-" tasks only. A view or a list of views in which the task should *not* be shown from: a) agenda, d) day (week and month views), k) keyword and t) tag. E.g., with "@n a, d, t, k", the task would appear only in path view. This is intended to provide a "poor man's cron" in which a repeating task with a process alert can be used to run a process at specified times without cluttering the etm views unnecessarily. 
+Type "-" tasks only. A view or a list of views in which the task should *not* be shown from: a) agenda, d) day (week and month views), k) keyword and t) tag. E.g., with "@n a, d, k, t", the task would appear only in path view. This is intended to provide a "poor man's cron" in which a repeating task with a process alert can be used to run a process at specified times without cluttering the etm views unnecessarily. 
 
 ## @o overdue
 
@@ -195,7 +195,7 @@ Repeating tasks only. One of the following choices: k) keep, r) restart, or s) s
 
 ## @p priority
 
-Either 0 (no priority) or an intger between 1 (highest priority) and 9 (lowest priority). Primarily used with undated tasks.
+Either 0 (no priority) or an integer between 1 (highest priority) and 9 (lowest priority). Primarily used with undated tasks.
 
 ## @q queue
 
@@ -284,7 +284,7 @@ Intended to specify the person to whom a delegated task is assigned. Could also 
 
 ## @v action_rates key
 
-Actions only. A key from `action_rates` in your etmtk.cfg to apply to the value of `@e`. Used in actions to apply a billing rate to time spent in an action. E.g., with
+Actions only. A key from `action_rates` in your `etmtk.cfg` to apply to the value of `@e`. Used in actions to apply a billing rate to time spent in an action. E.g., with
 
         minutes: 6
         action_rates:
