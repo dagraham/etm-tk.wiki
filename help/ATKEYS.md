@@ -189,17 +189,17 @@ Further information about the item not included in the summary or the descriptio
 
 Only tasks of type "-" or "%". A value or list of values specifying views in which the task should *not* be shown. Acceptable values include the following: 
 
-- d) day 
+#### d) day 
 
 Do not display the task in the day views: agenda, week and month.
 
 Since an undated task would not appear in week or month view, using "d" for such a task only prevents it from being displayed in the "next" section of agenda view. Using "d" for a dated task, on the other hand, prevents it from being displayed in the day lists of agenda, week and month views as well as the "now" section of agenda view.
 
-- k) keyword
+#### k) keyword
 
 Do not display the task in keyword view. 
 
-- t) tag
+#### t) tag
 
 Do not display the task in tag view. 
 
