@@ -185,6 +185,10 @@ The location at which, for example, an event will take place.
 
 Further information about the item not included in the summary or the description. Since the summary is used as the subject of an email alert and the descripton is commonly included in the body of an email alert, this field could be used for information not to be included in the email.
 
+## @n noshow
+
+Type `-` tasks only. A view or a list of views in which the task should *not* be shown from: a) agenda, d) day (week and month views), k) keyword and t) tag. E.g., with `@n a, d, t, k`, the task would appear only in path view. This is intended to provide a "poor man's cron" in which a repeating task with a process alert can be used to run a process at specified times without cluttering the etm views unnecessarily. 
+
 ## @o overdue
 
 Repeating tasks only. One of the following choices: k) keep, r) restart, or s) skip. Details below.
