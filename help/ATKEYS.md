@@ -197,11 +197,11 @@ Since an undated task would not appear in week or month view, using "d" for such
 
 ### k) keyword
 
-Do not display the task in keyword view 
+Do not display the task in keyword view. 
 
 ### t) tag
 
-Do not display the task in tag view 
+Do not display the task in tag view. 
 
 E.g., with the entry "@n d, k, t", a task would appear only in path view.
 
