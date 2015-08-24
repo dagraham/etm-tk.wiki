@@ -58,7 +58,7 @@ The value of `!next!` for some illustrative cases:
 
     !next_alert!: 'This is the last alert.'
 
-- The next alert is the last
+- The next alert is at the start time
 
     !next!: 'at the start time'
 
