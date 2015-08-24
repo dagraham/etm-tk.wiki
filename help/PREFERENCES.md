@@ -34,6 +34,14 @@ the time remaining until the event starts
 
 the time remaining until the event starts as a sentence (see below)
 
+* `!next!`
+
+how long before the starting time the next alert will be triggered
+
+* `!next_alert!`
+
+how long before the starting time the next alert will be triggered as a sentence (see below)
+
 * `!d!`
 
 the item's `@d` (description)
@@ -41,6 +49,26 @@ the item's `@d` (description)
 * `!l!`
 
 the item's `@l` (location)
+
+The value of `!next!` for some illustrative cases:
+
+- The current alert is the last
+
+    !next!: None
+
+    !next_alert!: 'This is the last alert.'
+
+- The next alert is the last
+
+    !next!: 'at the start time'
+
+    !next_alert!: 'The next alert is at the start time.'
+
+- The next alert is 5 minutes before the start time:
+
+    !next!: '5 minutes before the start time'
+
+    !next_alert!: 'The next alert is 5 minutes before the start time.'
 
 The value of `!time_span!` depends on the starting and ending datetimes. Here are some examples:
 
@@ -529,6 +557,18 @@ With this entry, pressing Shift-M in the gui would import the calendar from the 
     local_timezone: US/Eastern
 
 This timezone will be used as the default when a value for `@z` is not given in an item.
+
+### message_last
+
+    message_last: 0
+
+The number of seconds to display the message alert for an item before closing it when it is the last. With 0, the message dialog will be kept open indefinitely.
+
+### message_next
+
+    message_next: 0
+
+The number of seconds to display the message alert for an item before closing it when it is not the last alert. With 0, the message dialog will be kept open indefinitely.
 
 ### monthly
 
