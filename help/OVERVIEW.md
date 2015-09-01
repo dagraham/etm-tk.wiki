@@ -581,7 +581,7 @@ instead of
 
 ## Data Organization 
 
-*etm* offers many ways of organizing your data. Perhaps, the most obvious is by *path*, i.e., the directory structure inside your data directory. *Path View* presents your data using this organization and, as noted above, calendars can be specified using this structure to allow you to choose quickly the calendars whose items will appear other etm views as well. 
+*etm* offers many ways of organizing your data. Perhaps, the most obvious is by *path*, i.e., the directory structure inside your data directory. *Path View* presents your data using this organization and, as noted above, calendars can be specified using this structure to allow you to choose quickly the calendars whose items will appear in other etm views as well. 
  
  The other hierarchical way of organizing your data uses the keywords you specify in your items. *Keyword View* presents your data using this organization. E.g., 
  
