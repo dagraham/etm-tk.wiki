@@ -223,14 +223,20 @@ The command `running` is executed every `action_interval` minutes whenever the a
 
 ### agenda
 
-    agenda_days: 2,
-    agenda_colors: 2,
-    agenda_indent: 2,
-    agenda_width1: 43,
-    agenda_width2: 17,
+    agenda_days: 2
+    agenda_colors: 2
+    agenda_indent: 2
+    agenda_omit: [ac, fn, ns]
+    agenda_width1: 43
+    agenda_width2: 17
 
-Sets the number of days to display in agenda view and other parameters affecting the display in the CLI. The colors setting only affects output to current_html. 
+Sets the number of days to display in agenda view and other parameters affecting the display in the CLI. The colors setting only affects output to current_html. Items in agenda_omit will not be displayed in the agenda day list. Possible choices include:
 
+    ac: actions
+    by: begin by warnings
+    fn: finished tasks
+    ns: notes (dated)
+    oc: occasions
 
 ### alert_default
 
