@@ -43,10 +43,15 @@ Dates in the examples below are entered using *fuzzy parsing* - e.g., `+7` for s
 
     To limit the sprinkler movement reminders to the [M]onths of April through September each year append `&M 4, 5, 6, 7, 8, 9` to the @r entry.
 
+* Grandparent's day (an occasion) each year on the first Sunday in September after Labor day:
+
+        ^ Grandparent's Day @s 2012-09-01
+          @r y &M 9 &w SU &m 7, 8, 9, 10, 11, 12, 13 
+
 * Presidential election day (an occasion) every four years on the first Tuesday after a Monday in November:
 
         ^ Presidential Election Day @s 2012-11-06
-          @r y &i 4 &M 11 &m 2, 3, 4, 5, 6, 7, 8 &w TU
+          @r y &i 4 &M 11 &w TU &m 2, 3, 4, 5, 6, 7, 8 
 
 * Join the etm discussion group (a task) [s]tarting 14 days from today. Because of the @g (goto) link, pressing *G* when this item is selected in the gui would open the link using the system default application which, in this case, would be your default browser:
 
