@@ -219,22 +219,22 @@ Either 0 (no priority) or an integer between 1 (highest priority) and 9 (lowest 
 
 ## @q datetime
 
-Used primarily with undated tasks to establish a queue of related tasks so that you can finish them in the order in which they were added. E.g., the following
+Used to provide a timestamp for an item. Intended primarily to provide a first-in-first-out queue for related, undated tasks. E.g., the following
 
-    - first in queue @c queue @q 2015-10-06 @z US/Eastern
-    - second in queue @c queue @q 2015-10-07 @z US/Eastern
-    - third in queue @c queue @q 2015-10-08 @z US/Eastern
-    - fourth in queue @c queue @q 2015-10-09 @z US/Eastern
+    - first in queue @c queue @q 2015-10-06 10a @z US/Eastern
+    - second in queue @c queue @q 2015-10-07 12p @z US/Eastern
+    - third in queue @c queue @q 2015-10-08 9a @z US/Eastern
+    - fourth in queue @c queue @q 2015-10-09 8a @z US/Eastern
 
-would appear in Agenda view on 11:15am on 2015-10-09
+would appear in Agenda view on 11:35am on 2015-10-09 grouped by their context "queue" and ordered by their age with the oldest first:
 
     Next
        ...
        queue
-          - first in queue                           3d11h      
-          - second in queue                          2d11h      
-          - third in queue                         1d11h15m     
-          - fourth in queue                         11h15m      
+           - first in queue                           3d2h       
+           - second in queue                        1d23h35m     
+           - third in queue                          1d2h35m     
+           - fourth in queue                          3h35m      
 
 ## @r repetition rule
 
