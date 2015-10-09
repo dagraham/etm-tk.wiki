@@ -226,7 +226,7 @@ Used to provide a timestamp for an item. Intended primarily to provide a first-i
     - third in queue @c queue @q 2015-10-08 9a @z US/Eastern
     - fourth in queue @c queue @q 2015-10-09 8a @z US/Eastern
 
-would appear in Agenda view on 11:35am on 2015-10-09 grouped by their context "queue" and ordered by their age with the oldest first:
+would appear in Agenda view at 11:35am on 2015-10-09 grouped by the context "queue" and ordered by age with the oldest first:
 
     Next
        ...
