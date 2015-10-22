@@ -256,8 +256,8 @@ where `frequency` is one of the following characters:
 
 The `@r frequency` entry can, optionally, be followed by one or more `&key value` pairs:
 
-    &i: interval (positive integer, default = 1) E.g, with frequency w, interval 3 
-        would repeat every three weeks.
+    &i: interval (positive integer, default = 1) E.g, with frequency w, interval
+        3 would repeat every three weeks.
     &t: total (positive integer) Include no more than this number of repetitions.
     &s: bysetpos (integer). When multiple dates satisfy the rule, take the date 
         from this position in the list, e.g, &s 1 would choose the first element 
@@ -268,8 +268,8 @@ The `@r frequency` entry can, optionally, be followed by one or more `&key value
     &M: bymonth (1, 2, ..., 12)
     &m: bymonthday (1, 2, ..., 31) Use, e.g., -1 for the last day of the month.
     &W: byweekno (1, 2, ..., 53)
-    &w: byweekday (*English* weekday abbreviation SU ... SA). Use, e.g., 3WE for
-        the 3rd Wednesday or -1FR, for the last Friday in the month.
+    &w: byweekday (*English* weekday abbreviation SU ... SA). Use, e.g., 3WE 
+        for the 3rd Wednesday or -1FR, for the last Friday in the month.
     &h: byhour (0 ... 23)
     &n: byminute (0 ... 59)
     &E: byeaster (integer number of days before, < 0, or after, > 0, Easter)
