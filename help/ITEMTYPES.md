@@ -42,7 +42,7 @@ A record of some useful information. Note lines begin with an exclamation point,
 
 Tip: Since both the GUI and CLI note views group and sort by keyword, it is a good idea to use keywords to organize your notes.
 
-## Tasks
+## -, % and + Tasks
 
 Tasks are reminders of something that needs to be done. There are three possible type characters for tasks: `-`, `%` and `+`; these are discussed below.  Each of these can be further distinguished by whether or not the task has entries for `@e` and/or `@s`. 
 
